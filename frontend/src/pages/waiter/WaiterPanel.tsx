@@ -7,21 +7,15 @@ import {
   QrCode,
   Search,
   LogOut,
-  Plus,
-  Minus,
   CheckCircle,
   AlertTriangle,
   Lock,
-  UtensilsCrossed,
-  ArrowLeft,
-  DollarSign,
-  UserCheck,
   RotateCcw,
   X
 } from 'lucide-react';
 
 export default function WaiterPanel() {
-  const { user, apiGet, apiPost, apiPut, addToOfflineQueue, isOffline, offlineQueue, setShowLogoutModal } = useApp();
+  const { user, apiPost, apiPut, addToOfflineQueue, isOffline, offlineQueue, setShowLogoutModal } = useApp();
   const { t } = useTranslation();
 
   // Workflow states: 'scan' | 'order' | 'success'
@@ -32,10 +26,6 @@ export default function WaiterPanel() {
   const [scannedEmployee, setScannedEmployee] = useState<any | null>(null);
   const [lookupError, setLookupError] = useState('');
 
-  // Cart / Menu states
-  const [menuItems, setMenuItems] = useState<any[]>([]);
-  const [cart, setCart] = useState<{ item: any; quantity: number }[]>([]);
-  const [orderMode, setOrderMode] = useState<'menu' | 'total'>('menu');
   const [manualTotal, setManualTotal] = useState('');
 
   // Transaction Authorization
@@ -61,23 +51,11 @@ export default function WaiterPanel() {
     const employee = cached.find((item: any) => String(item.employeeId || item.employee_external_id).toLowerCase() === employeeId.trim().toLowerCase());
     if (!employee) return false;
     setScannedEmployee({ ...employee, offline: true });
-    setCart([]);
+    setManualTotal('');
+    setWaiterPassword('');
     setStep('order');
     return true;
   };
-
-  // Load menu items
-  useEffect(() => {
-    const loadMenu = async () => {
-      try {
-        const res = await apiGet('/api/cafe/menu');
-        setMenuItems((res.data || []).filter((i: any) => i.is_available));
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    loadMenu();
-  }, []);
 
 
   // temporaty
@@ -111,7 +89,10 @@ export default function WaiterPanel() {
               'qr-scanner-viewport',
               {
                 fps: 10,
-                qrbox: { width: 250, height: 250 },
+                qrbox: (viewfinderWidth, viewfinderHeight) => {
+                  const size = Math.min(250, viewfinderWidth, viewfinderHeight);
+                  return { width: size, height: size };
+                },
                 aspectRatio: 1,
                 rememberLastUsedCamera: true,
                 supportedScanTypes: [0],
@@ -170,7 +151,8 @@ export default function WaiterPanel() {
         const employee = { ...res.data.employee, qrSessionId: res.data.qrSessionId };
         cacheEmployee(employee);
         setScannedEmployee(employee);
-        setCart([]);
+        setManualTotal('');
+        setWaiterPassword('');
         setStep('order');
       } else {
         setLookupError('Employee not found or invalid token.');
@@ -200,7 +182,8 @@ export default function WaiterPanel() {
         const employee = { ...res.data.employee, qrSessionId: res.data.qrSessionId };
         cacheEmployee(employee);
         setScannedEmployee(employee);
-        setCart([]);
+        setManualTotal('');
+        setWaiterPassword('');
         setStep('order');
       } else {
         setLookupError('Employee ID not found in database.');
@@ -216,35 +199,7 @@ export default function WaiterPanel() {
     handleLookupEmployee(manualId);
   };
 
-  const getBasketTotal = () => {
-    return cart.reduce((sum, c) => sum + (c.item.price * c.quantity), 0);
-  };
-  const getOrderTotal = () => orderMode === 'total' ? Number(manualTotal || 0) : getBasketTotal();
-
-  const addToCart = (item: any) => {
-    setCart((prev) => {
-      const idx = prev.findIndex(c => c.item.id === item.id);
-      if (idx !== -1) {
-        const next = [...prev];
-        next[idx].quantity += 1;
-        return next;
-      }
-      return [...prev, { item, quantity: 1 }];
-    });
-  };
-
-  const adjustCartQuantity = (itemId: string, delta: number) => {
-    setCart((prev) => {
-      const idx = prev.findIndex(c => c.item.id === itemId);
-      if (idx === -1) return prev;
-      const next = [...prev];
-      next[idx].quantity += delta;
-      if (next[idx].quantity <= 0) {
-        next.splice(idx, 1);
-      }
-      return next;
-    });
-  };
+  const getOrderTotal = () => Number(manualTotal || 0);
 
   // Perform secure authorized debit
   const handleConfirmDebit = async () => {
@@ -254,8 +209,8 @@ export default function WaiterPanel() {
     }
     setAuthError('');
 
-    if (getOrderTotal() <= 0 || (orderMode === 'menu' && cart.length === 0)) {
-      setAuthError('Add a menu item or enter a valid total amount.');
+    if (getOrderTotal() <= 0) {
+      setAuthError('Enter a total greater than zero.');
       return;
     }
     if (getOrderTotal() > Number(scannedEmployee.balance || 0)) {
@@ -264,16 +219,11 @@ export default function WaiterPanel() {
     }
 
     try {
-      const formattedItems = cart.map(c => ({
-        menu_item_id: c.item.id,
-        quantity: c.quantity
-      }));
-
       if (isOffline) {
         addToOfflineQueue({
           employee_id: scannedEmployee.id,
-          items: orderMode === 'menu' ? formattedItems : [],
-          ...(orderMode === 'total' ? { manual_total: getOrderTotal() } : {}),
+          items: [],
+          manual_total: getOrderTotal(),
           password: waiterPassword,
           queued_at: new Date().toISOString(),
         });
@@ -286,8 +236,8 @@ export default function WaiterPanel() {
       const res = await apiPost('/api/waiter/order', {
         employee_id: scannedEmployee.id,
         qr_session_id: scannedEmployee.qrSessionId,
-        items: orderMode === 'menu' ? formattedItems : [],
-        ...(orderMode === 'total' ? { manual_total: getOrderTotal() } : {}),
+        items: [],
+        manual_total: getOrderTotal(),
         password: waiterPassword
       });
 
@@ -312,8 +262,8 @@ export default function WaiterPanel() {
       if (isNetworkError) {
         addToOfflineQueue({
           employee_id: scannedEmployee.id,
-          items: orderMode === 'menu' ? cart.map(c => ({ menu_item_id: c.item.id, quantity: c.quantity })) : [],
-          ...(orderMode === 'total' ? { manual_total: getOrderTotal() } : {}),
+          items: [],
+          manual_total: getOrderTotal(),
           password: waiterPassword,
           queued_at: new Date().toISOString(),
         });
@@ -355,7 +305,7 @@ export default function WaiterPanel() {
   if (!user || user.role !== 'waiter') return null;
 
   return (
-    <div className="flex-1 max-w-5xl mx-auto w-full px-4 py-6 md:py-10 space-y-8 font-sans">
+    <div className="flex-1 max-w-5xl mx-auto w-full px-3 py-4 sm:px-4 sm:py-6 md:py-10 space-y-5 sm:space-y-8 font-sans">
       {/* Header banner */}
       <div className="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
@@ -375,10 +325,12 @@ export default function WaiterPanel() {
             id="waiter-reset-btn"
             onClick={() => {
               setScannedEmployee(null);
-              setCart([]);
+              setManualTotal('');
+              setWaiterPassword('');
+              setAuthError('');
               setStep('scan');
             }}
-            className="flex items-center gap-2 px-4 py-2 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-600 transition-all focus:outline-none"
+            className="flex min-h-11 items-center gap-2 px-4 py-2 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-600 transition-all focus:outline-none"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>New Scan / Lookup</span>
@@ -463,7 +415,7 @@ export default function WaiterPanel() {
 
             <div className="p-4 bg-blue-50/50 rounded-2xl text-xs text-slate-600 leading-relaxed border border-slate-100">
               <h4 className="font-bold text-primary mb-1">Authorization Instructions</h4>
-              <p>Verify that the employee has a valid corporate badge. Once identified, select meals and have the employee enter their account password to authorize the debit.</p>
+              <p>Verify the employee, enter the transaction total, and have them enter their account password to authorize the debit.</p>
             </div>
           </div>
 
@@ -471,149 +423,90 @@ export default function WaiterPanel() {
       )}
 
       {step === 'order' && scannedEmployee && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          
-          {/* Menu / items (8 columns) */}
-          <div className="lg:col-span-8 space-y-6">
-            <div className="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-slate-100 text-primary font-black flex items-center justify-center uppercase shadow-sm">
-                  {scannedEmployee.fullName.charAt(0)}
-                </div>
-                <div>
-                  <h4 className="text-xs font-extrabold text-primary">{scannedEmployee.fullName}</h4>
-                  <span className="text-[10px] text-slate-400 font-mono font-bold uppercase">{scannedEmployee.employeeId} &bull; {scannedEmployee.department}</span>
-                </div>
+        <div className="mx-auto w-full max-w-2xl space-y-4 sm:space-y-5">
+          <section className="flex flex-col gap-4 rounded-2xl sm:rounded-3xl border border-slate-100 bg-white p-4 sm:p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-base font-black uppercase text-primary shadow-sm">
+                {String(scannedEmployee.fullName || '?').charAt(0)}
               </div>
-              <div className="text-right">
-                <span className="text-[10px] font-bold text-slate-400 block uppercase">Available Balance</span>
-                <span className="text-base font-black text-success">{formatETB(scannedEmployee.balance)}</span>
+              <div className="min-w-0">
+                <h4 className="wrap-break-word text-sm font-extrabold text-primary sm:text-base">{scannedEmployee.fullName}</h4>
+                <p className="wrap-break-word text-xs font-bold text-slate-500">{scannedEmployee.employeeId} · {scannedEmployee.department || 'No department'}</p>
               </div>
             </div>
-
-            {/* Dishes selections */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm space-y-5">
-              <div className="flex items-center justify-between gap-3"><h3 className="text-xs font-black text-primary uppercase tracking-wider">Order Method</h3><div className="flex rounded-xl bg-slate-100 p-1 text-[10px] font-bold"><button onClick={() => setOrderMode('menu')} className={`rounded-lg px-3 py-2 ${orderMode === 'menu' ? 'bg-white text-primary shadow-sm' : 'text-slate-500'}`}>Menu</button><button onClick={() => setOrderMode('total')} className={`rounded-lg px-3 py-2 ${orderMode === 'total' ? 'bg-white text-primary shadow-sm' : 'text-slate-500'}`}>Enter Total</button></div></div>
-              {orderMode === 'menu' ? <><h3 className="text-xs font-black text-primary uppercase tracking-wider">Quick Select Meals</h3><div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
-                {menuItems.map((item) => (
-                  <button
-                    id={`waiter-add-${item.id}`}
-                    key={item.id}
-                    onClick={() => addToCart(item)}
-                    className="p-3 border border-slate-200 hover:border-primary rounded-2xl text-left hover:bg-slate-50/30 transition-all space-y-2 flex flex-col justify-between h-28"
-                  >
-                    <span className="font-extrabold text-primary line-clamp-2 leading-tight">{item.name}</span>
-                    <div className="flex justify-between items-end w-full">
-                      <span className="text-[10px] font-bold text-secondary">{formatETB(item.price)}</span>
-                      <div className="w-5 h-5 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-bold">
-                        +
-                      </div>
-                    </div>
-                  </button>
-                ))}
-              </div></> : <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-2"><label className="text-xs font-bold text-slate-700">Order total (ETB)</label><input type="number" min="0.01" step="0.01" inputMode="decimal" placeholder="Enter total amount" value={manualTotal} onChange={(e) => setManualTotal(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-lg font-bold text-primary outline-none focus:border-accent" /><p className="text-[10px] text-slate-500">The amount is checked against the employee wallet before the order is accepted.</p></div>}
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-emerald-50 px-3 py-2 sm:block sm:bg-transparent sm:px-0 sm:py-0 sm:text-right">
+              <span className="text-xs font-bold uppercase text-slate-500 sm:block sm:text-[10px]">Available balance</span>
+              <span className="text-base font-black text-success sm:text-lg">{formatETB(scannedEmployee.balance)}</span>
             </div>
-          </div>
+          </section>
 
-          {/* Subtotal & debit validation (4 columns) */}
-          <div className="lg:col-span-4 bg-white rounded-3xl p-5 border border-slate-100 shadow-sm space-y-5 text-xs">
+          <section className="space-y-5 rounded-2xl sm:rounded-3xl border border-slate-100 bg-white p-4 sm:p-6 shadow-sm">
             <div>
-              <h3 className="text-sm font-black text-primary tracking-tight">Active Tray Details</h3>
-              <p className="text-[10px] text-subtle-text font-medium mt-0.5">Meal selections ready to be authorized</p>
+              <h3 className="text-base font-black text-primary sm:text-lg">Enter Total</h3>
+              <p className="mt-1 text-xs text-subtle-text">Enter the full transaction amount. It must not exceed the employee’s available balance.</p>
             </div>
 
-            {orderMode === 'menu' && cart.length === 0 ? (
-              <div className="py-12 text-center text-slate-300 flex flex-col items-center justify-center space-y-2">
-                <UtensilsCrossed className="w-8 h-8" />
-                <p className="font-medium">No items in tray</p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {/* Cart list */}
-                {orderMode === 'menu' ? <div className="divide-y divide-slate-100 max-h-52 overflow-y-auto pr-1">
-                  {cart.map((c) => (
-                    <div key={c.item.id} className="py-3 flex items-center justify-between text-xs">
-                      <div className="min-w-0 flex-1">
-                        <h5 className="font-bold text-primary truncate">{c.item.name}</h5>
-                        <p className="text-[10px] text-slate-400">ETB {c.item.price} each</p>
-                      </div>
-                      <div className="flex items-center gap-1.5 flex-shrink-0">
-                        <button
-                          id={`waiter-cart-dec-${c.item.id}`}
-                          onClick={() => adjustCartQuantity(c.item.id, -1)}
-                          className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 min-h-[32px] min-w-[32px] flex items-center justify-center"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="font-bold text-primary w-4 text-center">{c.quantity}</span>
-                        <button
-                          id={`waiter-cart-inc-${c.item.id}`}
-                          onClick={() => adjustCartQuantity(c.item.id, 1)}
-                          className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 min-h-[32px] min-w-[32px] flex items-center justify-center"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div> : <div className="rounded-xl bg-slate-50 p-4 text-center"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Entered order total</p><p className="mt-1 text-2xl font-black text-primary">ETB {getOrderTotal().toFixed(2)}</p></div>}
+            <div className="space-y-2">
+              <label htmlFor="waiter-manual-total" className="text-sm font-bold text-slate-700">Total amount (ETB)</label>
+              <input
+                id="waiter-manual-total"
+                type="number"
+                min="0.01"
+                step="0.01"
+                inputMode="decimal"
+                enterKeyHint="done"
+                autoComplete="off"
+                placeholder="0.00"
+                value={manualTotal}
+                onChange={(event) => {
+                  setManualTotal(event.target.value);
+                  setAuthError('');
+                }}
+                className="min-h-16 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-2xl font-black text-primary outline-none focus:border-accent focus:bg-white sm:text-3xl"
+              />
+            </div>
 
-                {/* Subtotals */}
-                <div className="p-3 bg-slate-50 border border-slate-100 rounded-2xl space-y-1">
-                  <div className="flex justify-between text-slate-500">
-                    <span>Remaining Balance:</span>
-                    <span>ETB {scannedEmployee.balance}</span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm font-bold text-primary pt-2 border-t mt-1">
-                    <span>Total Debit:</span>
-                    <span className="text-secondary font-black">ETB {getOrderTotal().toFixed(2)}</span>
-                  </div>
-                </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
+              <span className="text-xs font-bold text-slate-600">Total to debit</span>
+              <span className="text-lg font-black text-primary">{formatETB(getOrderTotal())}</span>
+            </div>
 
-                {getOrderTotal() > scannedEmployee.balance && (
-                  <div className="p-3 bg-red-50 rounded-xl border border-red-100 text-danger text-[10px] font-bold flex gap-2 items-start">
-                    <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    <p>Overdraft error! Employee balance is insufficient.</p>
-                  </div>
-                )}
-
-                {/* Authorization form */}
-                {getOrderTotal() > 0 && getOrderTotal() <= scannedEmployee.balance && (
-                  <div className="space-y-3.5 pt-3 border-t">
-                    <div className="space-y-1.5">
-                      <label className="font-bold text-slate-700 flex items-center gap-1">
-                        <Lock className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Employee Account Password *</span>
-                      </label>
-                      <input
-                        id="waiter-auth-password"
-                        type="password"
-                        required
-                        placeholder="Employee types password to authorize..."
-                        value={waiterPassword}
-                        onChange={(e) => setWaiterPassword(e.target.value)}
-                        className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-accent"
-                      />
-                    </div>
-
-                    {authError && (
-                      <p className="text-[10px] font-bold text-danger bg-red-50 p-2.5 rounded-xl border border-red-200">{authError}</p>
-                    )}
-
-                    <button
-                      id="waiter-debit-submit-btn"
-                      onClick={handleConfirmDebit}
-                      disabled={!waiterPassword}
-                      className="w-full py-3.5 bg-primary hover:bg-secondary text-white font-bold uppercase text-[10px] tracking-wider rounded-xl transition-all shadow-md disabled:opacity-45"
-                    >
-                      Authorize & Debit Meal
-                    </button>
-                  </div>
-                )}
+            {getOrderTotal() > Number(scannedEmployee.balance || 0) && (
+              <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-100 bg-red-50 p-3 text-xs font-bold text-danger">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <p>The amount is above this employee’s available balance.</p>
               </div>
             )}
-          </div>
 
+            {getOrderTotal() > 0 && getOrderTotal() <= Number(scannedEmployee.balance || 0) && (
+              <div className="space-y-3 border-t border-slate-100 pt-4">
+                <label htmlFor="waiter-auth-password" className="flex items-center gap-2 text-sm font-bold text-slate-700">
+                  <Lock className="h-4 w-4 text-slate-400" />Employee account password
+                </label>
+                <input
+                  id="waiter-auth-password"
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  placeholder="Employee enters password"
+                  value={waiterPassword}
+                  onChange={(event) => setWaiterPassword(event.target.value)}
+                  className="min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base outline-none focus:border-accent focus:bg-white"
+                />
+              </div>
+            )}
+
+            {authError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-bold text-danger">{authError}</p>}
+
+            <button
+              id="waiter-debit-submit-btn"
+              onClick={handleConfirmDebit}
+              disabled={!waiterPassword || getOrderTotal() <= 0 || getOrderTotal() > Number(scannedEmployee.balance || 0)}
+              className="min-h-14 w-full rounded-xl bg-primary px-4 py-3 text-sm font-bold uppercase text-white shadow-md transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              Authorize & Debit Total
+            </button>
+          </section>
         </div>
       )}
 
@@ -647,7 +540,9 @@ export default function WaiterPanel() {
             id="waiter-success-close-btn"
             onClick={() => {
               setScannedEmployee(null);
-              setCart([]);
+              setManualTotal('');
+              setWaiterPassword('');
+              setAuthError('');
               setStep('scan');
             }}
             className="w-full py-3.5 bg-primary hover:bg-secondary text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all shadow-md min-h-[44px]"

@@ -63,6 +63,8 @@ export default function SuperAdminPortal() {
   const [managers, setManagers] = useState<Manager[]>([]);
   const [editingManager, setEditingManager] = useState<Manager | null>(null);
   const [cafes, setCafes] = useState<SuperAdminCafe[]>([]);
+  const [editingCafeId, setEditingCafeId] = useState<number | null>(null);
+  const [cafeEditForm, setCafeEditForm] = useState({ name: '', location: '', officeIds: [] as number[] });
   const [editingCafeManager, setEditingCafeManager] = useState<CafeManager | null>(null);
   const [cafeManagerEditForm, setCafeManagerEditForm] = useState({ employeeExternalId: '', fullname: '', email: '', phoneNumber: '', password: '' });
   const [editingOffice, setEditingOffice] = useState(false);
@@ -281,6 +283,38 @@ export default function SuperAdminPortal() {
     });
   };
 
+  const beginCafeEdit = (cafe: SuperAdminCafe) => {
+    setEditingCafeId(cafe.id);
+    setCafeEditForm({
+      name: cafe.name,
+      location: cafe.location ?? '',
+      officeIds: cafe.offices.map((office) => office.id),
+    });
+  };
+
+  const saveCafe = (event: React.FormEvent, cafeId: number) => {
+    event.preventDefault();
+    void reportResult(async () => {
+      await apiPatch(`/api/super-admin/cafes/${cafeId}`, {
+        name: cafeEditForm.name,
+        location: cafeEditForm.location,
+        office_ids: cafeEditForm.officeIds,
+      });
+      setEditingCafeId(null);
+      await loadCafes();
+    }, 'Cafe profile and office assignments updated successfully.');
+  };
+
+  const deleteCafe = (cafe: SuperAdminCafe) => {
+    if (!window.confirm(`Permanently delete ${cafe.name} and its cafe-manager/waiter accounts? Cafes with order history cannot be deleted.`)) return;
+    void reportResult(async () => {
+      await apiDelete(`/api/super-admin/cafes/${cafe.id}`);
+      setEditingCafeId(null);
+      if (editingCafeManager?.cafeId === cafe.id) setEditingCafeManager(null);
+      await loadCafes();
+    }, `Cafe "${cafe.name}" deleted successfully.`);
+  };
+
   const saveCafeManager = (event: React.FormEvent) => {
     event.preventDefault();
     if (!editingCafeManager) return;
@@ -482,7 +516,51 @@ export default function SuperAdminPortal() {
                     <h3 className="font-bold text-primary">{cafe.name} <span className={`ml-2 text-xs ${cafe.isActive ? 'text-emerald-700' : 'text-slate-500'}`}>{cafe.isActive ? 'Active cafe' : 'Disabled cafe'}</span></h3>
                     <p className="text-xs text-subtle-text">{cafe.location || 'No location'} · Offices: {cafe.offices.map((office) => office.name).join(', ') || 'None assigned'}</p>
                   </div>
+                  <div className="flex gap-2">
+                    <button type="button" onClick={() => editingCafeId === cafe.id ? setEditingCafeId(null) : beginCafeEdit(cafe)} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold">
+                      <Pencil className="h-3 w-3" />{editingCafeId === cafe.id ? 'Cancel edit' : 'Edit cafe'}
+                    </button>
+                    <button type="button" onClick={() => deleteCafe(cafe)} className="inline-flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700">
+                      <Trash2 className="h-3 w-3" />Delete cafe
+                    </button>
+                  </div>
                 </div>
+                {editingCafeId === cafe.id && (
+                  <form onSubmit={(event) => saveCafe(event, cafe.id)} className="mb-4 space-y-3 rounded-lg border border-slate-100 bg-slate-50 p-4">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <input required aria-label="Cafe name" value={cafeEditForm.name} onChange={(event) => setCafeEditForm({ ...cafeEditForm, name: event.target.value })} placeholder="Cafe name" className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+                      <input aria-label="Cafe location" value={cafeEditForm.location} onChange={(event) => setCafeEditForm({ ...cafeEditForm, location: event.target.value })} placeholder="Location" className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+                    </div>
+                    <fieldset className="space-y-2">
+                      <legend className="text-sm font-bold text-primary">Assigned offices</legend>
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {offices.map((office) => {
+                          const assigned = cafeEditForm.officeIds.includes(office.id);
+                          return (
+                            <label key={office.id} className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${office.isActive || assigned ? 'border-slate-200' : 'border-slate-100 text-slate-400'}`}>
+                              <input
+                                type="checkbox"
+                                checked={assigned}
+                                disabled={!office.isActive && !assigned}
+                                onChange={(event) => setCafeEditForm((current) => ({
+                                  ...current,
+                                  officeIds: event.target.checked
+                                    ? [...current.officeIds, office.id]
+                                    : current.officeIds.filter((id) => id !== office.id),
+                                }))}
+                              />
+                              {office.name}{!office.isActive && ' (disabled)'}
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                    <div className="flex gap-2">
+                      <button disabled={!cafeEditForm.officeIds.length} className="rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-50">Save cafe</button>
+                      <button type="button" onClick={() => setEditingCafeId(null)} className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold">Cancel</button>
+                    </div>
+                  </form>
+                )}
                 {cafe.managers.length === 0 && <p className="text-sm text-slate-500">No cafe-manager account assigned.</p>}
                 <div className="space-y-3">
                   {cafe.managers.map((manager) => {

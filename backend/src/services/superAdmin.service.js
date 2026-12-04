@@ -416,6 +416,82 @@ export const createSharedCafe = async (actor, payload) => {
   });
 };
 
+export const updateSharedCafe = async (actor, cafeId, payload) => {
+  return prisma.$transaction(async (tx) => {
+    const cafe = await tx.cafes.findUnique({
+      where: { id: cafeId },
+      select: {
+        id: true,
+        name: true,
+        head_office_id: true,
+        office_assignments: { select: { head_office_id: true } },
+      },
+    });
+    if (!cafe) throw new AppError("Cafe not found", 404);
+
+    if (payload.office_ids) {
+      const currentOfficeIds = [
+        ...(cafe.head_office_id ? [cafe.head_office_id] : []),
+        ...cafe.office_assignments.map((assignment) => assignment.head_office_id),
+      ];
+      const offices = await tx.head_offices.findMany({
+        where: {
+          id: { in: payload.office_ids },
+          OR: [{ is_active: true }, { id: { in: currentOfficeIds } }],
+        },
+        select: { id: true },
+      });
+      if (offices.length !== payload.office_ids.length) {
+        throw new AppError("One or more selected offices are unavailable", 400);
+      }
+
+      await tx.cafe_office_assignments.deleteMany({ where: { cafe_id: cafeId } });
+      await tx.cafe_office_assignments.createMany({
+        data: payload.office_ids.map((head_office_id) => ({ cafe_id: cafeId, head_office_id })),
+      });
+    }
+
+    const updated = await tx.cafes.update({
+      where: { id: cafeId },
+      data: {
+        ...(payload.name !== undefined ? { name: payload.name } : {}),
+        ...(payload.location !== undefined ? { location: payload.location } : {}),
+        ...(payload.office_ids ? { head_office_id: payload.office_ids.length === 1 ? payload.office_ids[0] : null } : {}),
+      },
+    });
+    await writeAdminAudit(actor.id, "super_admin.cafe.update", "cafes", cafeId, `Updated cafe ${updated.name}`, tx);
+    return updated;
+  });
+};
+
+export const deleteSharedCafe = async (actor, cafeId) => {
+  return prisma.$transaction(async (tx) => {
+    const cafe = await tx.cafes.findUnique({
+      where: { id: cafeId },
+      select: {
+        id: true,
+        name: true,
+        cafe_staff: { select: { user_id: true } },
+      },
+    });
+    if (!cafe) throw new AppError("Cafe not found", 404);
+
+    const orderCount = await tx.orders.count({ where: { cafe_id: cafeId } });
+    if (orderCount > 0) {
+      throw new AppError("This cafe has order history and cannot be deleted. Its records must be retained.", 409);
+    }
+
+    const staffIds = cafe.cafe_staff.map((staff) => staff.user_id);
+    await tx.feedback.updateMany({ where: { cafe_id: cafeId }, data: { cafe_id: null } });
+    await removeEmployeesAndRelatedRecords(tx, staffIds);
+    await tx.users.deleteMany({ where: { id: { in: staffIds } } });
+    await tx.cafes.delete({ where: { id: cafeId } });
+    await writeAdminAudit(actor.id, "super_admin.cafe.delete", "cafes", cafeId, `Deleted cafe ${cafe.name}`, tx);
+
+    return { id: cafeId };
+  });
+};
+
 export const getSuperAdminProfile = (userId) => prisma.users.findUnique({
   where: { id: userId },
   select: { id: true, employee_external_id: true, fullname: true, email: true, phone_number: true },

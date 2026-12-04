@@ -61,11 +61,11 @@ const normalizeEmployee = (e: any) => ({
 });
 
 const normalizeDepartment = (d: any) => ({
-  id: d.id,
-  name: d.name,
+  id: d.id ?? d.department_id,
+  name: d.name ?? d.department_name ?? d.department,
   employeeCount: d.employeeCount ?? d.employee_count ?? 0,
-  totalAllocated: d.totalAllocated ?? d.total_allocated ?? 0,
-  totalRedeemed: d.totalRedeemed ?? d.total_redeemed ?? 0,
+  totalAllocated: d.totalAllocated ?? d.total_allocated ?? d.total_money_given ?? d.original_allocated ?? 0,
+  totalRedeemed: d.totalRedeemed ?? d.total_redeemed ?? d.total_used ?? 0,
 });
 
 const normalizeOrder = (o: any) => ({
@@ -160,7 +160,16 @@ export default function ManagerPortal() {
       setCafesList(cafesRes?.data ?? []);
 
       const rawDepts = deptsRes?.data ?? deptsRes?.departments ?? [];
-      setDepartmentsList((Array.isArray(rawDepts) ? rawDepts : []).map(normalizeDepartment));
+      const reportDepartments = usageRes?.data?.departments ?? [];
+      const reportByDepartmentId = new Map<number, any>(
+        reportDepartments
+          .filter((department: any) => department.department_id != null)
+          .map((department: any) => [Number(department.department_id), department]),
+      );
+      setDepartmentsList((Array.isArray(rawDepts) ? rawDepts : []).map((department: any) => normalizeDepartment({
+        ...department,
+        ...reportByDepartmentId.get(Number(department.id)),
+      })));
 
       const rawLogs = logsRes?.data?.items ?? logsRes?.items ?? [];
       setAuditLogs(rawLogs.map(normalizeAuditLog));

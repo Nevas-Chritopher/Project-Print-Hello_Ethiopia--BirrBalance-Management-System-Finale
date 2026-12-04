@@ -6,6 +6,7 @@ import {
   createSharedCafe,
   createOfficeManager,
   deleteCafeManager,
+  deleteSharedCafe,
   changeSuperAdminPassword,
   deleteHeadOffice,
   deleteOfficeManager,
@@ -14,6 +15,7 @@ import {
   listSuperAdminCafes,
   listOfficeManagers,
   updateHeadOffice,
+  updateSharedCafe,
   updateCafeManager,
   updateOfficeManager,
   updateSuperAdminProfile,
@@ -23,6 +25,7 @@ import {
   validateOfficeManagerUpdate,
   validateOfficeUpdate,
   validateSharedCafeCreate,
+  validateSharedCafeUpdate,
   validateSuperAdminPasswordChange,
   validateSuperAdminProfileUpdate,
 } from "../validators/superAdmin.validators.js";
@@ -81,6 +84,18 @@ export const addSharedCafe = asyncHandler(async (req, res) => {
 
 export const getSuperAdminCafes = asyncHandler(async (_req, res) => {
   return successResponse(res, await listSuperAdminCafes(), "Cafes and assigned managers fetched successfully");
+});
+
+export const editSharedCafe = asyncHandler(async (req, res) => {
+  const cafeId = validateId({ id: req.params.cafeId }, "cafe id");
+  const cafe = await updateSharedCafe(req.user, cafeId, validateSharedCafeUpdate(req.body));
+  return successResponse(res, cafe, "Cafe updated successfully");
+});
+
+export const removeSharedCafe = asyncHandler(async (req, res) => {
+  const cafeId = validateId({ id: req.params.cafeId }, "cafe id");
+  const result = await deleteSharedCafe(req.user, cafeId);
+  return successResponse(res, result, "Cafe deleted successfully");
 });
 
 export const editCafeManager = asyncHandler(async (req, res) => {

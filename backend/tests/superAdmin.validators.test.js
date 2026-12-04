@@ -5,6 +5,7 @@ import { validateCafeReportQuery } from "../src/validators/cafe.validators.js";
 import {
   validateOfficeUpdate,
   validateSharedCafeCreate,
+  validateSharedCafeUpdate,
   validateSuperAdminProfileUpdate,
 } from "../src/validators/superAdmin.validators.js";
 
@@ -36,6 +37,19 @@ test("shared cafe validation requires at least one valid office", () => {
     office_ids: [0],
     manager: {},
   }), { statusCode: 400 });
+});
+
+test("shared cafe updates deduplicate office assignments and allow clearing location", () => {
+  assert.deepEqual(validateSharedCafeUpdate({
+    name: "Central Cafe",
+    location: "",
+    office_ids: [1, "2", 1],
+  }), {
+    name: "Central Cafe",
+    location: null,
+    office_ids: [1, 2],
+  });
+  assert.throws(() => validateSharedCafeUpdate({ office_ids: [] }), { statusCode: 400 });
 });
 
 test("super admin office updates preserve explicit false and location clearing", () => {

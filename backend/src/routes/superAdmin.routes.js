@@ -4,6 +4,7 @@ import { ROLES } from "../config/constants.js";
 import {
   addHeadOffice,
   addSharedCafe,
+  editSharedCafe,
   editCafeManager,
   addOfficeManager,
   editHeadOffice,
@@ -15,6 +16,7 @@ import {
   editOwnProfile,
   changeOwnPassword,
   removeHeadOffice,
+  removeSharedCafe,
   removeCafeManager,
   removeOfficeManager,
 } from "../controllers/superAdmin.controller.js";
@@ -32,6 +34,8 @@ router.patch("/offices/:id/managers/:managerId", editOfficeManager);
 router.delete("/offices/:id/managers/:managerId", removeOfficeManager);
 router.post("/cafes", addSharedCafe);
 router.get("/cafes", getSuperAdminCafes);
+router.patch("/cafes/:cafeId", editSharedCafe);
+router.delete("/cafes/:cafeId", removeSharedCafe);
 router.patch("/cafes/:cafeId/managers/:managerId", editCafeManager);
 router.delete("/cafes/:cafeId/managers/:managerId", removeCafeManager);
 router.get("/profile", getOwnProfile);

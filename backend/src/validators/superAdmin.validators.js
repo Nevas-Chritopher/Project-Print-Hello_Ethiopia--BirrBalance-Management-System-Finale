@@ -82,3 +82,21 @@ export const validateSharedCafeCreate = (body) => {
     },
   };
 };
+
+export const validateSharedCafeUpdate = (body) => {
+  const payload = {};
+  if (body.name !== undefined) payload.name = requireString(body.name, "name", 150);
+  if (body.location !== undefined) {
+    payload.location = body.location === "" || body.location === null
+      ? null
+      : optionalString(body.location, "location", 255);
+  }
+  if (body.office_ids !== undefined) {
+    if (!Array.isArray(body.office_ids) || body.office_ids.length === 0) {
+      throw new AppError("Select at least one office", 400);
+    }
+    payload.office_ids = [...new Set(body.office_ids.map((id) => toPositiveInt(id, "office_id")))];
+  }
+  if (Object.keys(payload).length === 0) throw new AppError("At least one cafe field is required", 400);
+  return payload;
+};
