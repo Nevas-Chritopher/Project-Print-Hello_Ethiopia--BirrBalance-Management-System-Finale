@@ -5,6 +5,6 @@ import { getAuditLogs } from "../controllers/audit.controller.js";
 
 const router = express.Router();
 
-router.get("/", authenticate, requireRole(ROLES.COMPANY_MANAGER), getAuditLogs);
+router.get("/", authenticate, requireRole(ROLES.COMPANY_MANAGER, ROLES.SUPER_ADMIN), getAuditLogs);
 
 export default router;

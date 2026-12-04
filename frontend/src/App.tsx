@@ -13,6 +13,7 @@ const ManagerPortal = lazy(() => import('./pages/manager/ManagerPortal'));
 const CafePortal = lazy(() => import('./pages/cafe/CafePortal'));
 const EmployeePortal = lazy(() => import('./pages/employee/EmployeePortal'));
 const WaiterPanel = lazy(() => import('./pages/waiter/WaiterPanel'));
+const SuperAdminPortal = lazy(() => import('./pages/superadmin/SuperAdminPortal'));
 
 const PortalLoading = () => (
   <div className="flex min-h-[60vh] items-center justify-center text-sm font-semibold text-subtle-text">
@@ -75,6 +76,7 @@ function Layout() {
         <main className={`flex-1 overflow-y-auto bg-page no-scrollbar focus:outline-none ${(user?.role === 'employee' || user?.role === 'manager' || user?.role === 'cafe') ? 'pt-16 md:pt-0' : ''}`}>
           <Suspense fallback={<PortalLoading />}>
             <Routes>
+            <Route path="/super-admin/*" element={<ProtectedRoute allowedRole="superadmin"><SuperAdminPortal /></ProtectedRoute>} />
             <Route path="/manager/*" element={<ProtectedRoute allowedRole="manager"><ManagerPortal /></ProtectedRoute>} />
             <Route path="/cafe/*" element={<ProtectedRoute allowedRole="cafe"><CafePortal /></ProtectedRoute>} />
             <Route path="/employee/*" element={<ProtectedRoute allowedRole="employee"><EmployeePortal /></ProtectedRoute>} />
@@ -101,6 +103,7 @@ function NotFound() {
       return;
     }
     const path = 
+      normalizeRole(user.role) === 'superadmin' ? '/super-admin/dashboard' :
       normalizeRole(user.role) === 'manager' ? '/manager/dashboard' :
       normalizeRole(user.role) === 'cafe' ? '/cafe/dashboard' :
       normalizeRole(user.role) === 'employee' ? '/employee/dashboard' :

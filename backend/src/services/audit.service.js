@@ -23,8 +23,11 @@ export const writeAuditLog = async (
   });
 };
 
-export const listAuditLogs = async (filters, pagination) => {
+export const listAuditLogs = async (filters, pagination, actor) => {
   const where = {
+    ...(actor.roles.includes("super_admin")
+      ? {}
+      : { users: { head_office_id: actor.headOfficeId } }),
     ...(filters.action ? { action: { contains: filters.action, mode: "insensitive" } } : {}),
     ...(filters.user_id ? { user_id: filters.user_id } : {}),
     ...(filters.from || filters.to

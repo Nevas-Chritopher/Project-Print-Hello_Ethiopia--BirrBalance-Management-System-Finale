@@ -144,7 +144,7 @@ export default function ManagerPortal() {
     try {
       const currentMonth = getCurrentEthiopianMonth();
       const [empsRes, cafesRes, deptsRes, logsRes, messagesRes, finRes, monthlyRes, usageRes] = await Promise.all([
-        apiGet('/api/company-manager/employees?limit=500').catch(() => ({ data: { items: [] } })),
+        apiGet('/api/company-manager/employees?limit=5000').catch(() => ({ data: { items: [] } })),
         apiGet('/api/company-manager/cafes').catch(() => ({ data: [] })),
         apiGet('/api/company-manager/departments').catch(() => ({ data: [] })),
         apiGet('/api/audit-logs?limit=50').catch(() => ({ data: { items: [] } })),
@@ -531,10 +531,9 @@ function ManagerCafesPage({
     const fullname = window.prompt('Manager name', mgr.fullName);
     if (!fullname) return;
     const phone_number = window.prompt('Phone number', mgr.phone || '') ?? '';
-    const department_id = window.prompt('Department ID (leave blank for none)', String(mgr.departmentId || ''));
     const password = window.prompt('New password (leave blank to keep current)', '') ?? '';
     try {
-      await apiPatch(`/api/company-manager/employees/${mgr.id}`, { fullname, phone_number: phone_number || null, department_id: department_id ? Number(department_id) : null, ...(password ? { password } : {}) });
+      await apiPatch(`/api/company-manager/employees/${mgr.id}`, { fullname, phone_number: phone_number || null, ...(password ? { password } : {}) });
       await onReload();
     } catch (err: any) { setError(err.message || 'Unable to update cafe manager'); }
   };
@@ -985,6 +984,8 @@ function ManagerEmployeesPage({
   const [newPassword, setNewPassword] = useState('');
   const [newPhone, setNewPhone] = useState('');
   const [formError, setFormError] = useState('');
+  const [editingEmployee, setEditingEmployee] = useState<any | null>(null);
+  const [employeeEditForm, setEmployeeEditForm] = useState({ fullname: '', departmentId: '', password: '' });
 
   // Delete modal
   const [deleteEmp, setDeleteEmp] = useState<any | null>(null);
@@ -1131,19 +1132,37 @@ function ManagerEmployeesPage({
       const action = emp.isActive ? 'deactivate' : 'activate';
       await apiPatch(`/api/company-manager/employees/${emp.id}/${action}`, {});
       onReload();
-    } catch (e) {
-      console.error(e);
+    } catch (e: any) {
+      setFormError(e.message || 'Unable to delete employee');
     }
   };
 
   const handleEditEmployee = async (emp: any) => {
-    const fullname = window.prompt('Employee name', emp.fullName);
-    if (!fullname) return;
-    const department_id = window.prompt('Department ID (leave blank for none)', String(emp.departmentId || ''));
-    const password = window.prompt('New 6-digit password (leave blank to keep current)', '') ?? '';
-    if (password && !/^\d{6}$/.test(password)) { setFormError('Employee password must be exactly 6 digits.'); return; }
+    setFormError('');
+    setEmployeeEditForm({
+      fullname: emp.fullName ?? '',
+      departmentId: emp.departmentId ? String(emp.departmentId) : '',
+      password: '',
+    });
+    setEditingEmployee(emp);
+  };
+
+  const saveEmployeeEdit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!editingEmployee) return;
+    const password = employeeEditForm.password.trim();
+    if (password && !/^\d{6}$/.test(password)) {
+      setFormError('Employee password must be exactly 6 digits.');
+      return;
+    }
     try {
-      await apiPatch(`/api/company-manager/employees/${emp.id}`, { fullname, department_id: department_id ? Number(department_id) : null, ...(password ? { password } : {}) });
+      await apiPatch(`/api/company-manager/employees/${editingEmployee.id}`, {
+        fullname: employeeEditForm.fullname.trim(),
+        department_id: employeeEditForm.departmentId ? Number(employeeEditForm.departmentId) : null,
+        ...(password ? { password } : {}),
+      });
+      setEditingEmployee(null);
+      setEmployeeEditForm({ fullname: '', departmentId: '', password: '' });
       await onReload();
     } catch (e: any) { setFormError(e.message || 'Unable to update employee'); }
   };
@@ -1159,9 +1178,9 @@ function ManagerEmployeesPage({
       await apiDelete(`/api/company-manager/employees/${deleteEmp.id}`);
       setDeleteEmp(null);
       setDeleteTypedConfirm('');
-      onReload();
-    } catch (e) {
-      console.error(e);
+      await onReload();
+    } catch (e: any) {
+      setFormError(e.message || 'Unable to delete employee');
     }
   };
 
@@ -1806,6 +1825,63 @@ function ManagerEmployeesPage({
         </div>
       )}
 
+      {editingEmployee && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+          <form onSubmit={saveEmployeeEdit} className="w-full max-w-md space-y-4 rounded-3xl bg-white p-6 shadow-2xl">
+            <div>
+              <h3 className="text-base font-black text-primary">Edit Employee</h3>
+              <p className="mt-1 text-xs text-subtle-text">Update the employee profile, department, or password.</p>
+            </div>
+            {formError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-bold text-danger">{formError}</p>}
+            <label className="block space-y-1.5 text-xs font-bold text-slate-700">
+              Full name
+              <input
+                required
+                value={employeeEditForm.fullname}
+                onChange={(event) => setEmployeeEditForm((current) => ({ ...current, fullname: event.target.value }))}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 font-normal"
+              />
+            </label>
+            <label className="block space-y-1.5 text-xs font-bold text-slate-700">
+              Department
+              <select
+                value={employeeEditForm.departmentId}
+                onChange={(event) => setEmployeeEditForm((current) => ({ ...current, departmentId: event.target.value }))}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 font-normal"
+              >
+                <option value="">Unassigned</option>
+                {departmentsList.map((department) => (
+                  <option key={department.id} value={department.id}>{department.name}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block space-y-1.5 text-xs font-bold text-slate-700">
+              New 6-digit password (optional)
+              <input
+                type="password"
+                inputMode="numeric"
+                maxLength={6}
+                value={employeeEditForm.password}
+                onChange={(event) => setEmployeeEditForm((current) => ({ ...current, password: event.target.value }))}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 font-normal"
+              />
+            </label>
+            <div className="flex gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => { setEditingEmployee(null); setFormError(''); }}
+                className="min-h-[44px] flex-1 rounded-xl border border-slate-200 font-bold"
+              >
+                Cancel
+              </button>
+              <button type="submit" className="min-h-[44px] flex-1 rounded-xl bg-primary font-bold text-white">
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
       {/* Delete Employee Confirmation Modal */}
       {deleteEmp && (
         <div id="delete-employee-modal" className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -2114,7 +2190,10 @@ function ManagerDepartmentsPage({
   };
 
   const handleDeleteDept = async (department: any) => {
-    if (!window.confirm(`Delete ${department.name}? Assigned employees will become unassigned.`)) return;
+    const assignedEmployees = employeesList.filter((employee) =>
+      employee.roles?.includes('employee') && employee.departmentId === department.id,
+    ).length;
+    if (!window.confirm(`Delete ${department.name}? This will permanently delete ${assignedEmployees} employee account(s) assigned to it, including their related balances and records.`)) return;
     try {
       await apiDelete(`/api/company-manager/departments/${department.id}`);
       await onReload();
@@ -2535,8 +2614,15 @@ function ManagerBalancePage({
       const data = response?.data ?? {};
       setAutomaticAllocationEnabled(Boolean(data.enabled));
       setApprovalRequests(data.approvals ?? []);
+      const currentAllocation = data.current_allocation;
       setSuccessAllocMsg(enabled
-        ? 'Automatic monthly calculation is on. A manager must approve each monthly allocation before funds are sent.'
+        ? currentAllocation
+          ? currentAllocation.alreadyProcessed
+            ? ['automatic', 'approved'].includes(currentAllocation.status)
+              ? `Automatic monthly allocation is on. ${currentAllocation.month} was already processed (${currentAllocation.allocated} credited, ${currentAllocation.skipped} already allocated); no duplicate credits were made.`
+              : `Automatic monthly allocation is on. The ${currentAllocation.month} allocation is currently ${currentAllocation.status}.`
+            : `Automatic monthly allocation is on. ${currentAllocation.allocated} employee(s) credited for ${currentAllocation.month}; ${currentAllocation.skipped} already had an allocation.`
+          : 'Automatic monthly allocation is on. The system will credit active employees at the start of each Ethiopian month using that month’s calendar.'
         : 'Automatic monthly calculation is off.');
     } catch (error: any) {
       setCalendarError(error.message || 'Could not update automatic allocation settings.');
@@ -2776,7 +2862,7 @@ function ManagerBalancePage({
              <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
                <div>
                  <p className="text-xs font-bold text-primary">Automatic Monthly Allocation</p>
-                 <p className="mt-1 text-[10px] text-slate-500">Calculates monthly amounts automatically. A manager must approve before money is credited.</p>
+                 <p className="mt-1 text-[10px] text-slate-500">Credits active employees automatically at the start of each Ethiopian month using that month’s working-day calendar. Existing allocations are not duplicated.</p>
                </div>
                <button
                  type="button"
@@ -2792,7 +2878,7 @@ function ManagerBalancePage({
              </div>
 
              <button type="button" onClick={requestApproval} disabled={approvalBusy || !selectedMonth || !allowancePreview} className="w-full rounded-xl border border-primary bg-white px-4 py-3 text-xs font-bold text-primary hover:bg-slate-50 disabled:opacity-50">
-               {approvalBusy ? 'Preparing...' : `Calculate and request approval for ${selectedMonth || 'selected month'}`}
+               {approvalBusy ? 'Preparing...' : `Prepare manual allocation request for ${selectedMonth || 'selected month'}`}
              </button>
 
             {/* Financial Commitment Preview section */}
@@ -2826,7 +2912,7 @@ function ManagerBalancePage({
         {/* Info rules cards */}
         <div className="space-y-6">
           <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
-            <h3 className="text-xs font-black text-primary uppercase tracking-wider">Monthly Allocation Approvals</h3>
+            <h3 className="text-xs font-black text-primary uppercase tracking-wider">Monthly Allocation Requests</h3>
             {approvalRequests.length === 0 && <p className="text-xs text-slate-500">No monthly allocation requests yet.</p>}
             <div className="space-y-3">
               {approvalRequests.map((request: any) => (
@@ -2835,7 +2921,7 @@ function ManagerBalancePage({
                     <div>
                       <p className="text-xs font-bold text-primary">{request.month}</p>
                       <p className="mt-1 text-[10px] text-slate-500">{request.employee_count ?? request.employeeCount} active employees · {formatETB(Number(request.amount))} each</p>
-                      <p className={`mt-1 text-[10px] font-bold ${request.status === 'pending' ? 'text-amber-700' : request.status === 'approved' ? 'text-green-700' : 'text-slate-500'}`}>{request.status}</p>
+                      <p className={`mt-1 text-[10px] font-bold ${request.status === 'pending' ? 'text-amber-700' : ['approved', 'automatic'].includes(request.status) ? 'text-green-700' : 'text-slate-500'}`}>{request.status === 'automatic' ? 'Automatically allocated' : request.status}</p>
                     </div>
                     {request.status === 'pending' && (
                       <button type="button" disabled={approvalBusy} onClick={() => approveRequest(request.id)} className="rounded-lg bg-primary px-3 py-2 text-[10px] font-bold text-white disabled:opacity-50">Approve & Allocate</button>

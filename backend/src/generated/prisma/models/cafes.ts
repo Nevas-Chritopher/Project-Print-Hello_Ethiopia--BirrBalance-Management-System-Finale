@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model cafes
- * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+ * 
  */
 export type cafesModel = runtime.Types.Result.DefaultSelection<Prisma.$cafesPayload>
 
@@ -28,10 +28,12 @@ export type AggregateCafes = {
 
 export type CafesAvgAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
 }
 
 export type CafesSumAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
 }
 
 export type CafesMinAggregateOutputType = {
@@ -39,6 +41,7 @@ export type CafesMinAggregateOutputType = {
   name: string | null
   location: string | null
   is_active: boolean | null
+  head_office_id: number | null
   created_at: Date | null
 }
 
@@ -47,6 +50,7 @@ export type CafesMaxAggregateOutputType = {
   name: string | null
   location: string | null
   is_active: boolean | null
+  head_office_id: number | null
   created_at: Date | null
 }
 
@@ -55,6 +59,7 @@ export type CafesCountAggregateOutputType = {
   name: number
   location: number
   is_active: number
+  head_office_id: number
   created_at: number
   _all: number
 }
@@ -62,10 +67,12 @@ export type CafesCountAggregateOutputType = {
 
 export type CafesAvgAggregateInputType = {
   id?: true
+  head_office_id?: true
 }
 
 export type CafesSumAggregateInputType = {
   id?: true
+  head_office_id?: true
 }
 
 export type CafesMinAggregateInputType = {
@@ -73,6 +80,7 @@ export type CafesMinAggregateInputType = {
   name?: true
   location?: true
   is_active?: true
+  head_office_id?: true
   created_at?: true
 }
 
@@ -81,6 +89,7 @@ export type CafesMaxAggregateInputType = {
   name?: true
   location?: true
   is_active?: true
+  head_office_id?: true
   created_at?: true
 }
 
@@ -89,6 +98,7 @@ export type CafesCountAggregateInputType = {
   name?: true
   location?: true
   is_active?: true
+  head_office_id?: true
   created_at?: true
   _all?: true
 }
@@ -184,6 +194,7 @@ export type CafesGroupByOutputType = {
   name: string
   location: string | null
   is_active: boolean | null
+  head_office_id: number | null
   created_at: Date | null
   _count: CafesCountAggregateOutputType | null
   _avg: CafesAvgAggregateOutputType | null
@@ -215,12 +226,15 @@ export type cafesWhereInput = {
   name?: Prisma.StringFilter<"cafes"> | string
   location?: Prisma.StringNullableFilter<"cafes"> | string | null
   is_active?: Prisma.BoolNullableFilter<"cafes"> | boolean | null
+  head_office_id?: Prisma.IntNullableFilter<"cafes"> | number | null
   created_at?: Prisma.DateTimeNullableFilter<"cafes"> | Date | string | null
   cafe_staff?: Prisma.Cafe_staffListRelationFilter
   feedback?: Prisma.FeedbackListRelationFilter
   menu_items?: Prisma.Menu_itemsListRelationFilter
   orders?: Prisma.OrdersListRelationFilter
   qr_sessions?: Prisma.Qr_sessionsListRelationFilter
+  office_assignments?: Prisma.Cafe_office_assignmentsListRelationFilter
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
 }
 
 export type cafesOrderByWithRelationInput = {
@@ -228,12 +242,15 @@ export type cafesOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   cafe_staff?: Prisma.cafe_staffOrderByRelationAggregateInput
   feedback?: Prisma.feedbackOrderByRelationAggregateInput
   menu_items?: Prisma.menu_itemsOrderByRelationAggregateInput
   orders?: Prisma.ordersOrderByRelationAggregateInput
   qr_sessions?: Prisma.qr_sessionsOrderByRelationAggregateInput
+  office_assignments?: Prisma.cafe_office_assignmentsOrderByRelationAggregateInput
+  head_office?: Prisma.head_officesOrderByWithRelationInput
 }
 
 export type cafesWhereUniqueInput = Prisma.AtLeast<{
@@ -244,12 +261,15 @@ export type cafesWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"cafes"> | string
   location?: Prisma.StringNullableFilter<"cafes"> | string | null
   is_active?: Prisma.BoolNullableFilter<"cafes"> | boolean | null
+  head_office_id?: Prisma.IntNullableFilter<"cafes"> | number | null
   created_at?: Prisma.DateTimeNullableFilter<"cafes"> | Date | string | null
   cafe_staff?: Prisma.Cafe_staffListRelationFilter
   feedback?: Prisma.FeedbackListRelationFilter
   menu_items?: Prisma.Menu_itemsListRelationFilter
   orders?: Prisma.OrdersListRelationFilter
   qr_sessions?: Prisma.Qr_sessionsListRelationFilter
+  office_assignments?: Prisma.Cafe_office_assignmentsListRelationFilter
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
 }, "id">
 
 export type cafesOrderByWithAggregationInput = {
@@ -257,6 +277,7 @@ export type cafesOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.cafesCountOrderByAggregateInput
   _avg?: Prisma.cafesAvgOrderByAggregateInput
@@ -273,6 +294,7 @@ export type cafesScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"cafes"> | string
   location?: Prisma.StringNullableWithAggregatesFilter<"cafes"> | string | null
   is_active?: Prisma.BoolNullableWithAggregatesFilter<"cafes"> | boolean | null
+  head_office_id?: Prisma.IntNullableWithAggregatesFilter<"cafes"> | number | null
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"cafes"> | Date | string | null
 }
 
@@ -286,6 +308,8 @@ export type cafesCreateInput = {
   menu_items?: Prisma.menu_itemsCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsCreateNestedManyWithoutCafesInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutCafesInput
 }
 
 export type cafesUncheckedCreateInput = {
@@ -293,12 +317,14 @@ export type cafesUncheckedCreateInput = {
   name: string
   location?: string | null
   is_active?: boolean | null
+  head_office_id?: number | null
   created_at?: Date | string | null
   cafe_staff?: Prisma.cafe_staffUncheckedCreateNestedManyWithoutCafesInput
   feedback?: Prisma.feedbackUncheckedCreateNestedManyWithoutCafesInput
   menu_items?: Prisma.menu_itemsUncheckedCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsUncheckedCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedCreateNestedManyWithoutCafesInput
 }
 
 export type cafesUpdateInput = {
@@ -311,6 +337,8 @@ export type cafesUpdateInput = {
   menu_items?: Prisma.menu_itemsUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUpdateManyWithoutCafesNestedInput
   qr_sessions?: Prisma.qr_sessionsUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUpdateManyWithoutCafesNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutCafesNestedInput
 }
 
 export type cafesUncheckedUpdateInput = {
@@ -318,12 +346,14 @@ export type cafesUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cafe_staff?: Prisma.cafe_staffUncheckedUpdateManyWithoutCafesNestedInput
   feedback?: Prisma.feedbackUncheckedUpdateManyWithoutCafesNestedInput
   menu_items?: Prisma.menu_itemsUncheckedUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutCafesNestedInput
   qr_sessions?: Prisma.qr_sessionsUncheckedUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedUpdateManyWithoutCafesNestedInput
 }
 
 export type cafesCreateManyInput = {
@@ -331,6 +361,7 @@ export type cafesCreateManyInput = {
   name: string
   location?: string | null
   is_active?: boolean | null
+  head_office_id?: number | null
   created_at?: Date | string | null
 }
 
@@ -346,6 +377,7 @@ export type cafesUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -354,16 +386,28 @@ export type CafesScalarRelationFilter = {
   isNot?: Prisma.cafesWhereInput
 }
 
+export type CafesListRelationFilter = {
+  every?: Prisma.cafesWhereInput
+  some?: Prisma.cafesWhereInput
+  none?: Prisma.cafesWhereInput
+}
+
+export type cafesOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type cafesCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type cafesAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
 }
 
 export type cafesMaxOrderByAggregateInput = {
@@ -371,6 +415,7 @@ export type cafesMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -379,11 +424,13 @@ export type cafesMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type cafesSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
 }
 
 export type CafesNullableScalarRelationFilter = {
@@ -405,8 +452,64 @@ export type cafesUpdateOneRequiredWithoutCafe_staffNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.cafesUpdateToOneWithWhereWithoutCafe_staffInput, Prisma.cafesUpdateWithoutCafe_staffInput>, Prisma.cafesUncheckedUpdateWithoutCafe_staffInput>
 }
 
+export type cafesCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.cafesCreateWithoutHead_officeInput, Prisma.cafesUncheckedCreateWithoutHead_officeInput> | Prisma.cafesCreateWithoutHead_officeInput[] | Prisma.cafesUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.cafesCreateOrConnectWithoutHead_officeInput | Prisma.cafesCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.cafesCreateManyHead_officeInputEnvelope
+  connect?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+}
+
+export type cafesUncheckedCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.cafesCreateWithoutHead_officeInput, Prisma.cafesUncheckedCreateWithoutHead_officeInput> | Prisma.cafesCreateWithoutHead_officeInput[] | Prisma.cafesUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.cafesCreateOrConnectWithoutHead_officeInput | Prisma.cafesCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.cafesCreateManyHead_officeInputEnvelope
+  connect?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+}
+
+export type cafesUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.cafesCreateWithoutHead_officeInput, Prisma.cafesUncheckedCreateWithoutHead_officeInput> | Prisma.cafesCreateWithoutHead_officeInput[] | Prisma.cafesUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.cafesCreateOrConnectWithoutHead_officeInput | Prisma.cafesCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.cafesUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.cafesUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.cafesCreateManyHead_officeInputEnvelope
+  set?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+  disconnect?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+  delete?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+  connect?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+  update?: Prisma.cafesUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.cafesUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.cafesUpdateManyWithWhereWithoutHead_officeInput | Prisma.cafesUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.cafesScalarWhereInput | Prisma.cafesScalarWhereInput[]
+}
+
+export type cafesUncheckedUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.cafesCreateWithoutHead_officeInput, Prisma.cafesUncheckedCreateWithoutHead_officeInput> | Prisma.cafesCreateWithoutHead_officeInput[] | Prisma.cafesUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.cafesCreateOrConnectWithoutHead_officeInput | Prisma.cafesCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.cafesUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.cafesUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.cafesCreateManyHead_officeInputEnvelope
+  set?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+  disconnect?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+  delete?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+  connect?: Prisma.cafesWhereUniqueInput | Prisma.cafesWhereUniqueInput[]
+  update?: Prisma.cafesUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.cafesUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.cafesUpdateManyWithWhereWithoutHead_officeInput | Prisma.cafesUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.cafesScalarWhereInput | Prisma.cafesScalarWhereInput[]
+}
+
 export type NullableBoolFieldUpdateOperationsInput = {
   set?: boolean | null
+}
+
+export type cafesCreateNestedOneWithoutOffice_assignmentsInput = {
+  create?: Prisma.XOR<Prisma.cafesCreateWithoutOffice_assignmentsInput, Prisma.cafesUncheckedCreateWithoutOffice_assignmentsInput>
+  connectOrCreate?: Prisma.cafesCreateOrConnectWithoutOffice_assignmentsInput
+  connect?: Prisma.cafesWhereUniqueInput
+}
+
+export type cafesUpdateOneRequiredWithoutOffice_assignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.cafesCreateWithoutOffice_assignmentsInput, Prisma.cafesUncheckedCreateWithoutOffice_assignmentsInput>
+  connectOrCreate?: Prisma.cafesCreateOrConnectWithoutOffice_assignmentsInput
+  upsert?: Prisma.cafesUpsertWithoutOffice_assignmentsInput
+  connect?: Prisma.cafesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.cafesUpdateToOneWithWhereWithoutOffice_assignmentsInput, Prisma.cafesUpdateWithoutOffice_assignmentsInput>, Prisma.cafesUncheckedUpdateWithoutOffice_assignmentsInput>
 }
 
 export type cafesCreateNestedOneWithoutFeedbackInput = {
@@ -476,6 +579,8 @@ export type cafesCreateWithoutCafe_staffInput = {
   menu_items?: Prisma.menu_itemsCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsCreateNestedManyWithoutCafesInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutCafesInput
 }
 
 export type cafesUncheckedCreateWithoutCafe_staffInput = {
@@ -483,11 +588,13 @@ export type cafesUncheckedCreateWithoutCafe_staffInput = {
   name: string
   location?: string | null
   is_active?: boolean | null
+  head_office_id?: number | null
   created_at?: Date | string | null
   feedback?: Prisma.feedbackUncheckedCreateNestedManyWithoutCafesInput
   menu_items?: Prisma.menu_itemsUncheckedCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsUncheckedCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedCreateNestedManyWithoutCafesInput
 }
 
 export type cafesCreateOrConnectWithoutCafe_staffInput = {
@@ -515,6 +622,8 @@ export type cafesUpdateWithoutCafe_staffInput = {
   menu_items?: Prisma.menu_itemsUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUpdateManyWithoutCafesNestedInput
   qr_sessions?: Prisma.qr_sessionsUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUpdateManyWithoutCafesNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutCafesNestedInput
 }
 
 export type cafesUncheckedUpdateWithoutCafe_staffInput = {
@@ -522,7 +631,144 @@ export type cafesUncheckedUpdateWithoutCafe_staffInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback?: Prisma.feedbackUncheckedUpdateManyWithoutCafesNestedInput
+  menu_items?: Prisma.menu_itemsUncheckedUpdateManyWithoutCafesNestedInput
+  orders?: Prisma.ordersUncheckedUpdateManyWithoutCafesNestedInput
+  qr_sessions?: Prisma.qr_sessionsUncheckedUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedUpdateManyWithoutCafesNestedInput
+}
+
+export type cafesCreateWithoutHead_officeInput = {
+  name: string
+  location?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string | null
+  cafe_staff?: Prisma.cafe_staffCreateNestedManyWithoutCafesInput
+  feedback?: Prisma.feedbackCreateNestedManyWithoutCafesInput
+  menu_items?: Prisma.menu_itemsCreateNestedManyWithoutCafesInput
+  orders?: Prisma.ordersCreateNestedManyWithoutCafesInput
+  qr_sessions?: Prisma.qr_sessionsCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsCreateNestedManyWithoutCafesInput
+}
+
+export type cafesUncheckedCreateWithoutHead_officeInput = {
+  id?: number
+  name: string
+  location?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string | null
+  cafe_staff?: Prisma.cafe_staffUncheckedCreateNestedManyWithoutCafesInput
+  feedback?: Prisma.feedbackUncheckedCreateNestedManyWithoutCafesInput
+  menu_items?: Prisma.menu_itemsUncheckedCreateNestedManyWithoutCafesInput
+  orders?: Prisma.ordersUncheckedCreateNestedManyWithoutCafesInput
+  qr_sessions?: Prisma.qr_sessionsUncheckedCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedCreateNestedManyWithoutCafesInput
+}
+
+export type cafesCreateOrConnectWithoutHead_officeInput = {
+  where: Prisma.cafesWhereUniqueInput
+  create: Prisma.XOR<Prisma.cafesCreateWithoutHead_officeInput, Prisma.cafesUncheckedCreateWithoutHead_officeInput>
+}
+
+export type cafesCreateManyHead_officeInputEnvelope = {
+  data: Prisma.cafesCreateManyHead_officeInput | Prisma.cafesCreateManyHead_officeInput[]
+  skipDuplicates?: boolean
+}
+
+export type cafesUpsertWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.cafesWhereUniqueInput
+  update: Prisma.XOR<Prisma.cafesUpdateWithoutHead_officeInput, Prisma.cafesUncheckedUpdateWithoutHead_officeInput>
+  create: Prisma.XOR<Prisma.cafesCreateWithoutHead_officeInput, Prisma.cafesUncheckedCreateWithoutHead_officeInput>
+}
+
+export type cafesUpdateWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.cafesWhereUniqueInput
+  data: Prisma.XOR<Prisma.cafesUpdateWithoutHead_officeInput, Prisma.cafesUncheckedUpdateWithoutHead_officeInput>
+}
+
+export type cafesUpdateManyWithWhereWithoutHead_officeInput = {
+  where: Prisma.cafesScalarWhereInput
+  data: Prisma.XOR<Prisma.cafesUpdateManyMutationInput, Prisma.cafesUncheckedUpdateManyWithoutHead_officeInput>
+}
+
+export type cafesScalarWhereInput = {
+  AND?: Prisma.cafesScalarWhereInput | Prisma.cafesScalarWhereInput[]
+  OR?: Prisma.cafesScalarWhereInput[]
+  NOT?: Prisma.cafesScalarWhereInput | Prisma.cafesScalarWhereInput[]
+  id?: Prisma.IntFilter<"cafes"> | number
+  name?: Prisma.StringFilter<"cafes"> | string
+  location?: Prisma.StringNullableFilter<"cafes"> | string | null
+  is_active?: Prisma.BoolNullableFilter<"cafes"> | boolean | null
+  head_office_id?: Prisma.IntNullableFilter<"cafes"> | number | null
+  created_at?: Prisma.DateTimeNullableFilter<"cafes"> | Date | string | null
+}
+
+export type cafesCreateWithoutOffice_assignmentsInput = {
+  name: string
+  location?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string | null
+  cafe_staff?: Prisma.cafe_staffCreateNestedManyWithoutCafesInput
+  feedback?: Prisma.feedbackCreateNestedManyWithoutCafesInput
+  menu_items?: Prisma.menu_itemsCreateNestedManyWithoutCafesInput
+  orders?: Prisma.ordersCreateNestedManyWithoutCafesInput
+  qr_sessions?: Prisma.qr_sessionsCreateNestedManyWithoutCafesInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutCafesInput
+}
+
+export type cafesUncheckedCreateWithoutOffice_assignmentsInput = {
+  id?: number
+  name: string
+  location?: string | null
+  is_active?: boolean | null
+  head_office_id?: number | null
+  created_at?: Date | string | null
+  cafe_staff?: Prisma.cafe_staffUncheckedCreateNestedManyWithoutCafesInput
+  feedback?: Prisma.feedbackUncheckedCreateNestedManyWithoutCafesInput
+  menu_items?: Prisma.menu_itemsUncheckedCreateNestedManyWithoutCafesInput
+  orders?: Prisma.ordersUncheckedCreateNestedManyWithoutCafesInput
+  qr_sessions?: Prisma.qr_sessionsUncheckedCreateNestedManyWithoutCafesInput
+}
+
+export type cafesCreateOrConnectWithoutOffice_assignmentsInput = {
+  where: Prisma.cafesWhereUniqueInput
+  create: Prisma.XOR<Prisma.cafesCreateWithoutOffice_assignmentsInput, Prisma.cafesUncheckedCreateWithoutOffice_assignmentsInput>
+}
+
+export type cafesUpsertWithoutOffice_assignmentsInput = {
+  update: Prisma.XOR<Prisma.cafesUpdateWithoutOffice_assignmentsInput, Prisma.cafesUncheckedUpdateWithoutOffice_assignmentsInput>
+  create: Prisma.XOR<Prisma.cafesCreateWithoutOffice_assignmentsInput, Prisma.cafesUncheckedCreateWithoutOffice_assignmentsInput>
+  where?: Prisma.cafesWhereInput
+}
+
+export type cafesUpdateToOneWithWhereWithoutOffice_assignmentsInput = {
+  where?: Prisma.cafesWhereInput
+  data: Prisma.XOR<Prisma.cafesUpdateWithoutOffice_assignmentsInput, Prisma.cafesUncheckedUpdateWithoutOffice_assignmentsInput>
+}
+
+export type cafesUpdateWithoutOffice_assignmentsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cafe_staff?: Prisma.cafe_staffUpdateManyWithoutCafesNestedInput
+  feedback?: Prisma.feedbackUpdateManyWithoutCafesNestedInput
+  menu_items?: Prisma.menu_itemsUpdateManyWithoutCafesNestedInput
+  orders?: Prisma.ordersUpdateManyWithoutCafesNestedInput
+  qr_sessions?: Prisma.qr_sessionsUpdateManyWithoutCafesNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutCafesNestedInput
+}
+
+export type cafesUncheckedUpdateWithoutOffice_assignmentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cafe_staff?: Prisma.cafe_staffUncheckedUpdateManyWithoutCafesNestedInput
   feedback?: Prisma.feedbackUncheckedUpdateManyWithoutCafesNestedInput
   menu_items?: Prisma.menu_itemsUncheckedUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutCafesNestedInput
@@ -538,6 +784,8 @@ export type cafesCreateWithoutFeedbackInput = {
   menu_items?: Prisma.menu_itemsCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsCreateNestedManyWithoutCafesInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutCafesInput
 }
 
 export type cafesUncheckedCreateWithoutFeedbackInput = {
@@ -545,11 +793,13 @@ export type cafesUncheckedCreateWithoutFeedbackInput = {
   name: string
   location?: string | null
   is_active?: boolean | null
+  head_office_id?: number | null
   created_at?: Date | string | null
   cafe_staff?: Prisma.cafe_staffUncheckedCreateNestedManyWithoutCafesInput
   menu_items?: Prisma.menu_itemsUncheckedCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsUncheckedCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedCreateNestedManyWithoutCafesInput
 }
 
 export type cafesCreateOrConnectWithoutFeedbackInput = {
@@ -577,6 +827,8 @@ export type cafesUpdateWithoutFeedbackInput = {
   menu_items?: Prisma.menu_itemsUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUpdateManyWithoutCafesNestedInput
   qr_sessions?: Prisma.qr_sessionsUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUpdateManyWithoutCafesNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutCafesNestedInput
 }
 
 export type cafesUncheckedUpdateWithoutFeedbackInput = {
@@ -584,11 +836,13 @@ export type cafesUncheckedUpdateWithoutFeedbackInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cafe_staff?: Prisma.cafe_staffUncheckedUpdateManyWithoutCafesNestedInput
   menu_items?: Prisma.menu_itemsUncheckedUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutCafesNestedInput
   qr_sessions?: Prisma.qr_sessionsUncheckedUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedUpdateManyWithoutCafesNestedInput
 }
 
 export type cafesCreateWithoutMenu_itemsInput = {
@@ -600,6 +854,8 @@ export type cafesCreateWithoutMenu_itemsInput = {
   feedback?: Prisma.feedbackCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsCreateNestedManyWithoutCafesInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutCafesInput
 }
 
 export type cafesUncheckedCreateWithoutMenu_itemsInput = {
@@ -607,11 +863,13 @@ export type cafesUncheckedCreateWithoutMenu_itemsInput = {
   name: string
   location?: string | null
   is_active?: boolean | null
+  head_office_id?: number | null
   created_at?: Date | string | null
   cafe_staff?: Prisma.cafe_staffUncheckedCreateNestedManyWithoutCafesInput
   feedback?: Prisma.feedbackUncheckedCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsUncheckedCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedCreateNestedManyWithoutCafesInput
 }
 
 export type cafesCreateOrConnectWithoutMenu_itemsInput = {
@@ -639,6 +897,8 @@ export type cafesUpdateWithoutMenu_itemsInput = {
   feedback?: Prisma.feedbackUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUpdateManyWithoutCafesNestedInput
   qr_sessions?: Prisma.qr_sessionsUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUpdateManyWithoutCafesNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutCafesNestedInput
 }
 
 export type cafesUncheckedUpdateWithoutMenu_itemsInput = {
@@ -646,11 +906,13 @@ export type cafesUncheckedUpdateWithoutMenu_itemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cafe_staff?: Prisma.cafe_staffUncheckedUpdateManyWithoutCafesNestedInput
   feedback?: Prisma.feedbackUncheckedUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutCafesNestedInput
   qr_sessions?: Prisma.qr_sessionsUncheckedUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedUpdateManyWithoutCafesNestedInput
 }
 
 export type cafesCreateWithoutQr_sessionsInput = {
@@ -662,6 +924,8 @@ export type cafesCreateWithoutQr_sessionsInput = {
   feedback?: Prisma.feedbackCreateNestedManyWithoutCafesInput
   menu_items?: Prisma.menu_itemsCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsCreateNestedManyWithoutCafesInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutCafesInput
 }
 
 export type cafesUncheckedCreateWithoutQr_sessionsInput = {
@@ -669,11 +933,13 @@ export type cafesUncheckedCreateWithoutQr_sessionsInput = {
   name: string
   location?: string | null
   is_active?: boolean | null
+  head_office_id?: number | null
   created_at?: Date | string | null
   cafe_staff?: Prisma.cafe_staffUncheckedCreateNestedManyWithoutCafesInput
   feedback?: Prisma.feedbackUncheckedCreateNestedManyWithoutCafesInput
   menu_items?: Prisma.menu_itemsUncheckedCreateNestedManyWithoutCafesInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedCreateNestedManyWithoutCafesInput
 }
 
 export type cafesCreateOrConnectWithoutQr_sessionsInput = {
@@ -701,6 +967,8 @@ export type cafesUpdateWithoutQr_sessionsInput = {
   feedback?: Prisma.feedbackUpdateManyWithoutCafesNestedInput
   menu_items?: Prisma.menu_itemsUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUpdateManyWithoutCafesNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutCafesNestedInput
 }
 
 export type cafesUncheckedUpdateWithoutQr_sessionsInput = {
@@ -708,11 +976,13 @@ export type cafesUncheckedUpdateWithoutQr_sessionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cafe_staff?: Prisma.cafe_staffUncheckedUpdateManyWithoutCafesNestedInput
   feedback?: Prisma.feedbackUncheckedUpdateManyWithoutCafesNestedInput
   menu_items?: Prisma.menu_itemsUncheckedUpdateManyWithoutCafesNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedUpdateManyWithoutCafesNestedInput
 }
 
 export type cafesCreateWithoutOrdersInput = {
@@ -724,6 +994,8 @@ export type cafesCreateWithoutOrdersInput = {
   feedback?: Prisma.feedbackCreateNestedManyWithoutCafesInput
   menu_items?: Prisma.menu_itemsCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsCreateNestedManyWithoutCafesInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutCafesInput
 }
 
 export type cafesUncheckedCreateWithoutOrdersInput = {
@@ -731,11 +1003,13 @@ export type cafesUncheckedCreateWithoutOrdersInput = {
   name: string
   location?: string | null
   is_active?: boolean | null
+  head_office_id?: number | null
   created_at?: Date | string | null
   cafe_staff?: Prisma.cafe_staffUncheckedCreateNestedManyWithoutCafesInput
   feedback?: Prisma.feedbackUncheckedCreateNestedManyWithoutCafesInput
   menu_items?: Prisma.menu_itemsUncheckedCreateNestedManyWithoutCafesInput
   qr_sessions?: Prisma.qr_sessionsUncheckedCreateNestedManyWithoutCafesInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedCreateNestedManyWithoutCafesInput
 }
 
 export type cafesCreateOrConnectWithoutOrdersInput = {
@@ -763,9 +1037,46 @@ export type cafesUpdateWithoutOrdersInput = {
   feedback?: Prisma.feedbackUpdateManyWithoutCafesNestedInput
   menu_items?: Prisma.menu_itemsUpdateManyWithoutCafesNestedInput
   qr_sessions?: Prisma.qr_sessionsUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUpdateManyWithoutCafesNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutCafesNestedInput
 }
 
 export type cafesUncheckedUpdateWithoutOrdersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cafe_staff?: Prisma.cafe_staffUncheckedUpdateManyWithoutCafesNestedInput
+  feedback?: Prisma.feedbackUncheckedUpdateManyWithoutCafesNestedInput
+  menu_items?: Prisma.menu_itemsUncheckedUpdateManyWithoutCafesNestedInput
+  qr_sessions?: Prisma.qr_sessionsUncheckedUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedUpdateManyWithoutCafesNestedInput
+}
+
+export type cafesCreateManyHead_officeInput = {
+  id?: number
+  name: string
+  location?: string | null
+  is_active?: boolean | null
+  created_at?: Date | string | null
+}
+
+export type cafesUpdateWithoutHead_officeInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cafe_staff?: Prisma.cafe_staffUpdateManyWithoutCafesNestedInput
+  feedback?: Prisma.feedbackUpdateManyWithoutCafesNestedInput
+  menu_items?: Prisma.menu_itemsUpdateManyWithoutCafesNestedInput
+  orders?: Prisma.ordersUpdateManyWithoutCafesNestedInput
+  qr_sessions?: Prisma.qr_sessionsUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUpdateManyWithoutCafesNestedInput
+}
+
+export type cafesUncheckedUpdateWithoutHead_officeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -774,7 +1085,17 @@ export type cafesUncheckedUpdateWithoutOrdersInput = {
   cafe_staff?: Prisma.cafe_staffUncheckedUpdateManyWithoutCafesNestedInput
   feedback?: Prisma.feedbackUncheckedUpdateManyWithoutCafesNestedInput
   menu_items?: Prisma.menu_itemsUncheckedUpdateManyWithoutCafesNestedInput
+  orders?: Prisma.ordersUncheckedUpdateManyWithoutCafesNestedInput
   qr_sessions?: Prisma.qr_sessionsUncheckedUpdateManyWithoutCafesNestedInput
+  office_assignments?: Prisma.cafe_office_assignmentsUncheckedUpdateManyWithoutCafesNestedInput
+}
+
+export type cafesUncheckedUpdateManyWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -788,6 +1109,7 @@ export type CafesCountOutputType = {
   menu_items: number
   orders: number
   qr_sessions: number
+  office_assignments: number
 }
 
 export type CafesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -796,6 +1118,7 @@ export type CafesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   menu_items?: boolean | CafesCountOutputTypeCountMenu_itemsArgs
   orders?: boolean | CafesCountOutputTypeCountOrdersArgs
   qr_sessions?: boolean | CafesCountOutputTypeCountQr_sessionsArgs
+  office_assignments?: boolean | CafesCountOutputTypeCountOffice_assignmentsArgs
 }
 
 /**
@@ -843,18 +1166,28 @@ export type CafesCountOutputTypeCountQr_sessionsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.qr_sessionsWhereInput
 }
 
+/**
+ * CafesCountOutputType without action
+ */
+export type CafesCountOutputTypeCountOffice_assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.cafe_office_assignmentsWhereInput
+}
+
 
 export type cafesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   location?: boolean
   is_active?: boolean
+  head_office_id?: boolean
   created_at?: boolean
   cafe_staff?: boolean | Prisma.cafes$cafe_staffArgs<ExtArgs>
   feedback?: boolean | Prisma.cafes$feedbackArgs<ExtArgs>
   menu_items?: boolean | Prisma.cafes$menu_itemsArgs<ExtArgs>
   orders?: boolean | Prisma.cafes$ordersArgs<ExtArgs>
   qr_sessions?: boolean | Prisma.cafes$qr_sessionsArgs<ExtArgs>
+  office_assignments?: boolean | Prisma.cafes$office_assignmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.cafes$head_officeArgs<ExtArgs>
   _count?: boolean | Prisma.CafesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cafes"]>
 
@@ -863,7 +1196,9 @@ export type cafesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   location?: boolean
   is_active?: boolean
+  head_office_id?: boolean
   created_at?: boolean
+  head_office?: boolean | Prisma.cafes$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["cafes"]>
 
 export type cafesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -871,7 +1206,9 @@ export type cafesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   location?: boolean
   is_active?: boolean
+  head_office_id?: boolean
   created_at?: boolean
+  head_office?: boolean | Prisma.cafes$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["cafes"]>
 
 export type cafesSelectScalar = {
@@ -879,20 +1216,27 @@ export type cafesSelectScalar = {
   name?: boolean
   location?: boolean
   is_active?: boolean
+  head_office_id?: boolean
   created_at?: boolean
 }
 
-export type cafesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "location" | "is_active" | "created_at", ExtArgs["result"]["cafes"]>
+export type cafesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "location" | "is_active" | "head_office_id" | "created_at", ExtArgs["result"]["cafes"]>
 export type cafesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cafe_staff?: boolean | Prisma.cafes$cafe_staffArgs<ExtArgs>
   feedback?: boolean | Prisma.cafes$feedbackArgs<ExtArgs>
   menu_items?: boolean | Prisma.cafes$menu_itemsArgs<ExtArgs>
   orders?: boolean | Prisma.cafes$ordersArgs<ExtArgs>
   qr_sessions?: boolean | Prisma.cafes$qr_sessionsArgs<ExtArgs>
+  office_assignments?: boolean | Prisma.cafes$office_assignmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.cafes$head_officeArgs<ExtArgs>
   _count?: boolean | Prisma.CafesCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type cafesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type cafesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type cafesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head_office?: boolean | Prisma.cafes$head_officeArgs<ExtArgs>
+}
+export type cafesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head_office?: boolean | Prisma.cafes$head_officeArgs<ExtArgs>
+}
 
 export type $cafesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "cafes"
@@ -902,12 +1246,15 @@ export type $cafesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     menu_items: Prisma.$menu_itemsPayload<ExtArgs>[]
     orders: Prisma.$ordersPayload<ExtArgs>[]
     qr_sessions: Prisma.$qr_sessionsPayload<ExtArgs>[]
+    office_assignments: Prisma.$cafe_office_assignmentsPayload<ExtArgs>[]
+    head_office: Prisma.$head_officesPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
     location: string | null
     is_active: boolean | null
+    head_office_id: number | null
     created_at: Date | null
   }, ExtArgs["result"]["cafes"]>
   composites: {}
@@ -1308,6 +1655,8 @@ export interface Prisma__cafesClient<T, Null = never, ExtArgs extends runtime.Ty
   menu_items<T extends Prisma.cafes$menu_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.cafes$menu_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$menu_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.cafes$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.cafes$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   qr_sessions<T extends Prisma.cafes$qr_sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.cafes$qr_sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qr_sessionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  office_assignments<T extends Prisma.cafes$office_assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.cafes$office_assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$cafe_office_assignmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  head_office<T extends Prisma.cafes$head_officeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.cafes$head_officeArgs<ExtArgs>>): Prisma.Prisma__head_officesClient<runtime.Types.Result.GetResult<Prisma.$head_officesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1341,6 +1690,7 @@ export interface cafesFieldRefs {
   readonly name: Prisma.FieldRef<"cafes", 'String'>
   readonly location: Prisma.FieldRef<"cafes", 'String'>
   readonly is_active: Prisma.FieldRef<"cafes", 'Boolean'>
+  readonly head_office_id: Prisma.FieldRef<"cafes", 'Int'>
   readonly created_at: Prisma.FieldRef<"cafes", 'DateTime'>
 }
     
@@ -1596,6 +1946,10 @@ export type cafesCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    */
   data: Prisma.cafesCreateManyInput | Prisma.cafesCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.cafesIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1666,6 +2020,10 @@ export type cafesUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many cafes to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.cafesIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1852,6 +2210,49 @@ export type cafes$qr_sessionsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.Qr_sessionsScalarFieldEnum | Prisma.Qr_sessionsScalarFieldEnum[]
+}
+
+/**
+ * cafes.office_assignments
+ */
+export type cafes$office_assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the cafe_office_assignments
+   */
+  select?: Prisma.cafe_office_assignmentsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the cafe_office_assignments
+   */
+  omit?: Prisma.cafe_office_assignmentsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.cafe_office_assignmentsInclude<ExtArgs> | null
+  where?: Prisma.cafe_office_assignmentsWhereInput
+  orderBy?: Prisma.cafe_office_assignmentsOrderByWithRelationInput | Prisma.cafe_office_assignmentsOrderByWithRelationInput[]
+  cursor?: Prisma.cafe_office_assignmentsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Cafe_office_assignmentsScalarFieldEnum | Prisma.Cafe_office_assignmentsScalarFieldEnum[]
+}
+
+/**
+ * cafes.head_office
+ */
+export type cafes$head_officeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the head_offices
+   */
+  select?: Prisma.head_officesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the head_offices
+   */
+  omit?: Prisma.head_officesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.head_officesInclude<ExtArgs> | null
+  where?: Prisma.head_officesWhereInput
 }
 
 /**

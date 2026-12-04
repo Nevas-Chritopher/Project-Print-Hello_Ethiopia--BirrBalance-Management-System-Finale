@@ -29,11 +29,13 @@ export type AggregateUsers = {
 export type UsersAvgAggregateOutputType = {
   id: number | null
   department_id: number | null
+  head_office_id: number | null
 }
 
 export type UsersSumAggregateOutputType = {
   id: number | null
   department_id: number | null
+  head_office_id: number | null
 }
 
 export type UsersMinAggregateOutputType = {
@@ -44,6 +46,7 @@ export type UsersMinAggregateOutputType = {
   phone_number: string | null
   password_hash: string | null
   department_id: number | null
+  head_office_id: number | null
   is_active: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -57,6 +60,7 @@ export type UsersMaxAggregateOutputType = {
   phone_number: string | null
   password_hash: string | null
   department_id: number | null
+  head_office_id: number | null
   is_active: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -70,6 +74,7 @@ export type UsersCountAggregateOutputType = {
   phone_number: number
   password_hash: number
   department_id: number
+  head_office_id: number
   is_active: number
   created_at: number
   updated_at: number
@@ -80,11 +85,13 @@ export type UsersCountAggregateOutputType = {
 export type UsersAvgAggregateInputType = {
   id?: true
   department_id?: true
+  head_office_id?: true
 }
 
 export type UsersSumAggregateInputType = {
   id?: true
   department_id?: true
+  head_office_id?: true
 }
 
 export type UsersMinAggregateInputType = {
@@ -95,6 +102,7 @@ export type UsersMinAggregateInputType = {
   phone_number?: true
   password_hash?: true
   department_id?: true
+  head_office_id?: true
   is_active?: true
   created_at?: true
   updated_at?: true
@@ -108,6 +116,7 @@ export type UsersMaxAggregateInputType = {
   phone_number?: true
   password_hash?: true
   department_id?: true
+  head_office_id?: true
   is_active?: true
   created_at?: true
   updated_at?: true
@@ -121,6 +130,7 @@ export type UsersCountAggregateInputType = {
   phone_number?: true
   password_hash?: true
   department_id?: true
+  head_office_id?: true
   is_active?: true
   created_at?: true
   updated_at?: true
@@ -221,6 +231,7 @@ export type UsersGroupByOutputType = {
   phone_number: string | null
   password_hash: string
   department_id: number | null
+  head_office_id: number | null
   is_active: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -257,6 +268,7 @@ export type usersWhereInput = {
   phone_number?: Prisma.StringNullableFilter<"users"> | string | null
   password_hash?: Prisma.StringFilter<"users"> | string
   department_id?: Prisma.IntNullableFilter<"users"> | number | null
+  head_office_id?: Prisma.IntNullableFilter<"users"> | number | null
   is_active?: Prisma.BoolNullableFilter<"users"> | boolean | null
   created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
@@ -279,6 +291,7 @@ export type usersWhereInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.Qr_sessionsListRelationFilter
   user_roles?: Prisma.User_rolesListRelationFilter
   departments?: Prisma.XOR<Prisma.DepartmentsNullableScalarRelationFilter, Prisma.departmentsWhereInput> | null
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
   expired_balance_restorations_employee?: Prisma.Expired_balance_restorationsListRelationFilter
   expired_balance_restorations_manager?: Prisma.Expired_balance_restorationsListRelationFilter
 }
@@ -291,6 +304,7 @@ export type usersOrderByWithRelationInput = {
   phone_number?: Prisma.SortOrderInput | Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   department_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -313,6 +327,7 @@ export type usersOrderByWithRelationInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsOrderByRelationAggregateInput
   user_roles?: Prisma.user_rolesOrderByRelationAggregateInput
   departments?: Prisma.departmentsOrderByWithRelationInput
+  head_office?: Prisma.head_officesOrderByWithRelationInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsOrderByRelationAggregateInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsOrderByRelationAggregateInput
 }
@@ -328,6 +343,7 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   fullname?: Prisma.StringFilter<"users"> | string
   password_hash?: Prisma.StringFilter<"users"> | string
   department_id?: Prisma.IntNullableFilter<"users"> | number | null
+  head_office_id?: Prisma.IntNullableFilter<"users"> | number | null
   is_active?: Prisma.BoolNullableFilter<"users"> | boolean | null
   created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
@@ -350,6 +366,7 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.Qr_sessionsListRelationFilter
   user_roles?: Prisma.User_rolesListRelationFilter
   departments?: Prisma.XOR<Prisma.DepartmentsNullableScalarRelationFilter, Prisma.departmentsWhereInput> | null
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
   expired_balance_restorations_employee?: Prisma.Expired_balance_restorationsListRelationFilter
   expired_balance_restorations_manager?: Prisma.Expired_balance_restorationsListRelationFilter
 }, "id" | "employee_external_id" | "email" | "phone_number">
@@ -362,6 +379,7 @@ export type usersOrderByWithAggregationInput = {
   phone_number?: Prisma.SortOrderInput | Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   department_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -383,6 +401,7 @@ export type usersScalarWhereWithAggregatesInput = {
   phone_number?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   password_hash?: Prisma.StringWithAggregatesFilter<"users"> | string
   department_id?: Prisma.IntNullableWithAggregatesFilter<"users"> | number | null
+  head_office_id?: Prisma.IntNullableWithAggregatesFilter<"users"> | number | null
   is_active?: Prisma.BoolNullableWithAggregatesFilter<"users"> | boolean | null
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
@@ -416,6 +435,7 @@ export type usersCreateInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -428,6 +448,7 @@ export type usersUncheckedCreateInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -481,6 +502,7 @@ export type usersUpdateInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -493,6 +515,7 @@ export type usersUncheckedUpdateInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -526,6 +549,7 @@ export type usersCreateManyInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -550,6 +574,7 @@ export type usersUncheckedUpdateManyInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -583,6 +608,7 @@ export type usersCountOrderByAggregateInput = {
   phone_number?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   department_id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -591,6 +617,7 @@ export type usersCountOrderByAggregateInput = {
 export type usersAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   department_id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
 }
 
 export type usersMaxOrderByAggregateInput = {
@@ -601,6 +628,7 @@ export type usersMaxOrderByAggregateInput = {
   phone_number?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   department_id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -614,6 +642,7 @@ export type usersMinOrderByAggregateInput = {
   phone_number?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   department_id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -622,6 +651,7 @@ export type usersMinOrderByAggregateInput = {
 export type usersSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   department_id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
 }
 
 export type usersCreateNestedOneWithoutAudit_logsInput = {
@@ -666,6 +696,48 @@ export type usersUpdateOneRequiredWithoutCafe_staffNestedInput = {
   upsert?: Prisma.usersUpsertWithoutCafe_staffInput
   connect?: Prisma.usersWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutCafe_staffInput, Prisma.usersUpdateWithoutCafe_staffInput>, Prisma.usersUncheckedUpdateWithoutCafe_staffInput>
+}
+
+export type usersCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutHead_officeInput, Prisma.usersUncheckedCreateWithoutHead_officeInput> | Prisma.usersCreateWithoutHead_officeInput[] | Prisma.usersUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutHead_officeInput | Prisma.usersCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.usersCreateManyHead_officeInputEnvelope
+  connect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+}
+
+export type usersUncheckedCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutHead_officeInput, Prisma.usersUncheckedCreateWithoutHead_officeInput> | Prisma.usersCreateWithoutHead_officeInput[] | Prisma.usersUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutHead_officeInput | Prisma.usersCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.usersCreateManyHead_officeInputEnvelope
+  connect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+}
+
+export type usersUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutHead_officeInput, Prisma.usersUncheckedCreateWithoutHead_officeInput> | Prisma.usersCreateWithoutHead_officeInput[] | Prisma.usersUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutHead_officeInput | Prisma.usersCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.usersUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.usersUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.usersCreateManyHead_officeInputEnvelope
+  set?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  disconnect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  delete?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  connect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  update?: Prisma.usersUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.usersUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.usersUpdateManyWithWhereWithoutHead_officeInput | Prisma.usersUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
+}
+
+export type usersUncheckedUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutHead_officeInput, Prisma.usersUncheckedCreateWithoutHead_officeInput> | Prisma.usersCreateWithoutHead_officeInput[] | Prisma.usersUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutHead_officeInput | Prisma.usersCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.usersUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.usersUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.usersCreateManyHead_officeInputEnvelope
+  set?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  disconnect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  delete?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  connect?: Prisma.usersWhereUniqueInput | Prisma.usersWhereUniqueInput[]
+  update?: Prisma.usersUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.usersUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.usersUpdateManyWithWhereWithoutHead_officeInput | Prisma.usersUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
 }
 
 export type usersCreateNestedManyWithoutDepartmentsInput = {
@@ -804,10 +876,12 @@ export type usersUpdateOneRequiredWithoutExpired_balance_restorations_employeeNe
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutExpired_balance_restorations_employeeInput, Prisma.usersUpdateWithoutExpired_balance_restorations_employeeInput>, Prisma.usersUncheckedUpdateWithoutExpired_balance_restorations_employeeInput>
 }
 
-export type usersUpdateOneRequiredWithoutExpired_balance_restorations_managerNestedInput = {
+export type usersUpdateOneWithoutExpired_balance_restorations_managerNestedInput = {
   create?: Prisma.XOR<Prisma.usersCreateWithoutExpired_balance_restorations_managerInput, Prisma.usersUncheckedCreateWithoutExpired_balance_restorations_managerInput>
   connectOrCreate?: Prisma.usersCreateOrConnectWithoutExpired_balance_restorations_managerInput
   upsert?: Prisma.usersUpsertWithoutExpired_balance_restorations_managerInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
   connect?: Prisma.usersWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutExpired_balance_restorations_managerInput, Prisma.usersUpdateWithoutExpired_balance_restorations_managerInput>, Prisma.usersUncheckedUpdateWithoutExpired_balance_restorations_managerInput>
 }
@@ -985,6 +1059,7 @@ export type usersCreateWithoutAudit_logsInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -997,6 +1072,7 @@ export type usersUncheckedCreateWithoutAudit_logsInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -1064,6 +1140,7 @@ export type usersUpdateWithoutAudit_logsInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -1076,6 +1153,7 @@ export type usersUncheckedUpdateWithoutAudit_logsInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1127,6 +1205,7 @@ export type usersCreateWithoutBalance_transactionsInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -1139,6 +1218,7 @@ export type usersUncheckedCreateWithoutBalance_transactionsInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -1206,6 +1286,7 @@ export type usersUpdateWithoutBalance_transactionsInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -1218,6 +1299,7 @@ export type usersUncheckedUpdateWithoutBalance_transactionsInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1269,6 +1351,7 @@ export type usersCreateWithoutCafe_staffInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -1281,6 +1364,7 @@ export type usersUncheckedCreateWithoutCafe_staffInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -1348,6 +1432,7 @@ export type usersUpdateWithoutCafe_staffInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -1360,6 +1445,7 @@ export type usersUncheckedUpdateWithoutCafe_staffInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1382,6 +1468,114 @@ export type usersUncheckedUpdateWithoutCafe_staffInput = {
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUncheckedUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUncheckedUpdateManyWithoutManagersNestedInput
+}
+
+export type usersCreateWithoutHead_officeInput = {
+  employee_external_id?: string | null
+  fullname: string
+  email?: string | null
+  phone_number?: string | null
+  password_hash: string
+  is_active?: boolean | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  audit_logs?: Prisma.audit_logsCreateNestedManyWithoutUsersInput
+  balance_transactions?: Prisma.balance_transactionsCreateNestedManyWithoutUsersInput
+  cafe_staff?: Prisma.cafe_staffCreateNestedOneWithoutUsersInput
+  employee_qr_codes?: Prisma.employee_qr_codesCreateNestedOneWithoutUsersInput
+  feedback?: Prisma.feedbackCreateNestedManyWithoutUsersInput
+  login_history?: Prisma.login_historyCreateNestedManyWithoutUsersInput
+  monthly_allocations_monthly_allocations_allocated_byTousers?: Prisma.monthly_allocationsCreateNestedManyWithoutUsers_monthly_allocations_allocated_byTousersInput
+  monthly_allocations_monthly_allocations_user_idTousers?: Prisma.monthly_allocationsCreateNestedManyWithoutUsers_monthly_allocations_user_idTousersInput
+  monthly_allocation_approvals_submitted?: Prisma.monthly_allocation_approvalsCreateNestedManyWithoutUsers_monthly_allocation_approvals_submitted_byTousersInput
+  monthly_allocation_approvals_approved?: Prisma.monthly_allocation_approvalsCreateNestedManyWithoutUsers_monthly_allocation_approvals_approved_byTousersInput
+  notifications?: Prisma.notificationsCreateNestedManyWithoutUsersInput
+  orders_orders_employee_idTousers?: Prisma.ordersCreateNestedManyWithoutUsers_orders_employee_idTousersInput
+  orders_orders_waiter_idTousers?: Prisma.ordersCreateNestedManyWithoutUsers_orders_waiter_idTousersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensCreateNestedManyWithoutUsersInput
+  qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutEmployeeInput
+  qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
+  user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
+  expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
+}
+
+export type usersUncheckedCreateWithoutHead_officeInput = {
+  id?: number
+  employee_external_id?: string | null
+  fullname: string
+  email?: string | null
+  phone_number?: string | null
+  password_hash: string
+  department_id?: number | null
+  is_active?: boolean | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  audit_logs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutUsersInput
+  balance_transactions?: Prisma.balance_transactionsUncheckedCreateNestedManyWithoutUsersInput
+  cafe_staff?: Prisma.cafe_staffUncheckedCreateNestedOneWithoutUsersInput
+  employee_qr_codes?: Prisma.employee_qr_codesUncheckedCreateNestedOneWithoutUsersInput
+  feedback?: Prisma.feedbackUncheckedCreateNestedManyWithoutUsersInput
+  login_history?: Prisma.login_historyUncheckedCreateNestedManyWithoutUsersInput
+  monthly_allocations_monthly_allocations_allocated_byTousers?: Prisma.monthly_allocationsUncheckedCreateNestedManyWithoutUsers_monthly_allocations_allocated_byTousersInput
+  monthly_allocations_monthly_allocations_user_idTousers?: Prisma.monthly_allocationsUncheckedCreateNestedManyWithoutUsers_monthly_allocations_user_idTousersInput
+  monthly_allocation_approvals_submitted?: Prisma.monthly_allocation_approvalsUncheckedCreateNestedManyWithoutUsers_monthly_allocation_approvals_submitted_byTousersInput
+  monthly_allocation_approvals_approved?: Prisma.monthly_allocation_approvalsUncheckedCreateNestedManyWithoutUsers_monthly_allocation_approvals_approved_byTousersInput
+  notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsersInput
+  orders_orders_employee_idTousers?: Prisma.ordersUncheckedCreateNestedManyWithoutUsers_orders_employee_idTousersInput
+  orders_orders_waiter_idTousers?: Prisma.ordersUncheckedCreateNestedManyWithoutUsers_orders_waiter_idTousersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
+  qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsUncheckedCreateNestedManyWithoutEmployeeInput
+  qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUncheckedCreateNestedManyWithoutWaiterInput
+  user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUncheckedCreateNestedManyWithoutEmployeesInput
+  expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUncheckedCreateNestedManyWithoutManagersInput
+}
+
+export type usersCreateOrConnectWithoutHead_officeInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutHead_officeInput, Prisma.usersUncheckedCreateWithoutHead_officeInput>
+}
+
+export type usersCreateManyHead_officeInputEnvelope = {
+  data: Prisma.usersCreateManyHead_officeInput | Prisma.usersCreateManyHead_officeInput[]
+  skipDuplicates?: boolean
+}
+
+export type usersUpsertWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.usersWhereUniqueInput
+  update: Prisma.XOR<Prisma.usersUpdateWithoutHead_officeInput, Prisma.usersUncheckedUpdateWithoutHead_officeInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutHead_officeInput, Prisma.usersUncheckedCreateWithoutHead_officeInput>
+}
+
+export type usersUpdateWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.usersWhereUniqueInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutHead_officeInput, Prisma.usersUncheckedUpdateWithoutHead_officeInput>
+}
+
+export type usersUpdateManyWithWhereWithoutHead_officeInput = {
+  where: Prisma.usersScalarWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateManyMutationInput, Prisma.usersUncheckedUpdateManyWithoutHead_officeInput>
+}
+
+export type usersScalarWhereInput = {
+  AND?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
+  OR?: Prisma.usersScalarWhereInput[]
+  NOT?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
+  id?: Prisma.IntFilter<"users"> | number
+  employee_external_id?: Prisma.StringNullableFilter<"users"> | string | null
+  fullname?: Prisma.StringFilter<"users"> | string
+  email?: Prisma.StringNullableFilter<"users"> | string | null
+  phone_number?: Prisma.StringNullableFilter<"users"> | string | null
+  password_hash?: Prisma.StringFilter<"users"> | string
+  department_id?: Prisma.IntNullableFilter<"users"> | number | null
+  head_office_id?: Prisma.IntNullableFilter<"users"> | number | null
+  is_active?: Prisma.BoolNullableFilter<"users"> | boolean | null
+  created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
 }
 
 export type usersCreateWithoutDepartmentsInput = {
@@ -1411,6 +1605,7 @@ export type usersCreateWithoutDepartmentsInput = {
   qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutEmployeeInput
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -1422,6 +1617,7 @@ export type usersUncheckedCreateWithoutDepartmentsInput = {
   email?: string | null
   phone_number?: string | null
   password_hash: string
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -1473,22 +1669,6 @@ export type usersUpdateManyWithWhereWithoutDepartmentsInput = {
   data: Prisma.XOR<Prisma.usersUpdateManyMutationInput, Prisma.usersUncheckedUpdateManyWithoutDepartmentsInput>
 }
 
-export type usersScalarWhereInput = {
-  AND?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
-  OR?: Prisma.usersScalarWhereInput[]
-  NOT?: Prisma.usersScalarWhereInput | Prisma.usersScalarWhereInput[]
-  id?: Prisma.IntFilter<"users"> | number
-  employee_external_id?: Prisma.StringNullableFilter<"users"> | string | null
-  fullname?: Prisma.StringFilter<"users"> | string
-  email?: Prisma.StringNullableFilter<"users"> | string | null
-  phone_number?: Prisma.StringNullableFilter<"users"> | string | null
-  password_hash?: Prisma.StringFilter<"users"> | string
-  department_id?: Prisma.IntNullableFilter<"users"> | number | null
-  is_active?: Prisma.BoolNullableFilter<"users"> | boolean | null
-  created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
-  updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
-}
-
 export type usersCreateWithoutEmployee_qr_codesInput = {
   employee_external_id?: string | null
   fullname: string
@@ -1516,6 +1696,7 @@ export type usersCreateWithoutEmployee_qr_codesInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -1528,6 +1709,7 @@ export type usersUncheckedCreateWithoutEmployee_qr_codesInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -1595,6 +1777,7 @@ export type usersUpdateWithoutEmployee_qr_codesInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -1607,6 +1790,7 @@ export type usersUncheckedUpdateWithoutEmployee_qr_codesInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1658,6 +1842,7 @@ export type usersCreateWithoutFeedbackInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -1670,6 +1855,7 @@ export type usersUncheckedCreateWithoutFeedbackInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -1737,6 +1923,7 @@ export type usersUpdateWithoutFeedbackInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -1749,6 +1936,7 @@ export type usersUncheckedUpdateWithoutFeedbackInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1800,6 +1988,7 @@ export type usersCreateWithoutLogin_historyInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -1812,6 +2001,7 @@ export type usersUncheckedCreateWithoutLogin_historyInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -1879,6 +2069,7 @@ export type usersUpdateWithoutLogin_historyInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -1891,6 +2082,7 @@ export type usersUncheckedUpdateWithoutLogin_historyInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1942,6 +2134,7 @@ export type usersCreateWithoutMonthly_allocations_monthly_allocations_allocated_
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -1954,6 +2147,7 @@ export type usersUncheckedCreateWithoutMonthly_allocations_monthly_allocations_a
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -2010,6 +2204,7 @@ export type usersCreateWithoutMonthly_allocations_monthly_allocations_user_idTou
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -2022,6 +2217,7 @@ export type usersUncheckedCreateWithoutMonthly_allocations_monthly_allocations_u
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -2089,6 +2285,7 @@ export type usersUpdateWithoutMonthly_allocations_monthly_allocations_allocated_
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -2101,6 +2298,7 @@ export type usersUncheckedUpdateWithoutMonthly_allocations_monthly_allocations_a
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2163,6 +2361,7 @@ export type usersUpdateWithoutMonthly_allocations_monthly_allocations_user_idTou
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -2175,6 +2374,7 @@ export type usersUncheckedUpdateWithoutMonthly_allocations_monthly_allocations_u
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2227,6 +2427,7 @@ export type usersCreateWithoutExpired_balance_restorations_employeeInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
 
@@ -2238,6 +2439,7 @@ export type usersUncheckedCreateWithoutExpired_balance_restorations_employeeInpu
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -2295,6 +2497,7 @@ export type usersCreateWithoutExpired_balance_restorations_managerInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
 }
 
@@ -2306,6 +2509,7 @@ export type usersUncheckedCreateWithoutExpired_balance_restorations_managerInput
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -2374,6 +2578,7 @@ export type usersUpdateWithoutExpired_balance_restorations_employeeInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
 
@@ -2385,6 +2590,7 @@ export type usersUncheckedUpdateWithoutExpired_balance_restorations_employeeInpu
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2448,6 +2654,7 @@ export type usersUpdateWithoutExpired_balance_restorations_managerInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
 }
 
@@ -2459,6 +2666,7 @@ export type usersUncheckedUpdateWithoutExpired_balance_restorations_managerInput
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2510,6 +2718,7 @@ export type usersCreateWithoutMonthly_allocation_approvals_submittedInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -2522,6 +2731,7 @@ export type usersUncheckedCreateWithoutMonthly_allocation_approvals_submittedInp
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -2578,6 +2788,7 @@ export type usersCreateWithoutMonthly_allocation_approvals_approvedInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -2590,6 +2801,7 @@ export type usersUncheckedCreateWithoutMonthly_allocation_approvals_approvedInpu
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -2657,6 +2869,7 @@ export type usersUpdateWithoutMonthly_allocation_approvals_submittedInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -2669,6 +2882,7 @@ export type usersUncheckedUpdateWithoutMonthly_allocation_approvals_submittedInp
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2731,6 +2945,7 @@ export type usersUpdateWithoutMonthly_allocation_approvals_approvedInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -2743,6 +2958,7 @@ export type usersUncheckedUpdateWithoutMonthly_allocation_approvals_approvedInpu
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2794,6 +3010,7 @@ export type usersCreateWithoutNotificationsInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -2806,6 +3023,7 @@ export type usersUncheckedCreateWithoutNotificationsInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -2873,6 +3091,7 @@ export type usersUpdateWithoutNotificationsInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -2885,6 +3104,7 @@ export type usersUncheckedUpdateWithoutNotificationsInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2936,6 +3156,7 @@ export type usersCreateWithoutQr_sessions_qr_sessions_employee_idTousersInput = 
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -2948,6 +3169,7 @@ export type usersUncheckedCreateWithoutQr_sessions_qr_sessions_employee_idTouser
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -3004,6 +3226,7 @@ export type usersCreateWithoutQr_sessions_qr_sessions_waiter_idTousersInput = {
   qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutEmployeeInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -3016,6 +3239,7 @@ export type usersUncheckedCreateWithoutQr_sessions_qr_sessions_waiter_idTousersI
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -3083,6 +3307,7 @@ export type usersUpdateWithoutQr_sessions_qr_sessions_employee_idTousersInput = 
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -3095,6 +3320,7 @@ export type usersUncheckedUpdateWithoutQr_sessions_qr_sessions_employee_idTouser
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3157,6 +3383,7 @@ export type usersUpdateWithoutQr_sessions_qr_sessions_waiter_idTousersInput = {
   qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsUpdateManyWithoutEmployeeNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -3169,6 +3396,7 @@ export type usersUncheckedUpdateWithoutQr_sessions_qr_sessions_waiter_idTousersI
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3220,6 +3448,7 @@ export type usersCreateWithoutOrders_orders_employee_idTousersInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -3232,6 +3461,7 @@ export type usersUncheckedCreateWithoutOrders_orders_employee_idTousersInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -3288,6 +3518,7 @@ export type usersCreateWithoutOrders_orders_waiter_idTousersInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -3300,6 +3531,7 @@ export type usersUncheckedCreateWithoutOrders_orders_waiter_idTousersInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -3367,6 +3599,7 @@ export type usersUpdateWithoutOrders_orders_employee_idTousersInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -3379,6 +3612,7 @@ export type usersUncheckedUpdateWithoutOrders_orders_employee_idTousersInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3441,6 +3675,7 @@ export type usersUpdateWithoutOrders_orders_waiter_idTousersInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -3453,6 +3688,7 @@ export type usersUncheckedUpdateWithoutOrders_orders_waiter_idTousersInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3504,6 +3740,7 @@ export type usersCreateWithoutPassword_reset_tokensInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -3516,6 +3753,7 @@ export type usersUncheckedCreateWithoutPassword_reset_tokensInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -3583,6 +3821,7 @@ export type usersUpdateWithoutPassword_reset_tokensInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -3595,6 +3834,7 @@ export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3646,6 +3886,7 @@ export type usersCreateWithoutRefresh_tokensInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -3658,6 +3899,7 @@ export type usersUncheckedCreateWithoutRefresh_tokensInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -3725,6 +3967,7 @@ export type usersUpdateWithoutRefresh_tokensInput = {
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -3737,6 +3980,7 @@ export type usersUncheckedUpdateWithoutRefresh_tokensInput = {
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3788,6 +4032,7 @@ export type usersCreateWithoutUser_rolesInput = {
   qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutEmployeeInput
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsCreateNestedManyWithoutWaiterInput
   departments?: Prisma.departmentsCreateNestedOneWithoutUsersInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutUsersInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsCreateNestedManyWithoutEmployeesInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsCreateNestedManyWithoutManagersInput
 }
@@ -3800,6 +4045,7 @@ export type usersUncheckedCreateWithoutUser_rolesInput = {
   phone_number?: string | null
   password_hash: string
   department_id?: number | null
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -3867,11 +4113,90 @@ export type usersUpdateWithoutUser_rolesInput = {
   qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsUpdateManyWithoutEmployeeNestedInput
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutUser_rolesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employee_external_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  audit_logs?: Prisma.audit_logsUncheckedUpdateManyWithoutUsersNestedInput
+  balance_transactions?: Prisma.balance_transactionsUncheckedUpdateManyWithoutUsersNestedInput
+  cafe_staff?: Prisma.cafe_staffUncheckedUpdateOneWithoutUsersNestedInput
+  employee_qr_codes?: Prisma.employee_qr_codesUncheckedUpdateOneWithoutUsersNestedInput
+  feedback?: Prisma.feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  login_history?: Prisma.login_historyUncheckedUpdateManyWithoutUsersNestedInput
+  monthly_allocations_monthly_allocations_allocated_byTousers?: Prisma.monthly_allocationsUncheckedUpdateManyWithoutUsers_monthly_allocations_allocated_byTousersNestedInput
+  monthly_allocations_monthly_allocations_user_idTousers?: Prisma.monthly_allocationsUncheckedUpdateManyWithoutUsers_monthly_allocations_user_idTousersNestedInput
+  monthly_allocation_approvals_submitted?: Prisma.monthly_allocation_approvalsUncheckedUpdateManyWithoutUsers_monthly_allocation_approvals_submitted_byTousersNestedInput
+  monthly_allocation_approvals_approved?: Prisma.monthly_allocation_approvalsUncheckedUpdateManyWithoutUsers_monthly_allocation_approvals_approved_byTousersNestedInput
+  notifications?: Prisma.notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  orders_orders_employee_idTousers?: Prisma.ordersUncheckedUpdateManyWithoutUsers_orders_employee_idTousersNestedInput
+  orders_orders_waiter_idTousers?: Prisma.ordersUncheckedUpdateManyWithoutUsers_orders_waiter_idTousersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsUncheckedUpdateManyWithoutEmployeeNestedInput
+  qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUncheckedUpdateManyWithoutWaiterNestedInput
+  expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUncheckedUpdateManyWithoutEmployeesNestedInput
+  expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUncheckedUpdateManyWithoutManagersNestedInput
+}
+
+export type usersCreateManyHead_officeInput = {
+  id?: number
+  employee_external_id?: string | null
+  fullname: string
+  email?: string | null
+  phone_number?: string | null
+  password_hash: string
+  department_id?: number | null
+  is_active?: boolean | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+}
+
+export type usersUpdateWithoutHead_officeInput = {
+  employee_external_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  audit_logs?: Prisma.audit_logsUpdateManyWithoutUsersNestedInput
+  balance_transactions?: Prisma.balance_transactionsUpdateManyWithoutUsersNestedInput
+  cafe_staff?: Prisma.cafe_staffUpdateOneWithoutUsersNestedInput
+  employee_qr_codes?: Prisma.employee_qr_codesUpdateOneWithoutUsersNestedInput
+  feedback?: Prisma.feedbackUpdateManyWithoutUsersNestedInput
+  login_history?: Prisma.login_historyUpdateManyWithoutUsersNestedInput
+  monthly_allocations_monthly_allocations_allocated_byTousers?: Prisma.monthly_allocationsUpdateManyWithoutUsers_monthly_allocations_allocated_byTousersNestedInput
+  monthly_allocations_monthly_allocations_user_idTousers?: Prisma.monthly_allocationsUpdateManyWithoutUsers_monthly_allocations_user_idTousersNestedInput
+  monthly_allocation_approvals_submitted?: Prisma.monthly_allocation_approvalsUpdateManyWithoutUsers_monthly_allocation_approvals_submitted_byTousersNestedInput
+  monthly_allocation_approvals_approved?: Prisma.monthly_allocation_approvalsUpdateManyWithoutUsers_monthly_allocation_approvals_approved_byTousersNestedInput
+  notifications?: Prisma.notificationsUpdateManyWithoutUsersNestedInput
+  orders_orders_employee_idTousers?: Prisma.ordersUpdateManyWithoutUsers_orders_employee_idTousersNestedInput
+  orders_orders_waiter_idTousers?: Prisma.ordersUpdateManyWithoutUsers_orders_waiter_idTousersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUpdateManyWithoutUsersNestedInput
+  qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsUpdateManyWithoutEmployeeNestedInput
+  qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
+  user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  departments?: Prisma.departmentsUpdateOneWithoutUsersNestedInput
+  expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
+  expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutHead_officeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_external_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullname?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3899,8 +4224,22 @@ export type usersUncheckedUpdateWithoutUser_rolesInput = {
   refresh_tokens?: Prisma.refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
   qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsUncheckedUpdateManyWithoutEmployeeNestedInput
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUncheckedUpdateManyWithoutWaiterNestedInput
+  user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUncheckedUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUncheckedUpdateManyWithoutManagersNestedInput
+}
+
+export type usersUncheckedUpdateManyWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  employee_external_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type usersCreateManyDepartmentsInput = {
@@ -3910,6 +4249,7 @@ export type usersCreateManyDepartmentsInput = {
   email?: string | null
   phone_number?: string | null
   password_hash: string
+  head_office_id?: number | null
   is_active?: boolean | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -3942,6 +4282,7 @@ export type usersUpdateWithoutDepartmentsInput = {
   qr_sessions_qr_sessions_employee_idTousers?: Prisma.qr_sessionsUpdateManyWithoutEmployeeNestedInput
   qr_sessions_qr_sessions_waiter_idTousers?: Prisma.qr_sessionsUpdateManyWithoutWaiterNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutUsersNestedInput
   expired_balance_restorations_employee?: Prisma.expired_balance_restorationsUpdateManyWithoutEmployeesNestedInput
   expired_balance_restorations_manager?: Prisma.expired_balance_restorationsUpdateManyWithoutManagersNestedInput
 }
@@ -3953,6 +4294,7 @@ export type usersUncheckedUpdateWithoutDepartmentsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3985,6 +4327,7 @@ export type usersUncheckedUpdateManyWithoutDepartmentsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4182,6 +4525,7 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   phone_number?: boolean
   password_hash?: boolean
   department_id?: boolean
+  head_office_id?: boolean
   is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -4204,6 +4548,7 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   qr_sessions_qr_sessions_waiter_idTousers?: boolean | Prisma.users$qr_sessions_qr_sessions_waiter_idTousersArgs<ExtArgs>
   user_roles?: boolean | Prisma.users$user_rolesArgs<ExtArgs>
   departments?: boolean | Prisma.users$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.users$head_officeArgs<ExtArgs>
   expired_balance_restorations_employee?: boolean | Prisma.users$expired_balance_restorations_employeeArgs<ExtArgs>
   expired_balance_restorations_manager?: boolean | Prisma.users$expired_balance_restorations_managerArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
@@ -4217,10 +4562,12 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   phone_number?: boolean
   password_hash?: boolean
   department_id?: boolean
+  head_office_id?: boolean
   is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
   departments?: boolean | Prisma.users$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.users$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -4231,10 +4578,12 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   phone_number?: boolean
   password_hash?: boolean
   department_id?: boolean
+  head_office_id?: boolean
   is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
   departments?: boolean | Prisma.users$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.users$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectScalar = {
@@ -4245,12 +4594,13 @@ export type usersSelectScalar = {
   phone_number?: boolean
   password_hash?: boolean
   department_id?: boolean
+  head_office_id?: boolean
   is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employee_external_id" | "fullname" | "email" | "phone_number" | "password_hash" | "department_id" | "is_active" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employee_external_id" | "fullname" | "email" | "phone_number" | "password_hash" | "department_id" | "head_office_id" | "is_active" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   audit_logs?: boolean | Prisma.users$audit_logsArgs<ExtArgs>
   balance_transactions?: boolean | Prisma.users$balance_transactionsArgs<ExtArgs>
@@ -4271,15 +4621,18 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   qr_sessions_qr_sessions_waiter_idTousers?: boolean | Prisma.users$qr_sessions_qr_sessions_waiter_idTousersArgs<ExtArgs>
   user_roles?: boolean | Prisma.users$user_rolesArgs<ExtArgs>
   departments?: boolean | Prisma.users$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.users$head_officeArgs<ExtArgs>
   expired_balance_restorations_employee?: boolean | Prisma.users$expired_balance_restorations_employeeArgs<ExtArgs>
   expired_balance_restorations_manager?: boolean | Prisma.users$expired_balance_restorations_managerArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type usersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   departments?: boolean | Prisma.users$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.users$head_officeArgs<ExtArgs>
 }
 export type usersIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   departments?: boolean | Prisma.users$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.users$head_officeArgs<ExtArgs>
 }
 
 export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4304,6 +4657,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     qr_sessions_qr_sessions_waiter_idTousers: Prisma.$qr_sessionsPayload<ExtArgs>[]
     user_roles: Prisma.$user_rolesPayload<ExtArgs>[]
     departments: Prisma.$departmentsPayload<ExtArgs> | null
+    head_office: Prisma.$head_officesPayload<ExtArgs> | null
     expired_balance_restorations_employee: Prisma.$expired_balance_restorationsPayload<ExtArgs>[]
     expired_balance_restorations_manager: Prisma.$expired_balance_restorationsPayload<ExtArgs>[]
   }
@@ -4315,6 +4669,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     phone_number: string | null
     password_hash: string
     department_id: number | null
+    head_office_id: number | null
     is_active: boolean | null
     created_at: Date | null
     updated_at: Date | null
@@ -4731,6 +5086,7 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   qr_sessions_qr_sessions_waiter_idTousers<T extends Prisma.users$qr_sessions_qr_sessions_waiter_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$qr_sessions_qr_sessions_waiter_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qr_sessionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user_roles<T extends Prisma.users$user_rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$user_rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_rolesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   departments<T extends Prisma.users$departmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$departmentsArgs<ExtArgs>>): Prisma.Prisma__departmentsClient<runtime.Types.Result.GetResult<Prisma.$departmentsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  head_office<T extends Prisma.users$head_officeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$head_officeArgs<ExtArgs>>): Prisma.Prisma__head_officesClient<runtime.Types.Result.GetResult<Prisma.$head_officesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   expired_balance_restorations_employee<T extends Prisma.users$expired_balance_restorations_employeeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$expired_balance_restorations_employeeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$expired_balance_restorationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expired_balance_restorations_manager<T extends Prisma.users$expired_balance_restorations_managerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$expired_balance_restorations_managerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$expired_balance_restorationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -4769,6 +5125,7 @@ export interface usersFieldRefs {
   readonly phone_number: Prisma.FieldRef<"users", 'String'>
   readonly password_hash: Prisma.FieldRef<"users", 'String'>
   readonly department_id: Prisma.FieldRef<"users", 'Int'>
+  readonly head_office_id: Prisma.FieldRef<"users", 'Int'>
   readonly is_active: Prisma.FieldRef<"users", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"users", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"users", 'DateTime'>
@@ -5611,6 +5968,25 @@ export type users$departmentsArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   include?: Prisma.departmentsInclude<ExtArgs> | null
   where?: Prisma.departmentsWhereInput
+}
+
+/**
+ * users.head_office
+ */
+export type users$head_officeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the head_offices
+   */
+  select?: Prisma.head_officesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the head_offices
+   */
+  omit?: Prisma.head_officesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.head_officesInclude<ExtArgs> | null
+  where?: Prisma.head_officesWhereInput
 }
 
 /**

@@ -22,6 +22,36 @@ const resolveCafeId = (user) => {
 
   return user.cafeId;
 };
+
+export const listCafeOffices = async (user) => {
+  const cafeId = resolveCafeId(user);
+  const cafe = await prisma.cafes.findFirst({
+    where: { id: cafeId, is_active: true },
+    include: {
+      head_office: true,
+      office_assignments: { include: { head_offices: true } },
+    },
+  });
+  if (!cafe) throw new AppError("Cafe not found or inactive", 404);
+  const offices = [
+    ...(cafe.head_office ? [cafe.head_office] : []),
+    ...cafe.office_assignments.map((assignment) => assignment.head_offices),
+  ];
+  return [...new Map(offices.filter((office) => office.is_active).map((office) => [office.id, {
+    id: office.id,
+    name: office.name,
+    location: office.location,
+  }])).values()].sort((a, b) => a.name.localeCompare(b.name));
+};
+
+const validateCafeReportOffice = async (user, officeId) => {
+  if (!officeId) return null;
+  const offices = await listCafeOffices(user);
+  if (!offices.some((office) => office.id === officeId)) {
+    throw new AppError("Office is not assigned to this cafe", 403);
+  }
+  return officeId;
+};
 const formatMenuItem = (item) => ({
   id: item.id,
   cafe_id: item.cafe_id,
@@ -355,7 +385,7 @@ export const getCafeOrders = async (user, pagination, ipAddress = null) => {
       include: {
         order_items: true,
         users_orders_employee_idTousers: {
-          select: { fullname: true, employee_external_id: true },
+          select: { fullname: true, employee_external_id: true, head_office_id: true },
         },
         users_orders_waiter_idTousers: {
           select: { fullname: true },
@@ -387,6 +417,7 @@ export const getCafeOrders = async (user, pagination, ipAddress = null) => {
       completed_at: order.completed_at,
       employee_name: order.users_orders_employee_idTousers?.fullname ?? null,
       employee_external_id: order.users_orders_employee_idTousers?.employee_external_id ?? null,
+      employee_head_office_id: order.users_orders_employee_idTousers?.head_office_id ?? null,
       waiter_name: order.users_orders_waiter_idTousers?.fullname ?? null,
       items: order.order_items.map((item) => ({
         menu_item_id: item.menu_item_id,
@@ -485,7 +516,7 @@ export const getCafeFeedback = async (user, pagination, ipAddress = null) => {
   };
 };
 
-const buildCafeOrderWhere = (dateRange) => {
+const buildCafeOrderWhere = (dateRange, officeId = null) => {
   const params = [];
   let whereSql = "o.cafe_id = $1 AND o.status::text = ANY($2)";
 
@@ -495,20 +526,29 @@ const buildCafeOrderWhere = (dateRange) => {
     whereSql += " AND o.created_at >= $3 AND o.created_at < $4";
     params.push(dateRange.monthStart, dateRange.monthEnd);
   }
+  if (officeId) {
+    const officeParam = params.length + 1;
+    whereSql += ` AND o.employee_id IN (SELECT id FROM users WHERE head_office_id = $${officeParam})`;
+    params.push(officeId);
+  }
 
   return { whereSql, params };
 };
 
 const runCafeAnalyticsQuery = (cafeId, dateRange, sqlFactory) => {
-  const { whereSql, params } = buildCafeOrderWhere(dateRange);
+  const { whereSql, params } = buildCafeOrderWhere(
+    dateRange?.monthStart ? dateRange : null,
+    dateRange?.officeId ?? null,
+  );
   params[0] = cafeId;
   return prisma.$queryRawUnsafe(sqlFactory(whereSql), ...params);
 };
 
 const toNumber = (value) => Number(value ?? 0);
 
-export const getCafeStatistics = async (user, dateRange = null, ipAddress = null) => {
+export const getCafeStatistics = async (user, dateRange = null, ipAddress = null, officeId = null) => {
   const cafeId = resolveCafeId(user);
+  const reportRange = officeId ? { ...(dateRange ?? {}), officeId } : dateRange;
 
   const [
     summaryRows,
@@ -521,7 +561,7 @@ export const getCafeStatistics = async (user, dateRange = null, ipAddress = null
   ] = await Promise.all([
     runCafeAnalyticsQuery(
       cafeId,
-      dateRange,
+      reportRange,
       (whereSql) => `
         SELECT COUNT(*)::int AS total_orders,
                COALESCE(SUM(o.total_amount), 0)::double precision AS total_sales
@@ -531,7 +571,7 @@ export const getCafeStatistics = async (user, dateRange = null, ipAddress = null
     ),
     runCafeAnalyticsQuery(
       cafeId,
-      dateRange,
+      reportRange,
       (whereSql) => `
         SELECT to_char(o.created_at::date, 'YYYY-MM-DD') AS date,
                COUNT(*)::int AS count
@@ -543,7 +583,7 @@ export const getCafeStatistics = async (user, dateRange = null, ipAddress = null
     ),
     runCafeAnalyticsQuery(
       cafeId,
-      dateRange,
+      reportRange,
       (whereSql) => `
         SELECT to_char(date_trunc('month', o.created_at), 'YYYY-MM') AS month,
                COALESCE(SUM(o.total_amount), 0)::double precision AS revenue
@@ -555,7 +595,7 @@ export const getCafeStatistics = async (user, dateRange = null, ipAddress = null
     ),
     runCafeAnalyticsQuery(
       cafeId,
-      dateRange,
+      reportRange,
       (whereSql) => `
         SELECT COALESCE(u.employee_external_id, o.employee_id::text) AS employee_id,
                u.fullname AS employee_name,
@@ -571,7 +611,7 @@ export const getCafeStatistics = async (user, dateRange = null, ipAddress = null
     ),
     runCafeAnalyticsQuery(
       cafeId,
-      dateRange,
+      reportRange,
       (whereSql) => `
         SELECT o.waiter_id,
                u.fullname AS waiter_name,
@@ -587,7 +627,7 @@ export const getCafeStatistics = async (user, dateRange = null, ipAddress = null
     ),
     runCafeAnalyticsQuery(
       cafeId,
-      dateRange,
+      reportRange,
       (whereSql) => `
         SELECT oi.item_name_snapshot AS name,
                SUM(oi.quantity)::int AS total_quantity
@@ -601,7 +641,7 @@ export const getCafeStatistics = async (user, dateRange = null, ipAddress = null
     ),
     runCafeAnalyticsQuery(
       cafeId,
-      dateRange,
+      reportRange,
       (whereSql) => `
         SELECT to_char(date_trunc('hour', o.created_at), 'HH24:00') AS hour,
                COUNT(*)::int AS count
@@ -725,8 +765,9 @@ const buildOperationalReportRows = (stats) => {
 
 export const getOperationalReport = async (user, params, ipAddress = null) => {
   const cafeId = resolveCafeId(user);
+  const officeId = await validateCafeReportOffice(user, params.office_id);
   const { monthStart, monthEnd, monthString } = parseMonth(params.month);
-  const stats = await getCafeStatistics({ ...user, cafeId }, { monthStart, monthEnd }, ipAddress);
+  const stats = await getCafeStatistics({ ...user, cafeId }, { monthStart, monthEnd }, ipAddress, officeId);
 
   const rows = buildOperationalReportRows(stats);
 
@@ -734,7 +775,7 @@ export const getOperationalReport = async (user, params, ipAddress = null) => {
     userId: user?.id ?? null,
     action: "cafe.report.operational",
     entityType: "orders",
-    description: `Generated ${params.format} operational report for cafe ${cafeId} and ${monthString}`,
+    description: `Generated ${params.format} operational report for cafe ${cafeId}${officeId ? ` and office ${officeId}` : ""} and ${monthString}`,
     ipAddress,
   });
 

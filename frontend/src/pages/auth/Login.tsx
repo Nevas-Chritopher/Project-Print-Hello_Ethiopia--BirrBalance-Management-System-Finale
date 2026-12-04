@@ -65,7 +65,9 @@ export default function Login() {
       navigate('/login', { replace: true });
     }
   } catch (err: any) {
-    setErrorMsg("Incorrect Employee ID or password. Please try again.");
+    setErrorMsg(err?.status === 401
+      ? "Incorrect Employee ID or password. Please try again."
+      : err?.message || "Unable to sign in right now. Please try again.");
     setPassword('');
   } finally {
     setLoading(false);

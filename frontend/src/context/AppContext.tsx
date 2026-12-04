@@ -24,6 +24,7 @@ interface AppContextType {
   setLanguage: (lang: 'en') => void;
   login: (employeeId: string, password: string) => Promise<any>;
   logout: () => void;
+  updateUser: (updates: Partial<User>) => void;
   addToCart: (item: MenuItem) => void;
   removeFromCart: (itemId: string) => void;
   updateCartQuantity: (itemId: string, qty: number) => void;
@@ -77,6 +78,7 @@ export function normalizeRole(role?: string | string[] | null) {
   }
 
   const normalizedRole = String(role).toLowerCase().trim();
+  if (normalizedRole === 'super_admin' || normalizedRole === 'superadmin') return 'superadmin';
   if (normalizedRole === 'company_manager' || normalizedRole === 'manager') return 'manager';
   if (normalizedRole === 'cafe_manager' || normalizedRole === 'cafe') return 'cafe';
   if (normalizedRole === 'employee') return 'employee';
@@ -88,12 +90,13 @@ export function getPrimaryRole(roleOrRoles?: string | string[] | null) {
   if (!roleOrRoles) return null;
   const roles = Array.isArray(roleOrRoles) ? roleOrRoles : [roleOrRoles];
   const normalizedRoles = roles.map(normalizeRole).filter(Boolean) as string[];
-  const priority = ['manager', 'cafe', 'waiter', 'employee'];
+  const priority = ['superadmin', 'manager', 'cafe', 'waiter', 'employee'];
   return priority.find((acceptedRole) => normalizedRoles.includes(acceptedRole)) ?? null;
 }
 
 export function getPortalPathForRole(role?: string | null) {
   const normalizedRole = normalizeRole(role);
+  if (normalizedRole === 'superadmin') return '/super-admin/dashboard';
   if (normalizedRole === 'manager') return '/manager/dashboard';
   if (normalizedRole === 'cafe') return '/cafe/dashboard';
   if (normalizedRole === 'employee') return '/employee/dashboard';
@@ -371,7 +374,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     fetchNotifications();
     fetchUnreadCount();
 
-  },7000);
+  }, 30000);
 
   return ()=>clearInterval(interval);
 
@@ -523,6 +526,15 @@ const login = async (employeeId: string, password: string): Promise<any> => {
     await fetchUnreadCount();
   }, [fetchMe, fetchNotifications, fetchUnreadCount]);
 
+  const updateUser = useCallback((updates: Partial<User>) => {
+    setUser((currentUser) => {
+      if (!currentUser) return currentUser;
+      const updatedUser = { ...currentUser, ...updates };
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      return updatedUser;
+    });
+  }, []);
+
   return (
     <AppContext.Provider
       value={{
@@ -544,6 +556,7 @@ const login = async (employeeId: string, password: string): Promise<any> => {
         setLanguage,
         login,
         logout,
+        updateUser,
         addToCart,
         removeFromCart,
         updateCartQuantity,

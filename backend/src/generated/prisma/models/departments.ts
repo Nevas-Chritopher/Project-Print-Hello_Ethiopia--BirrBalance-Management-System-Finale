@@ -28,27 +28,32 @@ export type AggregateDepartments = {
 
 export type DepartmentsAvgAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
 }
 
 export type DepartmentsSumAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
 }
 
 export type DepartmentsMinAggregateOutputType = {
   id: number | null
   name: string | null
+  head_office_id: number | null
   created_at: Date | null
 }
 
 export type DepartmentsMaxAggregateOutputType = {
   id: number | null
   name: string | null
+  head_office_id: number | null
   created_at: Date | null
 }
 
 export type DepartmentsCountAggregateOutputType = {
   id: number
   name: number
+  head_office_id: number
   created_at: number
   _all: number
 }
@@ -56,27 +61,32 @@ export type DepartmentsCountAggregateOutputType = {
 
 export type DepartmentsAvgAggregateInputType = {
   id?: true
+  head_office_id?: true
 }
 
 export type DepartmentsSumAggregateInputType = {
   id?: true
+  head_office_id?: true
 }
 
 export type DepartmentsMinAggregateInputType = {
   id?: true
   name?: true
+  head_office_id?: true
   created_at?: true
 }
 
 export type DepartmentsMaxAggregateInputType = {
   id?: true
   name?: true
+  head_office_id?: true
   created_at?: true
 }
 
 export type DepartmentsCountAggregateInputType = {
   id?: true
   name?: true
+  head_office_id?: true
   created_at?: true
   _all?: true
 }
@@ -170,6 +180,7 @@ export type departmentsGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 export type DepartmentsGroupByOutputType = {
   id: number
   name: string
+  head_office_id: number | null
   created_at: Date | null
   _count: DepartmentsCountAggregateOutputType | null
   _avg: DepartmentsAvgAggregateOutputType | null
@@ -199,36 +210,44 @@ export type departmentsWhereInput = {
   NOT?: Prisma.departmentsWhereInput | Prisma.departmentsWhereInput[]
   id?: Prisma.IntFilter<"departments"> | number
   name?: Prisma.StringFilter<"departments"> | string
+  head_office_id?: Prisma.IntNullableFilter<"departments"> | number | null
   created_at?: Prisma.DateTimeNullableFilter<"departments"> | Date | string | null
   users?: Prisma.UsersListRelationFilter
   monthly_payment_schedules?: Prisma.Monthly_payment_schedulesListRelationFilter
   expired_balance_restorations?: Prisma.Expired_balance_restorationsListRelationFilter
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
 }
 
 export type departmentsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   users?: Prisma.usersOrderByRelationAggregateInput
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesOrderByRelationAggregateInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsOrderByRelationAggregateInput
+  head_office?: Prisma.head_officesOrderByWithRelationInput
 }
 
 export type departmentsWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  name?: string
+  head_office_id_name?: Prisma.departmentsHead_office_idNameCompoundUniqueInput
   AND?: Prisma.departmentsWhereInput | Prisma.departmentsWhereInput[]
   OR?: Prisma.departmentsWhereInput[]
   NOT?: Prisma.departmentsWhereInput | Prisma.departmentsWhereInput[]
+  name?: Prisma.StringFilter<"departments"> | string
+  head_office_id?: Prisma.IntNullableFilter<"departments"> | number | null
   created_at?: Prisma.DateTimeNullableFilter<"departments"> | Date | string | null
   users?: Prisma.UsersListRelationFilter
   monthly_payment_schedules?: Prisma.Monthly_payment_schedulesListRelationFilter
   expired_balance_restorations?: Prisma.Expired_balance_restorationsListRelationFilter
-}, "id" | "name">
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
+}, "id" | "head_office_id_name">
 
 export type departmentsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.departmentsCountOrderByAggregateInput
   _avg?: Prisma.departmentsAvgOrderByAggregateInput
@@ -243,6 +262,7 @@ export type departmentsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.departmentsScalarWhereWithAggregatesInput | Prisma.departmentsScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"departments"> | number
   name?: Prisma.StringWithAggregatesFilter<"departments"> | string
+  head_office_id?: Prisma.IntNullableWithAggregatesFilter<"departments"> | number | null
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"departments"> | Date | string | null
 }
 
@@ -252,11 +272,13 @@ export type departmentsCreateInput = {
   users?: Prisma.usersCreateNestedManyWithoutDepartmentsInput
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesCreateNestedManyWithoutDepartmentsInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsCreateNestedManyWithoutDepartmentsInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutDepartmentsInput
 }
 
 export type departmentsUncheckedCreateInput = {
   id?: number
   name: string
+  head_office_id?: number | null
   created_at?: Date | string | null
   users?: Prisma.usersUncheckedCreateNestedManyWithoutDepartmentsInput
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesUncheckedCreateNestedManyWithoutDepartmentsInput
@@ -269,11 +291,13 @@ export type departmentsUpdateInput = {
   users?: Prisma.usersUpdateManyWithoutDepartmentsNestedInput
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesUpdateManyWithoutDepartmentsNestedInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsUpdateManyWithoutDepartmentsNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutDepartmentsNestedInput
 }
 
 export type departmentsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users?: Prisma.usersUncheckedUpdateManyWithoutDepartmentsNestedInput
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesUncheckedUpdateManyWithoutDepartmentsNestedInput
@@ -283,6 +307,7 @@ export type departmentsUncheckedUpdateInput = {
 export type departmentsCreateManyInput = {
   id?: number
   name: string
+  head_office_id?: number | null
   created_at?: Date | string | null
 }
 
@@ -294,38 +319,101 @@ export type departmentsUpdateManyMutationInput = {
 export type departmentsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type DepartmentsListRelationFilter = {
+  every?: Prisma.departmentsWhereInput
+  some?: Prisma.departmentsWhereInput
+  none?: Prisma.departmentsWhereInput
+}
+
+export type departmentsOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type departmentsHead_office_idNameCompoundUniqueInput = {
+  head_office_id: number
+  name: string
 }
 
 export type departmentsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type departmentsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
 }
 
 export type departmentsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type departmentsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
 export type departmentsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
 }
 
 export type DepartmentsNullableScalarRelationFilter = {
   is?: Prisma.departmentsWhereInput | null
   isNot?: Prisma.departmentsWhereInput | null
+}
+
+export type departmentsCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.departmentsCreateWithoutHead_officeInput, Prisma.departmentsUncheckedCreateWithoutHead_officeInput> | Prisma.departmentsCreateWithoutHead_officeInput[] | Prisma.departmentsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.departmentsCreateOrConnectWithoutHead_officeInput | Prisma.departmentsCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.departmentsCreateManyHead_officeInputEnvelope
+  connect?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+}
+
+export type departmentsUncheckedCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.departmentsCreateWithoutHead_officeInput, Prisma.departmentsUncheckedCreateWithoutHead_officeInput> | Prisma.departmentsCreateWithoutHead_officeInput[] | Prisma.departmentsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.departmentsCreateOrConnectWithoutHead_officeInput | Prisma.departmentsCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.departmentsCreateManyHead_officeInputEnvelope
+  connect?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+}
+
+export type departmentsUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.departmentsCreateWithoutHead_officeInput, Prisma.departmentsUncheckedCreateWithoutHead_officeInput> | Prisma.departmentsCreateWithoutHead_officeInput[] | Prisma.departmentsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.departmentsCreateOrConnectWithoutHead_officeInput | Prisma.departmentsCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.departmentsUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.departmentsUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.departmentsCreateManyHead_officeInputEnvelope
+  set?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+  disconnect?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+  delete?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+  connect?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+  update?: Prisma.departmentsUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.departmentsUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.departmentsUpdateManyWithWhereWithoutHead_officeInput | Prisma.departmentsUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.departmentsScalarWhereInput | Prisma.departmentsScalarWhereInput[]
+}
+
+export type departmentsUncheckedUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.departmentsCreateWithoutHead_officeInput, Prisma.departmentsUncheckedCreateWithoutHead_officeInput> | Prisma.departmentsCreateWithoutHead_officeInput[] | Prisma.departmentsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.departmentsCreateOrConnectWithoutHead_officeInput | Prisma.departmentsCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.departmentsUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.departmentsUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.departmentsCreateManyHead_officeInputEnvelope
+  set?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+  disconnect?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+  delete?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+  connect?: Prisma.departmentsWhereUniqueInput | Prisma.departmentsWhereUniqueInput[]
+  update?: Prisma.departmentsUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.departmentsUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.departmentsUpdateManyWithWhereWithoutHead_officeInput | Prisma.departmentsUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.departmentsScalarWhereInput | Prisma.departmentsScalarWhereInput[]
 }
 
 export type departmentsCreateNestedOneWithoutExpired_balance_restorationsInput = {
@@ -376,16 +464,71 @@ export type departmentsUpdateOneWithoutUsersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.departmentsUpdateToOneWithWhereWithoutUsersInput, Prisma.departmentsUpdateWithoutUsersInput>, Prisma.departmentsUncheckedUpdateWithoutUsersInput>
 }
 
+export type departmentsCreateWithoutHead_officeInput = {
+  name: string
+  created_at?: Date | string | null
+  users?: Prisma.usersCreateNestedManyWithoutDepartmentsInput
+  monthly_payment_schedules?: Prisma.monthly_payment_schedulesCreateNestedManyWithoutDepartmentsInput
+  expired_balance_restorations?: Prisma.expired_balance_restorationsCreateNestedManyWithoutDepartmentsInput
+}
+
+export type departmentsUncheckedCreateWithoutHead_officeInput = {
+  id?: number
+  name: string
+  created_at?: Date | string | null
+  users?: Prisma.usersUncheckedCreateNestedManyWithoutDepartmentsInput
+  monthly_payment_schedules?: Prisma.monthly_payment_schedulesUncheckedCreateNestedManyWithoutDepartmentsInput
+  expired_balance_restorations?: Prisma.expired_balance_restorationsUncheckedCreateNestedManyWithoutDepartmentsInput
+}
+
+export type departmentsCreateOrConnectWithoutHead_officeInput = {
+  where: Prisma.departmentsWhereUniqueInput
+  create: Prisma.XOR<Prisma.departmentsCreateWithoutHead_officeInput, Prisma.departmentsUncheckedCreateWithoutHead_officeInput>
+}
+
+export type departmentsCreateManyHead_officeInputEnvelope = {
+  data: Prisma.departmentsCreateManyHead_officeInput | Prisma.departmentsCreateManyHead_officeInput[]
+  skipDuplicates?: boolean
+}
+
+export type departmentsUpsertWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.departmentsWhereUniqueInput
+  update: Prisma.XOR<Prisma.departmentsUpdateWithoutHead_officeInput, Prisma.departmentsUncheckedUpdateWithoutHead_officeInput>
+  create: Prisma.XOR<Prisma.departmentsCreateWithoutHead_officeInput, Prisma.departmentsUncheckedCreateWithoutHead_officeInput>
+}
+
+export type departmentsUpdateWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.departmentsWhereUniqueInput
+  data: Prisma.XOR<Prisma.departmentsUpdateWithoutHead_officeInput, Prisma.departmentsUncheckedUpdateWithoutHead_officeInput>
+}
+
+export type departmentsUpdateManyWithWhereWithoutHead_officeInput = {
+  where: Prisma.departmentsScalarWhereInput
+  data: Prisma.XOR<Prisma.departmentsUpdateManyMutationInput, Prisma.departmentsUncheckedUpdateManyWithoutHead_officeInput>
+}
+
+export type departmentsScalarWhereInput = {
+  AND?: Prisma.departmentsScalarWhereInput | Prisma.departmentsScalarWhereInput[]
+  OR?: Prisma.departmentsScalarWhereInput[]
+  NOT?: Prisma.departmentsScalarWhereInput | Prisma.departmentsScalarWhereInput[]
+  id?: Prisma.IntFilter<"departments"> | number
+  name?: Prisma.StringFilter<"departments"> | string
+  head_office_id?: Prisma.IntNullableFilter<"departments"> | number | null
+  created_at?: Prisma.DateTimeNullableFilter<"departments"> | Date | string | null
+}
+
 export type departmentsCreateWithoutExpired_balance_restorationsInput = {
   name: string
   created_at?: Date | string | null
   users?: Prisma.usersCreateNestedManyWithoutDepartmentsInput
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesCreateNestedManyWithoutDepartmentsInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutDepartmentsInput
 }
 
 export type departmentsUncheckedCreateWithoutExpired_balance_restorationsInput = {
   id?: number
   name: string
+  head_office_id?: number | null
   created_at?: Date | string | null
   users?: Prisma.usersUncheckedCreateNestedManyWithoutDepartmentsInput
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesUncheckedCreateNestedManyWithoutDepartmentsInput
@@ -412,11 +555,13 @@ export type departmentsUpdateWithoutExpired_balance_restorationsInput = {
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users?: Prisma.usersUpdateManyWithoutDepartmentsNestedInput
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesUpdateManyWithoutDepartmentsNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutDepartmentsNestedInput
 }
 
 export type departmentsUncheckedUpdateWithoutExpired_balance_restorationsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users?: Prisma.usersUncheckedUpdateManyWithoutDepartmentsNestedInput
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesUncheckedUpdateManyWithoutDepartmentsNestedInput
@@ -427,11 +572,13 @@ export type departmentsCreateWithoutMonthly_payment_schedulesInput = {
   created_at?: Date | string | null
   users?: Prisma.usersCreateNestedManyWithoutDepartmentsInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsCreateNestedManyWithoutDepartmentsInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutDepartmentsInput
 }
 
 export type departmentsUncheckedCreateWithoutMonthly_payment_schedulesInput = {
   id?: number
   name: string
+  head_office_id?: number | null
   created_at?: Date | string | null
   users?: Prisma.usersUncheckedCreateNestedManyWithoutDepartmentsInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsUncheckedCreateNestedManyWithoutDepartmentsInput
@@ -458,11 +605,13 @@ export type departmentsUpdateWithoutMonthly_payment_schedulesInput = {
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users?: Prisma.usersUpdateManyWithoutDepartmentsNestedInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsUpdateManyWithoutDepartmentsNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutDepartmentsNestedInput
 }
 
 export type departmentsUncheckedUpdateWithoutMonthly_payment_schedulesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users?: Prisma.usersUncheckedUpdateManyWithoutDepartmentsNestedInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsUncheckedUpdateManyWithoutDepartmentsNestedInput
@@ -473,11 +622,13 @@ export type departmentsCreateWithoutUsersInput = {
   created_at?: Date | string | null
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesCreateNestedManyWithoutDepartmentsInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsCreateNestedManyWithoutDepartmentsInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutDepartmentsInput
 }
 
 export type departmentsUncheckedCreateWithoutUsersInput = {
   id?: number
   name: string
+  head_office_id?: number | null
   created_at?: Date | string | null
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesUncheckedCreateNestedManyWithoutDepartmentsInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsUncheckedCreateNestedManyWithoutDepartmentsInput
@@ -504,14 +655,45 @@ export type departmentsUpdateWithoutUsersInput = {
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesUpdateManyWithoutDepartmentsNestedInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsUpdateManyWithoutDepartmentsNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutDepartmentsNestedInput
 }
 
 export type departmentsUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   monthly_payment_schedules?: Prisma.monthly_payment_schedulesUncheckedUpdateManyWithoutDepartmentsNestedInput
   expired_balance_restorations?: Prisma.expired_balance_restorationsUncheckedUpdateManyWithoutDepartmentsNestedInput
+}
+
+export type departmentsCreateManyHead_officeInput = {
+  id?: number
+  name: string
+  created_at?: Date | string | null
+}
+
+export type departmentsUpdateWithoutHead_officeInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.usersUpdateManyWithoutDepartmentsNestedInput
+  monthly_payment_schedules?: Prisma.monthly_payment_schedulesUpdateManyWithoutDepartmentsNestedInput
+  expired_balance_restorations?: Prisma.expired_balance_restorationsUpdateManyWithoutDepartmentsNestedInput
+}
+
+export type departmentsUncheckedUpdateWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users?: Prisma.usersUncheckedUpdateManyWithoutDepartmentsNestedInput
+  monthly_payment_schedules?: Prisma.monthly_payment_schedulesUncheckedUpdateManyWithoutDepartmentsNestedInput
+  expired_balance_restorations?: Prisma.expired_balance_restorationsUncheckedUpdateManyWithoutDepartmentsNestedInput
+}
+
+export type departmentsUncheckedUpdateManyWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -566,40 +748,52 @@ export type DepartmentsCountOutputTypeCountExpired_balance_restorationsArgs<ExtA
 export type departmentsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  head_office_id?: boolean
   created_at?: boolean
   users?: boolean | Prisma.departments$usersArgs<ExtArgs>
   monthly_payment_schedules?: boolean | Prisma.departments$monthly_payment_schedulesArgs<ExtArgs>
   expired_balance_restorations?: boolean | Prisma.departments$expired_balance_restorationsArgs<ExtArgs>
+  head_office?: boolean | Prisma.departments$head_officeArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["departments"]>
 
 export type departmentsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  head_office_id?: boolean
   created_at?: boolean
+  head_office?: boolean | Prisma.departments$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["departments"]>
 
 export type departmentsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  head_office_id?: boolean
   created_at?: boolean
+  head_office?: boolean | Prisma.departments$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["departments"]>
 
 export type departmentsSelectScalar = {
   id?: boolean
   name?: boolean
+  head_office_id?: boolean
   created_at?: boolean
 }
 
-export type departmentsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "created_at", ExtArgs["result"]["departments"]>
+export type departmentsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "head_office_id" | "created_at", ExtArgs["result"]["departments"]>
 export type departmentsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.departments$usersArgs<ExtArgs>
   monthly_payment_schedules?: boolean | Prisma.departments$monthly_payment_schedulesArgs<ExtArgs>
   expired_balance_restorations?: boolean | Prisma.departments$expired_balance_restorationsArgs<ExtArgs>
+  head_office?: boolean | Prisma.departments$head_officeArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentsCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type departmentsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type departmentsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type departmentsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head_office?: boolean | Prisma.departments$head_officeArgs<ExtArgs>
+}
+export type departmentsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head_office?: boolean | Prisma.departments$head_officeArgs<ExtArgs>
+}
 
 export type $departmentsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "departments"
@@ -607,10 +801,12 @@ export type $departmentsPayload<ExtArgs extends runtime.Types.Extensions.Interna
     users: Prisma.$usersPayload<ExtArgs>[]
     monthly_payment_schedules: Prisma.$monthly_payment_schedulesPayload<ExtArgs>[]
     expired_balance_restorations: Prisma.$expired_balance_restorationsPayload<ExtArgs>[]
+    head_office: Prisma.$head_officesPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
+    head_office_id: number | null
     created_at: Date | null
   }, ExtArgs["result"]["departments"]>
   composites: {}
@@ -1009,6 +1205,7 @@ export interface Prisma__departmentsClient<T, Null = never, ExtArgs extends runt
   users<T extends Prisma.departments$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.departments$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   monthly_payment_schedules<T extends Prisma.departments$monthly_payment_schedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.departments$monthly_payment_schedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$monthly_payment_schedulesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expired_balance_restorations<T extends Prisma.departments$expired_balance_restorationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.departments$expired_balance_restorationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$expired_balance_restorationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  head_office<T extends Prisma.departments$head_officeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.departments$head_officeArgs<ExtArgs>>): Prisma.Prisma__head_officesClient<runtime.Types.Result.GetResult<Prisma.$head_officesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1040,6 +1237,7 @@ export interface Prisma__departmentsClient<T, Null = never, ExtArgs extends runt
 export interface departmentsFieldRefs {
   readonly id: Prisma.FieldRef<"departments", 'Int'>
   readonly name: Prisma.FieldRef<"departments", 'String'>
+  readonly head_office_id: Prisma.FieldRef<"departments", 'Int'>
   readonly created_at: Prisma.FieldRef<"departments", 'DateTime'>
 }
     
@@ -1295,6 +1493,10 @@ export type departmentsCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    */
   data: Prisma.departmentsCreateManyInput | Prisma.departmentsCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.departmentsIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1365,6 +1567,10 @@ export type departmentsUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * Limit how many departments to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.departmentsIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1503,6 +1709,25 @@ export type departments$expired_balance_restorationsArgs<ExtArgs extends runtime
   take?: number
   skip?: number
   distinct?: Prisma.Expired_balance_restorationsScalarFieldEnum | Prisma.Expired_balance_restorationsScalarFieldEnum[]
+}
+
+/**
+ * departments.head_office
+ */
+export type departments$head_officeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the head_offices
+   */
+  select?: Prisma.head_officesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the head_offices
+   */
+  omit?: Prisma.head_officesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.head_officesInclude<ExtArgs> | null
+  where?: Prisma.head_officesWhereInput
 }
 
 /**

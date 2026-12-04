@@ -67,7 +67,8 @@ export const role_name = {
   employee: 'employee',
   waiter: 'waiter',
   cafe_manager: 'cafe_manager',
-  company_manager: 'company_manager'
+  company_manager: 'company_manager',
+  super_admin: 'super_admin'
 } as const
 
 export type role_name = (typeof role_name)[keyof typeof role_name]

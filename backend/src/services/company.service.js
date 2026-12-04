@@ -116,9 +116,9 @@ const getUserOrThrow = async (userId, tx = prisma) => {
   return user;
 };
 
-const ensureDepartmentExists = async (departmentId, tx = prisma) => {
+const ensureDepartmentExists = async (departmentId, tx = prisma, headOfficeId) => {
   if (!departmentId) return;
-  const department = await tx.departments.findUnique({ where: { id: departmentId } });
+  const department = await tx.departments.findFirst({ where: { id: departmentId, head_office_id: headOfficeId } });
   if (!department) throw new AppError("Department not found", 404);
 };
 
@@ -167,11 +167,20 @@ const syncUserRoles = async (userId, roles, tx) => {
   });
 };
 
-const syncCafeAssignment = async (userId, cafeId, tx) => {
+const syncCafeAssignment = async (userId, cafeId, tx, headOfficeId) => {
   await tx.cafe_staff.deleteMany({ where: { user_id: userId } });
 
   if (cafeId) {
-    const cafe = await tx.cafes.findFirst({ where: { id: cafeId, is_active: true } });
+    const cafe = await tx.cafes.findFirst({
+      where: {
+        id: cafeId,
+        is_active: true,
+        OR: [
+          { head_office_id: headOfficeId },
+          { office_assignments: { some: { head_office_id: headOfficeId } } },
+        ],
+      },
+    });
     if (!cafe) throw new AppError("Cafe not found or inactive", 404);
     await tx.cafe_staff.create({ data: { user_id: userId, cafe_id: cafeId } });
   }
@@ -218,7 +227,37 @@ export const createEmployee = async (actor, payload, ipAddress) => {
   const phoneNumber = payload.phone_number ?? fallbackPhoneNumber(normalizedEmployeeId);
 
   return prisma.$transaction(async (tx) => {
-    await ensureDepartmentExists(payload.department_id, tx);
+    let headOfficeId = actor.headOfficeId;
+    if (actor.roles?.includes("cafe_manager") && payload.roles.includes("waiter")) {
+      if (!actor.cafeId || payload.cafe_id !== actor.cafeId) {
+        throw new AppError("Waiters can only be assigned to your cafe", 403);
+      }
+
+      const cafe = await tx.cafes.findFirst({
+        where: { id: actor.cafeId, is_active: true },
+        select: {
+          head_office_id: true,
+          head_office: { select: { id: true, is_active: true } },
+          office_assignments: {
+            where: { head_offices: { is_active: true } },
+            orderBy: { head_office_id: "asc" },
+            select: { head_office_id: true },
+          },
+        },
+      });
+      if (!cafe) throw new AppError("Cafe not found or inactive", 404);
+
+      const assignedOfficeIds = new Set(cafe.office_assignments.map((assignment) => assignment.head_office_id));
+      if (cafe.head_office?.is_active) assignedOfficeIds.add(cafe.head_office.id);
+      if (assignedOfficeIds.size === 0) {
+        throw new AppError("Your cafe has no active office assignment", 403);
+      }
+      if (!assignedOfficeIds.has(headOfficeId)) {
+        headOfficeId = assignedOfficeIds.values().next().value;
+      }
+    }
+
+    await ensureDepartmentExists(payload.department_id, tx, headOfficeId);
 
     const employee = await tx.users.create({
       data: {
@@ -228,12 +267,13 @@ export const createEmployee = async (actor, payload, ipAddress) => {
         phone_number: phoneNumber,
         password_hash: passwordHash,
         department_id: payload.department_id,
+        head_office_id: headOfficeId,
       },
       select: employeeSelect,
     });
 
     await syncUserRoles(employee.id, payload.roles, tx);
-    await syncCafeAssignment(employee.id, payload.cafe_id, tx);
+    await syncCafeAssignment(employee.id, payload.cafe_id, tx, headOfficeId);
 
     await writeAuditLog(
       {
@@ -269,7 +309,7 @@ export const changeCompanyManagerPassword = async (actor, payload, ipAddress) =>
 };
 
 export const createCafe = async (actor, payload, ipAddress) => {
-  const cafe = await prisma.cafes.create({ data: payload });
+  const cafe = await prisma.cafes.create({ data: { ...payload, head_office_id: actor.headOfficeId } });
   await writeAuditLog({
     userId: actor.id,
     action: "company.cafe.create",
@@ -283,8 +323,21 @@ export const createCafe = async (actor, payload, ipAddress) => {
 
 export const removeCafe = async (actor, cafeId, ipAddress) => {
   return prisma.$transaction(async (tx) => {
-    const existing = await tx.cafes.findUnique({ where: { id: cafeId } });
+    const existing = await tx.cafes.findFirst({
+      where: {
+        id: cafeId,
+        OR: [
+          { head_office_id: actor.headOfficeId },
+          { office_assignments: { some: { head_office_id: actor.headOfficeId } } },
+        ],
+      },
+      include: { office_assignments: true },
+    });
     if (!existing) throw new AppError("Cafe not found", 404);
+    if (existing.head_office_id !== actor.headOfficeId
+      || existing.office_assignments.some((assignment) => assignment.head_office_id !== actor.headOfficeId)) {
+      throw new AppError("This cafe is shared with other offices and cannot be disabled by one office manager", 409);
+    }
     // Keep completed orders and financial history intact while removing the cafe
     // from all active manager/employee views.
     const cafe = await tx.cafes.update({
@@ -303,14 +356,21 @@ export const removeCafe = async (actor, cafeId, ipAddress) => {
   });
 };
 
-export const listCafes = async () => prisma.cafes.findMany({
-  where: { is_active: true },
+export const listCafes = async (actor) => prisma.cafes.findMany({
+  where: {
+    is_active: true,
+    OR: [
+      { head_office_id: actor?.headOfficeId },
+      { office_assignments: { some: { head_office_id: actor?.headOfficeId } } },
+    ],
+  },
   orderBy: { name: "asc" },
   select: { id: true, name: true, location: true, is_active: true, created_at: true },
 });
 
 export const listEmployees = async (actor, filters, pagination, ipAddress) => {
   const where = {
+    head_office_id: actor.headOfficeId,
     ...(filters.department_id ? { department_id: filters.department_id } : {}),
     ...(filters.is_active !== undefined ? { is_active: filters.is_active } : {}),
     ...(filters.search
@@ -375,7 +435,7 @@ export const updateEmployee = async (actor, userId, payload, ipAddress) => {
     where: { id: userId },
     include: { cafe_staff: true, user_roles: { include: { roles: true } } },
   });
-  if (!existingUser) throw new AppError("Employee not found", 404);
+  if (!existingUser || existingUser.head_office_id !== actor.headOfficeId) throw new AppError("Employee not found", 404);
 
   if (payload.employee_external_id) {
     payload.employee_external_id = normalizeEmployeeExternalId(payload.employee_external_id);
@@ -395,9 +455,9 @@ export const updateEmployee = async (actor, userId, payload, ipAddress) => {
   }
 
   return prisma.$transaction(async (tx) => {
-    await ensureDepartmentExists(userData.department_id, tx);
+    await ensureDepartmentExists(userData.department_id, tx, actor.headOfficeId);
     if (roles) await syncUserRoles(userId, roles, tx);
-    if (payload.cafe_id !== undefined) await syncCafeAssignment(userId, cafeId, tx);
+    if (payload.cafe_id !== undefined) await syncCafeAssignment(userId, cafeId, tx, actor.headOfficeId);
 
     const employee = await tx.users.update({
       where: { id: userId },
@@ -422,7 +482,10 @@ export const updateEmployee = async (actor, userId, payload, ipAddress) => {
 };
 
 export const removeEmployee = async (actor, userId, ipAddress) => {
-  const existing = await getUserOrThrow(userId);
+  const existing = await prisma.users.findFirst({
+    where: { id: userId, head_office_id: actor.headOfficeId },
+  });
+  if (!existing) throw new AppError("Employee not found", 404);
 
   return prisma.$transaction(async (tx) => {
     await removeEmployeesAndRelatedRecords(tx, [userId]);
@@ -451,21 +514,57 @@ export const removeEmployee = async (actor, userId, ipAddress) => {
 // Explicitly remove every dependent record. Some installations were created
 // before the cascade constraints existed, so relying on database cascades can
 // leave account deletion vulnerable to foreign-key errors.
-const removeEmployeesAndRelatedRecords = async (tx, userIds) => {
+export const removeEmployeesAndRelatedRecords = async (tx, userIds) => {
   if (!userIds.length) return;
 
   const usersWhere = { in: userIds };
+  const restorations = await tx.expired_balance_restorations.findMany({
+    where: { employee_id: usersWhere },
+    select: {
+      id: true,
+      original_expiration_transaction_id: true,
+      reexpiration_transaction_id: true,
+    },
+  });
+  const restorationIds = restorations.map((restoration) => restoration.id);
+  const restorationTransactionIds = restorations.flatMap((restoration) => [
+    restoration.original_expiration_transaction_id,
+    restoration.reexpiration_transaction_id,
+  ]).filter(Boolean);
   const ordersWhere = {
     OR: [{ employee_id: usersWhere }, { waiter_id: usersWhere }],
   };
 
+  if (restorationIds.length) {
+    await tx.balance_transactions.deleteMany({
+      where: { restoration_id: { in: restorationIds } },
+    });
+  }
+  await tx.expired_balance_restorations.deleteMany({
+    where: { employee_id: usersWhere },
+  });
+  await tx.balance_transactions.deleteMany({
+    where: {
+      OR: [
+        { user_id: usersWhere },
+        ...(restorationTransactionIds.length ? [{ id: { in: restorationTransactionIds } }] : []),
+      ],
+    },
+  });
+  await tx.expired_balance_restorations.updateMany({
+    where: { manager_id: usersWhere },
+    data: { manager_id: null },
+  });
+  await tx.monthly_allocations.updateMany({
+    where: { allocated_by: usersWhere },
+    data: { allocated_by: null },
+  });
   await tx.qr_sessions.deleteMany({
     where: { OR: [{ employee_id: usersWhere }, { waiter_id: usersWhere }] },
   });
   await tx.employee_qr_codes.deleteMany({ where: { user_id: usersWhere } });
   await tx.order_items.deleteMany({ where: { orders: ordersWhere } });
   await tx.orders.deleteMany({ where: ordersWhere });
-  await tx.balance_transactions.deleteMany({ where: { user_id: usersWhere } });
   await tx.monthly_allocations.deleteMany({ where: { user_id: usersWhere } });
   await tx.feedback.deleteMany({ where: { user_id: usersWhere } });
   await tx.notifications.deleteMany({ where: { user_id: usersWhere } });
@@ -483,6 +582,7 @@ export const removeAllEmployees = async (actor, ipAddress) => {
     // operating the portal, even if their account has multiple roles.
     const employees = await tx.users.findMany({
       where: {
+        head_office_id: actor.headOfficeId,
         id: { not: actor.id },
         user_roles: { some: { roles: { name: "employee" } } },
       },
@@ -539,7 +639,7 @@ const issueEmployeeQrCode = async (actor, employee, ipAddress, tx) => {
 
 export const issuePrintableEmployeeQr = async (actor, employeeId, ipAddress) => {
   const employee = await prisma.users.findFirst({
-    where: { id: employeeId, is_active: true, user_roles: { some: { roles: { name: "employee" } } } },
+    where: { id: employeeId, head_office_id: actor.headOfficeId, is_active: true, user_roles: { some: { roles: { name: "employee" } } } },
     select: { id: true, employee_external_id: true, fullname: true, departments: { select: { name: true } } },
   });
   if (!employee) throw new AppError("Active employee not found", 404);
@@ -549,6 +649,7 @@ export const issuePrintableEmployeeQr = async (actor, employeeId, ipAddress) => 
 export const issueAllPrintableEmployeeQrs = async (actor, ipAddress, departmentId) => {
   const employees = await prisma.users.findMany({
     where: {
+      head_office_id: actor.headOfficeId,
       is_active: true,
       user_roles: { some: { roles: { name: "employee" } } },
       ...(departmentId === undefined ? {} : { department_id: departmentId }),
@@ -565,13 +666,13 @@ export const createDepartment = async (actor, payload, ipAddress) => {
     if (!departmentName) throw new AppError("Department name is required", 400);
 
     const existing = await tx.departments.findFirst({
-      where: { name: { equals: departmentName, mode: "insensitive" } },
+      where: { head_office_id: actor.headOfficeId, name: { equals: departmentName, mode: "insensitive" } },
     });
     if (existing) {
       throw new AppError(`Department "${departmentName}" already exists`, 409);
     }
 
-    const department = await tx.departments.create({ data: { ...payload, name: departmentName } });
+    const department = await tx.departments.create({ data: { ...payload, name: departmentName, head_office_id: actor.headOfficeId } });
     await writeAuditLog(
       {
         userId: actor.id,
@@ -595,6 +696,7 @@ export const updateDepartment = async (actor, departmentId, payload, ipAddress) 
     if (nextName) {
       const existing = await tx.departments.findFirst({
         where: {
+          head_office_id: actor.headOfficeId,
           name: { equals: nextName, mode: "insensitive" },
           id: { not: departmentId },
         },
@@ -604,6 +706,8 @@ export const updateDepartment = async (actor, departmentId, payload, ipAddress) 
       }
     }
 
+    const existing = await tx.departments.findFirst({ where: { id: departmentId, head_office_id: actor.headOfficeId } });
+    if (!existing) throw new AppError("Department not found", 404);
     const department = await tx.departments.update({ where: { id: departmentId }, data: nextName ? { ...payload, name: nextName } : payload });
     await writeAuditLog(
       {
@@ -622,9 +726,21 @@ export const updateDepartment = async (actor, departmentId, payload, ipAddress) 
 
 export const deleteDepartment = async (actor, departmentId, ipAddress) => {
   return prisma.$transaction(async (tx) => {
-    const existing = await tx.departments.findUnique({ where: { id: departmentId } });
+    const existing = await tx.departments.findFirst({ where: { id: departmentId, head_office_id: actor.headOfficeId } });
     if (!existing) throw new AppError("Department not found", 404);
-    await tx.users.updateMany({ where: { department_id: departmentId }, data: { department_id: null, updated_at: new Date() } });
+    const employees = await tx.users.findMany({
+      where: {
+        department_id: departmentId,
+        head_office_id: actor.headOfficeId,
+        user_roles: { some: { roles: { name: "employee" } } },
+      },
+      select: { id: true },
+    });
+    const employeeIds = employees.map((employee) => employee.id);
+    await removeEmployeesAndRelatedRecords(tx, employeeIds);
+    const deletedEmployees = employeeIds.length
+      ? await tx.users.deleteMany({ where: { id: { in: employeeIds } } })
+      : { count: 0 };
     const department = await tx.departments.delete({ where: { id: departmentId } });
     await writeAuditLog(
       {
@@ -632,17 +748,17 @@ export const deleteDepartment = async (actor, departmentId, ipAddress) => {
         action: "company.department.delete",
         entityType: "departments",
         entityId: department.id,
-        description: `Deleted department ${department.name}`,
+        description: `Deleted department ${department.name} and ${deletedEmployees.count} assigned employee account(s)`,
         ipAddress,
       },
       tx,
     );
-    return department;
+    return { ...department, deleted_employee_count: deletedEmployees.count };
   });
 };
 
 export const listDepartments = async (actor, ipAddress) => {
-  const departments = await prisma.departments.findMany({ orderBy: { name: "asc" } });
+  const departments = await prisma.departments.findMany({ where: { head_office_id: actor.headOfficeId }, orderBy: { name: "asc" } });
   await writeAuditLog({
     userId: actor.id,
     action: "company.department.list",
@@ -659,7 +775,7 @@ export const assignMonthlyBalance = async (actor, payload, ipAddress) => {
     ...gregorianToEthiopian(start),
   });
   const employee = await prisma.users.findFirst({
-    where: { id: payload.user_id, user_roles: { some: { roles: { name: "employee" } } } },
+    where: { id: payload.user_id, head_office_id: actor.headOfficeId, user_roles: { some: { roles: { name: "employee" } } } },
     select: { id: true },
   });
   if (!employee) throw new AppError("Balance can only be allocated to an employee", 400);
@@ -717,6 +833,7 @@ export const assignGroupMonthlyBalance = async (actor, payload, ipAddress) => {
   const employees = await prisma.users.findMany({
     where: {
       is_active: true,
+      head_office_id: actor.headOfficeId,
       ...(payload.applies_to_all ? {} : { department_id: payload.department_id }),
       user_roles: { some: { roles: { name: "employee" } } },
     },
@@ -753,11 +870,14 @@ export const previewExpiredBalancesForDepartment = async (actor, { department_id
     throw new AppError("You are not authorized to preview balances for this department", 403);
   }
 
-  const department = allDepartments ? null : await prisma.departments.findUnique({ where: { id: department_id } });
+  const department = allDepartments ? null : await prisma.departments.findFirst({
+    where: { id: department_id, head_office_id: actor.headOfficeId },
+  });
   if (!allDepartments && !department) throw new AppError("Department not found", 404);
 
   const allocationMonth = getMonthRange(month).start;
   const employeeWhere = {
+    head_office_id: actor.headOfficeId,
     ...(allDepartments ? {} : { department_id }),
     user_roles: { some: { roles: { name: "employee" } } },
   };
@@ -803,6 +923,7 @@ export const previewExpiredBalancesForDepartment = async (actor, { department_id
       direction: "debit",
       allocation_id: { in: monthAllocationIds },
       users: {
+        head_office_id: actor.headOfficeId,
         user_roles: { some: { roles: { name: "employee" } } },
       },
       expired_balance_restorations_original_expiration: null,
@@ -903,7 +1024,9 @@ export const restoreExpiredBalancesForDepartment = async (actor, payload, ipAddr
     throw new AppError("Manager password is incorrect", 401);
   }
 
-  const department = allDepartments ? null : await prisma.departments.findUnique({ where: { id: payload.department_id } });
+  const department = allDepartments ? null : await prisma.departments.findFirst({
+    where: { id: payload.department_id, head_office_id: actor.headOfficeId },
+  });
   if (!allDepartments && !department) throw new AppError("Department not found", 404);
   const departmentName = department?.name ?? "all departments";
 
@@ -919,6 +1042,7 @@ export const restoreExpiredBalancesForDepartment = async (actor, payload, ipAddr
         transaction_type: "expiration",
         direction: "debit",
         users: {
+          head_office_id: actor.headOfficeId,
           ...(allDepartments ? {} : { department_id: payload.department_id }),
           user_roles: { some: { roles: { name: "employee" } } },
         },
@@ -1044,12 +1168,14 @@ export const restoreExpiredBalancesForDepartment = async (actor, payload, ipAddr
   }, { timeout: 120000 });
 };
 
-export const getMonthlyAllowancePreview = async (month) => {
+export const getMonthlyAllowancePreview = async (month, headOfficeId) => {
+  if (!headOfficeId) throw new AppError("Office context is required", 403);
   const calendar = getEthiopianMonthCalendar(month);
   const workingDays = calendar.days.filter((day) => day.working_day).length;
   const employeeCount = await prisma.users.count({
     where: {
       is_active: true,
+      head_office_id: headOfficeId,
       user_roles: { some: { roles: { name: "employee" } } },
     },
   });
@@ -1065,10 +1191,10 @@ export const getMonthlyAllowancePreview = async (month) => {
   };
 };
 
-const createMonthlyAllocationApproval = async (month, submittedBy = null) => {
-  const preview = await getMonthlyAllowancePreview(month);
+const createMonthlyAllocationApproval = async (month, headOfficeId, submittedBy = null) => {
+  const preview = await getMonthlyAllowancePreview(month, headOfficeId);
   const existing = await prisma.monthly_allocation_approvals.findUnique({
-    where: { month: preview.month },
+    where: { head_office_id_month: { head_office_id: headOfficeId, month: preview.month } },
   });
 
   if (existing) {
@@ -1087,18 +1213,180 @@ const createMonthlyAllocationApproval = async (month, submittedBy = null) => {
       month: preview.month,
       amount: preview.monthly_allowance,
       employee_count: preview.active_employee_count,
+      head_office_id: headOfficeId,
       submitted_by: submittedBy,
     },
   });
 };
 
-export const getAutomaticMonthlyAllocationStatus = async () => {
+const reserveAutomaticMonthlyAllocation = async (month, headOfficeId, preview) => {
+  const existing = await prisma.monthly_allocation_approvals.findUnique({
+    where: { head_office_id_month: { head_office_id: headOfficeId, month } },
+  });
+  if (existing) {
+    const staleReservation = existing.status === "automatic_processing"
+      && (!existing.approved_at || Date.now() - existing.approved_at.getTime() > 60 * 60 * 1000);
+    if (existing.status !== "pending" && !staleReservation) {
+      return { approval: existing, reserved: false };
+    }
+    const reservationAt = new Date();
+    const reservation = await prisma.monthly_allocation_approvals.updateMany({
+      where: {
+        id: existing.id,
+        head_office_id: headOfficeId,
+        status: existing.status,
+        ...(staleReservation ? { approved_at: existing.approved_at } : {}),
+      },
+      data: {
+        status: "automatic_processing",
+        amount: preview.monthly_allowance,
+        employee_count: preview.active_employee_count,
+        approved_at: reservationAt,
+      },
+    });
+    if (reservation.count !== 1) {
+      return {
+        approval: await prisma.monthly_allocation_approvals.findUnique({
+          where: { head_office_id_month: { head_office_id: headOfficeId, month } },
+        }),
+        reserved: false,
+      };
+    }
+    return {
+      approval: { ...existing, status: "automatic_processing", approved_at: reservationAt },
+      reserved: true,
+    };
+  }
+
+  const reservationAt = new Date();
+  try {
+    const approval = await prisma.monthly_allocation_approvals.create({
+      data: {
+        month,
+        amount: preview.monthly_allowance,
+        employee_count: preview.active_employee_count,
+        head_office_id: headOfficeId,
+        status: "automatic_processing",
+        approved_at: reservationAt,
+      },
+    });
+    return { approval, reserved: true };
+  } catch (error) {
+    if (error?.code !== "P2002") throw error;
+    const approval = await prisma.monthly_allocation_approvals.findUnique({
+      where: { head_office_id_month: { head_office_id: headOfficeId, month } },
+    });
+    return { approval, reserved: false };
+  }
+};
+
+const allocateAutomaticMonthlyBalance = async (headOfficeId, month, ipAddress = null) => {
+  const preview = await getMonthlyAllowancePreview(month, headOfficeId);
+  const reservation = await reserveAutomaticMonthlyAllocation(month, headOfficeId, preview);
+  if (!reservation.reserved) {
+    return {
+      month,
+      status: reservation.approval?.status ?? "processing",
+      allocated: reservation.approval?.allocated_count ?? 0,
+      skipped: reservation.approval?.skipped_count ?? 0,
+      alreadyProcessed: true,
+    };
+  }
+
+  try {
+    const manager = await prisma.users.findFirst({
+      where: {
+        head_office_id: headOfficeId,
+        user_roles: { some: { roles: { name: "company_manager" } } },
+      },
+      orderBy: { is_active: "desc" },
+      select: { id: true },
+    });
+    if (!manager) throw new AppError(`No company manager exists for office ${headOfficeId}`, 409);
+
+    const employees = await prisma.users.findMany({
+      where: {
+        is_active: true,
+        head_office_id: headOfficeId,
+        user_roles: { some: { roles: { name: "employee" } } },
+      },
+      select: { id: true },
+    });
+
+    let allocated = 0;
+    let skipped = 0;
+    let failed = 0;
+    let firstFailureMessage = "";
+    const actor = { id: manager.id, headOfficeId };
+    for (let offset = 0; offset < employees.length; offset += 50) {
+      const batch = employees.slice(offset, offset + 50);
+      const results = await Promise.allSettled(batch.map((employee) => assignMonthlyBalance(actor, {
+        user_id: employee.id,
+        amount: preview.monthly_allowance,
+        month,
+      }, ipAddress)));
+      results.forEach((result) => {
+        if (result.status === "fulfilled") {
+          allocated += 1;
+        } else if (result.reason?.statusCode === 409) {
+          skipped += 1;
+        } else {
+          failed += 1;
+          firstFailureMessage ||= result.reason?.message ?? "Unknown allocation error";
+        }
+      });
+    }
+
+    if (failed) {
+      throw new AppError(
+        `Automatic allocation for ${month} credited ${allocated} employee(s), skipped ${skipped} already allocated, and failed for ${failed}. First error: ${firstFailureMessage}`,
+        500,
+      );
+    }
+
+    await prisma.monthly_allocation_approvals.update({
+      where: { id: reservation.approval.id },
+      data: {
+        status: "automatic",
+        allocated_count: allocated,
+        skipped_count: skipped,
+        approved_by: manager.id,
+        approved_at: new Date(),
+      },
+    });
+    await writeAuditLog({
+      userId: manager.id,
+      action: "company.balance.automatic_allocation",
+      entityType: "monthly_allocation_approvals",
+      entityId: reservation.approval.id,
+      description: `Automatically allocated ETB ${preview.monthly_allowance} for ${month}; ${allocated} credited, ${skipped} already allocated`,
+      ipAddress,
+    });
+    return { month, status: "automatic", allocated, skipped, alreadyProcessed: false };
+  } catch (error) {
+    await prisma.monthly_allocation_approvals.updateMany({
+      where: {
+        id: reservation.approval.id,
+        head_office_id: headOfficeId,
+        status: "automatic_processing",
+      },
+      data: { status: "pending", approved_at: null },
+    });
+    if (error?.statusCode === 500 && error.message.startsWith("Automatic allocation")) {
+      console.error(error.message);
+    }
+    throw error;
+  }
+};
+
+export const getAutomaticMonthlyAllocationStatus = async (actor) => {
   const settings = await prisma.monthly_allocation_settings.upsert({
-    where: { id: 1 },
+    where: { head_office_id: actor.headOfficeId },
     update: {},
-    create: { id: 1, enabled: false },
+    create: { enabled: false, head_office_id: actor.headOfficeId },
   });
   const approvals = await prisma.monthly_allocation_approvals.findMany({
+    where: { head_office_id: actor.headOfficeId },
     orderBy: { month: "desc" },
     take: 12,
   });
@@ -1107,14 +1395,16 @@ export const getAutomaticMonthlyAllocationStatus = async () => {
 
 export const updateAutomaticMonthlyAllocationSetting = async (actor, payload, ipAddress) => {
   const settings = await prisma.monthly_allocation_settings.upsert({
-    where: { id: 1 },
+    where: { head_office_id: actor.headOfficeId },
     update: { enabled: payload.enabled, updated_at: new Date() },
-    create: { id: 1, enabled: payload.enabled },
+    create: { head_office_id: actor.headOfficeId, enabled: payload.enabled },
   });
 
+  let currentAllocation = null;
   if (settings.enabled) {
     const current = getCurrentEthiopianDate();
-    await createMonthlyAllocationApproval(`${current.year}-${String(current.month).padStart(2, "0")}`, actor.id);
+    const month = `${current.year}-${String(current.month).padStart(2, "0")}`;
+    currentAllocation = await allocateAutomaticMonthlyBalance(actor.headOfficeId, month, ipAddress);
   }
 
   await writeAuditLog({
@@ -1124,11 +1414,11 @@ export const updateAutomaticMonthlyAllocationSetting = async (actor, payload, ip
     description: `Automatic monthly allocation ${settings.enabled ? "enabled" : "disabled"}`,
     ipAddress,
   });
-  return getAutomaticMonthlyAllocationStatus();
+  return { ...await getAutomaticMonthlyAllocationStatus(actor), current_allocation: currentAllocation };
 };
 
 export const createMonthlyAllocationApprovalRequest = async (actor, month, ipAddress) => {
-  const approval = await createMonthlyAllocationApproval(month, actor.id);
+  const approval = await createMonthlyAllocationApproval(month, actor.headOfficeId, actor.id);
   if (approval.status !== "pending") {
     throw new AppError("This month already has a processed allocation request", 409);
   }
@@ -1144,12 +1434,14 @@ export const createMonthlyAllocationApprovalRequest = async (actor, month, ipAdd
 };
 
 export const approveMonthlyAllocationRequest = async (actor, approvalId, ipAddress) => {
-  const approval = await prisma.monthly_allocation_approvals.findUnique({ where: { id: approvalId } });
+  const approval = await prisma.monthly_allocation_approvals.findFirst({
+    where: { id: approvalId, head_office_id: actor.headOfficeId },
+  });
   if (!approval) throw new AppError("Monthly allocation approval not found", 404);
   if (approval.status !== "pending") throw new AppError("This monthly allocation is not pending approval", 409);
 
   const reservation = await prisma.monthly_allocation_approvals.updateMany({
-    where: { id: approvalId, status: "pending" },
+    where: { id: approvalId, head_office_id: actor.headOfficeId, status: "pending" },
     data: { status: "processing" },
   });
   if (reservation.count !== 1) {
@@ -1164,7 +1456,7 @@ export const approveMonthlyAllocationRequest = async (actor, approvalId, ipAddre
       department_id: null,
     }, ipAddress);
     return await prisma.monthly_allocation_approvals.update({
-      where: { id: approvalId },
+      where: { id: approvalId, head_office_id: actor.headOfficeId },
       data: {
         status: "approved",
         allocated_count: result.allocated,
@@ -1175,29 +1467,40 @@ export const approveMonthlyAllocationRequest = async (actor, approvalId, ipAddre
     });
   } catch (error) {
     await prisma.monthly_allocation_approvals.updateMany({
-      where: { id: approvalId, status: "processing" },
+      where: { id: approvalId, head_office_id: actor.headOfficeId, status: "processing" },
       data: { status: "pending" },
     });
     throw error;
   }
 };
 
-export const prepareAutomaticMonthlyAllocationApproval = async () => {
-  const settings = await prisma.monthly_allocation_settings.findUnique({
-    where: { id: 1 },
-    select: { enabled: true },
+export const processAutomaticMonthlyAllocations = async () => {
+  const settings = await prisma.monthly_allocation_settings.findMany({
+    where: {
+      enabled: true,
+      head_office_id: { not: null },
+      head_office: { is_active: true },
+    },
+    select: { head_office_id: true },
   });
-  if (!settings?.enabled) return null;
+  if (!settings.length) return [];
 
   const current = getCurrentEthiopianDate();
   const month = `${current.year}-${String(current.month).padStart(2, "0")}`;
-  const existing = await prisma.monthly_allocation_approvals.findUnique({ where: { month } });
-  if (existing) return existing;
-  return createMonthlyAllocationApproval(month);
+  const results = [];
+  for (const setting of settings) {
+    const headOfficeId = setting.head_office_id;
+    try {
+      results.push(await allocateAutomaticMonthlyBalance(headOfficeId, month));
+    } catch (error) {
+      console.error(`Automatic monthly allocation failed for office ${headOfficeId}:`, error);
+    }
+  }
+  return results;
 };
 
 export const createMonthlyPaymentSchedule = async (actor, payload, ipAddress) => {
-  if (payload.department_id) await ensureDepartmentExists(payload.department_id);
+  if (payload.department_id) await ensureDepartmentExists(payload.department_id, prisma, actor.headOfficeId);
   const activationKeyHash = crypto.createHash("sha256").update(payload.activation_key).digest("hex");
   const schedule = await prisma.monthly_payment_schedules.create({
     data: {
@@ -1209,6 +1512,7 @@ export const createMonthlyPaymentSchedule = async (actor, payload, ipAddress) =>
       is_active: false,
       activation_key_hash: activationKeyHash,
       created_by: actor.id,
+      head_office_id: actor.headOfficeId,
     },
   });
   await writeAuditLog({
@@ -1223,13 +1527,15 @@ export const createMonthlyPaymentSchedule = async (actor, payload, ipAddress) =>
 };
 
 export const activateMonthlyPaymentSchedule = async (actor, scheduleId, payload, ipAddress) => {
-  const schedule = await prisma.monthly_payment_schedules.findUnique({ where: { id: scheduleId } });
+  const schedule = await prisma.monthly_payment_schedules.findFirst({
+    where: { id: scheduleId, created_by: actor.id, head_office_id: actor.headOfficeId },
+  });
   if (!schedule) throw new AppError("Payment schedule not found", 404);
   const keyHash = crypto.createHash("sha256").update(payload.activation_key).digest("hex");
   if (schedule.activation_key_hash !== keyHash) throw new AppError("Invalid activation key", 403);
 
   const activated = await prisma.monthly_payment_schedules.update({
-    where: { id: scheduleId },
+    where: { id: scheduleId, created_by: actor.id, head_office_id: actor.headOfficeId },
     data: { is_active: true, activated_at: new Date(), updated_at: new Date() },
   });
   await writeAuditLog({
@@ -1245,7 +1551,9 @@ export const activateMonthlyPaymentSchedule = async (actor, scheduleId, payload,
 
 export const updateMonthlyAllocation = async (actor, allocationId, payload, ipAddress) => {
   return prisma.$transaction(async (tx) => {
-    const existing = await tx.monthly_allocations.findUnique({ where: { id: allocationId } });
+    const existing = await tx.monthly_allocations.findFirst({
+      where: { id: allocationId, users: { head_office_id: actor.headOfficeId } },
+    });
     if (!existing) throw new AppError("Allocation not found", 404);
 
     if (await tx.expired_balance_restorations.count({ where: { allocation_id: allocationId } })) {
@@ -1318,7 +1626,7 @@ export const updateMonthlyAllocation = async (actor, allocationId, payload, ipAd
   });
 };
 
-const buildMonthlyReportRows = async (monthRange) => {
+const buildMonthlyReportRows = async (monthRange, headOfficeId) => {
   const rows = await prisma.$queryRawUnsafe(
     `
       WITH allocation_order_totals AS (
@@ -1440,12 +1748,14 @@ const buildMonthlyReportRows = async (monthRange) => {
           JOIN roles er ON er.id = eur.role_id
           WHERE eur.user_id = u.id AND er.name = 'employee'
         )
+        AND u.head_office_id = $4
       ORDER BY u.fullname ASC, o.created_at ASC NULLS LAST
       LIMIT $3
     `,
     monthRange.start,
     COUNTABLE_ORDER_STATUSES,
     MAX_REPORT_ROWS + 1,
+    headOfficeId,
   );
 
   if (rows.length > MAX_REPORT_ROWS) {
@@ -1482,7 +1792,7 @@ const buildMonthlyReportRows = async (monthRange) => {
 
 export const generateMonthlyReport = async (actor, params, ipAddress) => {
   const monthRange = getMonthRange(params.month);
-  const rows = await buildMonthlyReportRows(monthRange);
+  const rows = await buildMonthlyReportRows(monthRange, actor.headOfficeId);
 
   await writeAuditLog({
     userId: actor.id,
@@ -1507,7 +1817,7 @@ export const generateMonthlyReport = async (actor, params, ipAddress) => {
   return { format: "json", data: { month: monthRange.month, rows } };
 };
 
-export const getFinancialReport = async (params) => {
+export const getFinancialReport = async (params, headOfficeId) => {
   const monthRange = getMonthRange(params.month);
   const [cafe_spending, department_spending] = await Promise.all([
     prisma.$queryRawUnsafe(
@@ -1535,13 +1845,16 @@ export const getFinancialReport = async (params) => {
         JOIN allocation_order_totals aot ON aot.order_id = o.id
         JOIN cafes c ON c.id = o.cafe_id
         JOIN monthly_allocations ma ON ma.id = aot.allocation_id
+        JOIN users u ON u.id = ma.user_id
         JOIN user_roles eur ON eur.user_id = ma.user_id
         JOIN roles er ON er.id = eur.role_id AND er.name = 'employee'
+        WHERE u.head_office_id = $3
         GROUP BY c.id, c.name
         ORDER BY total_amount DESC
       `,
       monthRange.start,
       COUNTABLE_ORDER_STATUSES,
+      headOfficeId,
     ),
     prisma.$queryRawUnsafe(
       `
@@ -1571,11 +1884,13 @@ export const getFinancialReport = async (params) => {
         JOIN user_roles eur ON eur.user_id = u.id
         JOIN roles er ON er.id = eur.role_id AND er.name = 'employee'
         LEFT JOIN departments d ON d.id = u.department_id
+        WHERE u.head_office_id = $3
         GROUP BY d.id, d.name
         ORDER BY total_amount DESC
       `,
       monthRange.start,
       COUNTABLE_ORDER_STATUSES,
+      headOfficeId,
     ),
   ]);
 
@@ -1602,7 +1917,7 @@ export const getFinancialReport = async (params) => {
 };
 
 export const generateFinancialReport = async (actor, params, ipAddress) => {
-  const data = await getFinancialReport(params);
+  const data = await getFinancialReport(params, actor.headOfficeId);
   const rows = [
     ...data.cafe_spending.map((row) => ({
       type: "cafe",
@@ -1647,10 +1962,16 @@ export const generateFinancialReport = async (actor, params, ipAddress) => {
   return { format: "json", data };
 };
 
-export const generateDepartmentUsageReport = async (actor, params, ipAddress, cafeId = null) => {
+export const generateDepartmentUsageReport = async (actor, params, ipAddress, cafeId = null, headOfficeId = actor?.headOfficeId ?? null) => {
   const { start, month } = getMonthRange(params.month);
+  if (Array.isArray(headOfficeId) && headOfficeId.length === 0) {
+    throw new AppError("Cafe has no active office assignments", 403);
+  }
   const users = await prisma.users.findMany({
     where: {
+      ...(Array.isArray(headOfficeId)
+        ? { head_office_id: { in: headOfficeId } }
+        : headOfficeId ? { head_office_id: headOfficeId } : {}),
       ...(params.department_id ? { department_id: params.department_id } : {}),
       user_roles: { some: { roles: { name: "employee" } } },
     },
@@ -1831,6 +2152,15 @@ export const generateDepartmentUsageReport = async (actor, params, ipAddress, ca
 export const listFeedback = async (actor, filters, pagination, ipAddress) => {
   const monthRange = filters.month ? getMonthRange(filters.month) : null;
   const where = {
+    AND: [
+      { users: { head_office_id: actor.headOfficeId } },
+      {
+        OR: [
+          { cafes: { head_office_id: actor.headOfficeId } },
+          { cafes: { office_assignments: { some: { head_office_id: actor.headOfficeId } } } },
+        ],
+      },
+    ],
     ...(filters.cafe_id ? { cafe_id: filters.cafe_id } : {}),
     ...(filters.employee_id ? { user_id: filters.employee_id } : {}),
     ...(filters.search ? { comment: { contains: filters.search, mode: "insensitive" } } : {}),
@@ -1863,7 +2193,10 @@ export const listFeedback = async (actor, filters, pagination, ipAddress) => {
 };
 
 export const resetEmployeePassword = async (actor, payload, ipAddress) => {
-  const user = await getUserOrThrow(payload.user_id);
+  const user = await prisma.users.findFirst({
+    where: { id: payload.user_id, head_office_id: actor.headOfficeId },
+  });
+  if (!user) throw new AppError("Employee not found", 404);
   const roles = await prisma.user_roles.findMany({ where: { user_id: user.id }, include: { roles: true } });
   const isEmployee = roles.some((role) => role.roles.name === "employee");
   if (isEmployee && !/^\d{6}$/.test(payload.new_password)) {

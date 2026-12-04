@@ -55,6 +55,7 @@ export const validateMenuItemId = (params) => toPositiveInt(params.id, "menu ite
 export const validateCafeReportQuery = (query) => ({
   month: validateMonth(query.month),
   format: validateFormat(query.format),
+  office_id: query.office_id ? toPositiveInt(query.office_id, "office_id") : null,
 });
 
 export const validateCafeAnalyticsQuery = (query) => ({

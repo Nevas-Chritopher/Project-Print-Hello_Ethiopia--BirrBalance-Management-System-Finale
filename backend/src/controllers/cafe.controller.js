@@ -14,6 +14,7 @@ import {
   getActiveCafes,
   getMenuItems,
   getOperationalReport,
+  listCafeOffices,
   getPublicMenuItems,
   setMenuItemAvailability,
   updateMenuItem,
@@ -61,6 +62,11 @@ export const listCafeOrders = asyncHandler(async (req, res) => {
 export const listCafeWaiters = asyncHandler(async (req, res) => {
   const waiters = await getCafeWaiters(req.user, req.ip);
   return successResponse(res, waiters, "Cafe waiters fetched successfully");
+});
+
+export const listCafeReportOffices = asyncHandler(async (req, res) => {
+  const offices = await listCafeOffices(req.user);
+  return successResponse(res, offices, "Cafe report offices fetched successfully");
 });
 
 export const addCafeWaiter = asyncHandler(async (req, res) => {
@@ -158,11 +164,18 @@ export const cafeOperationalReport = asyncHandler(async (req, res) => {
 });
 
 export const cafeDepartmentUsageReport = asyncHandler(async (req, res) => {
+  const officeId = req.query.office_id ? validateId({ id: req.query.office_id }, "office id") : null;
+  const offices = await listCafeOffices(req.user);
+  if (officeId && !offices.some((office) => office.id === officeId)) {
+    throw new AppError("Office is not assigned to this cafe", 403);
+  }
+  const allowedOfficeIds = officeId ? [officeId] : offices.map((office) => office.id);
   const report = await generateDepartmentUsageReport(
     req.user,
     validateDepartmentUsageReportQuery(req.query),
     req.ip,
     req.user.cafeId,
+    allowedOfficeIds,
   );
   if (report.format === "json") return successResponse(res, report.data, "Cafe department usage report generated successfully");
   return sendReportResponse(res, report);

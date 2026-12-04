@@ -535,10 +535,6 @@ export type monthly_allocationsUpdateOneWithoutBalance_transactionsNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.monthly_allocationsUpdateToOneWithWhereWithoutBalance_transactionsInput, Prisma.monthly_allocationsUpdateWithoutBalance_transactionsInput>, Prisma.monthly_allocationsUncheckedUpdateWithoutBalance_transactionsInput>
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type monthly_allocationsCreateNestedOneWithoutExpired_balance_restorationsInput = {
   create?: Prisma.XOR<Prisma.monthly_allocationsCreateWithoutExpired_balance_restorationsInput, Prisma.monthly_allocationsUncheckedCreateWithoutExpired_balance_restorationsInput>
   connectOrCreate?: Prisma.monthly_allocationsCreateOrConnectWithoutExpired_balance_restorationsInput

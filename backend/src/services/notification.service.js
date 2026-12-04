@@ -50,7 +50,6 @@ export const createNotification = async (
 export const getNotifications = async (
   user,
   pagination,
-  ipAddress,
   orderBy = { created_at: "desc" },
 ) => {
   const where = { user_id: user.id };
@@ -64,14 +63,6 @@ export const getNotifications = async (
     prisma.notifications.count({ where }),
   ]);
 
-  await writeAuditLog({
-    userId: user.id,
-    action: "notification.list",
-    entityType: "notifications",
-    description: "Fetched notifications",
-    ipAddress,
-  });
-
   return {
     items,
     page: pagination.page,
@@ -81,20 +72,10 @@ export const getNotifications = async (
   };
 };
 
-export const getUnreadCount = async (user, ipAddress) => {
-  const count = await prisma.notifications.count({
+export const getUnreadCount = async (user) => {
+  return prisma.notifications.count({
     where: { user_id: user.id, is_read: false },
   });
-
-  await writeAuditLog({
-    userId: user.id,
-    action: "notification.unread_count",
-    entityType: "notifications",
-    description: "Fetched unread notification count",
-    ipAddress,
-  });
-
-  return count;
 };
 
 export const markNotificationRead = async (user, notificationId, ipAddress) => {

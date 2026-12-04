@@ -28,14 +28,17 @@ export type AggregateMonthly_allocation_settings = {
 
 export type Monthly_allocation_settingsAvgAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
 }
 
 export type Monthly_allocation_settingsSumAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
 }
 
 export type Monthly_allocation_settingsMinAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
   enabled: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -43,6 +46,7 @@ export type Monthly_allocation_settingsMinAggregateOutputType = {
 
 export type Monthly_allocation_settingsMaxAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
   enabled: boolean | null
   created_at: Date | null
   updated_at: Date | null
@@ -50,6 +54,7 @@ export type Monthly_allocation_settingsMaxAggregateOutputType = {
 
 export type Monthly_allocation_settingsCountAggregateOutputType = {
   id: number
+  head_office_id: number
   enabled: number
   created_at: number
   updated_at: number
@@ -59,14 +64,17 @@ export type Monthly_allocation_settingsCountAggregateOutputType = {
 
 export type Monthly_allocation_settingsAvgAggregateInputType = {
   id?: true
+  head_office_id?: true
 }
 
 export type Monthly_allocation_settingsSumAggregateInputType = {
   id?: true
+  head_office_id?: true
 }
 
 export type Monthly_allocation_settingsMinAggregateInputType = {
   id?: true
+  head_office_id?: true
   enabled?: true
   created_at?: true
   updated_at?: true
@@ -74,6 +82,7 @@ export type Monthly_allocation_settingsMinAggregateInputType = {
 
 export type Monthly_allocation_settingsMaxAggregateInputType = {
   id?: true
+  head_office_id?: true
   enabled?: true
   created_at?: true
   updated_at?: true
@@ -81,6 +90,7 @@ export type Monthly_allocation_settingsMaxAggregateInputType = {
 
 export type Monthly_allocation_settingsCountAggregateInputType = {
   id?: true
+  head_office_id?: true
   enabled?: true
   created_at?: true
   updated_at?: true
@@ -175,6 +185,7 @@ export type monthly_allocation_settingsGroupByArgs<ExtArgs extends runtime.Types
 
 export type Monthly_allocation_settingsGroupByOutputType = {
   id: number
+  head_office_id: number | null
   enabled: boolean
   created_at: Date | null
   updated_at: Date | null
@@ -205,30 +216,37 @@ export type monthly_allocation_settingsWhereInput = {
   OR?: Prisma.monthly_allocation_settingsWhereInput[]
   NOT?: Prisma.monthly_allocation_settingsWhereInput | Prisma.monthly_allocation_settingsWhereInput[]
   id?: Prisma.IntFilter<"monthly_allocation_settings"> | number
+  head_office_id?: Prisma.IntNullableFilter<"monthly_allocation_settings"> | number | null
   enabled?: Prisma.BoolFilter<"monthly_allocation_settings"> | boolean
   created_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_settings"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_settings"> | Date | string | null
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
 }
 
 export type monthly_allocation_settingsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   enabled?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  head_office?: Prisma.head_officesOrderByWithRelationInput
 }
 
 export type monthly_allocation_settingsWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  head_office_id?: number
   AND?: Prisma.monthly_allocation_settingsWhereInput | Prisma.monthly_allocation_settingsWhereInput[]
   OR?: Prisma.monthly_allocation_settingsWhereInput[]
   NOT?: Prisma.monthly_allocation_settingsWhereInput | Prisma.monthly_allocation_settingsWhereInput[]
   enabled?: Prisma.BoolFilter<"monthly_allocation_settings"> | boolean
   created_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_settings"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_settings"> | Date | string | null
-}, "id">
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
+}, "id" | "head_office_id">
 
 export type monthly_allocation_settingsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   enabled?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -244,34 +262,37 @@ export type monthly_allocation_settingsScalarWhereWithAggregatesInput = {
   OR?: Prisma.monthly_allocation_settingsScalarWhereWithAggregatesInput[]
   NOT?: Prisma.monthly_allocation_settingsScalarWhereWithAggregatesInput | Prisma.monthly_allocation_settingsScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"monthly_allocation_settings"> | number
+  head_office_id?: Prisma.IntNullableWithAggregatesFilter<"monthly_allocation_settings"> | number | null
   enabled?: Prisma.BoolWithAggregatesFilter<"monthly_allocation_settings"> | boolean
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"monthly_allocation_settings"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"monthly_allocation_settings"> | Date | string | null
 }
 
 export type monthly_allocation_settingsCreateInput = {
-  id?: number
   enabled?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  head_office?: Prisma.head_officesCreateNestedOneWithoutMonthly_allocation_settingsInput
 }
 
 export type monthly_allocation_settingsUncheckedCreateInput = {
   id?: number
+  head_office_id?: number | null
   enabled?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
 }
 
 export type monthly_allocation_settingsUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  head_office?: Prisma.head_officesUpdateOneWithoutMonthly_allocation_settingsNestedInput
 }
 
 export type monthly_allocation_settingsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -279,13 +300,13 @@ export type monthly_allocation_settingsUncheckedUpdateInput = {
 
 export type monthly_allocation_settingsCreateManyInput = {
   id?: number
+  head_office_id?: number | null
   enabled?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
 }
 
 export type monthly_allocation_settingsUpdateManyMutationInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -293,13 +314,25 @@ export type monthly_allocation_settingsUpdateManyMutationInput = {
 
 export type monthly_allocation_settingsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
+export type Monthly_allocation_settingsListRelationFilter = {
+  every?: Prisma.monthly_allocation_settingsWhereInput
+  some?: Prisma.monthly_allocation_settingsWhereInput
+  none?: Prisma.monthly_allocation_settingsWhereInput
+}
+
+export type monthly_allocation_settingsOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type monthly_allocation_settingsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -307,10 +340,12 @@ export type monthly_allocation_settingsCountOrderByAggregateInput = {
 
 export type monthly_allocation_settingsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
 }
 
 export type monthly_allocation_settingsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -318,6 +353,7 @@ export type monthly_allocation_settingsMaxOrderByAggregateInput = {
 
 export type monthly_allocation_settingsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -325,45 +361,184 @@ export type monthly_allocation_settingsMinOrderByAggregateInput = {
 
 export type monthly_allocation_settingsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
+}
+
+export type monthly_allocation_settingsCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput, Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput[] | Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_allocation_settingsCreateOrConnectWithoutHead_officeInput | Prisma.monthly_allocation_settingsCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_allocation_settingsCreateManyHead_officeInputEnvelope
+  connect?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+}
+
+export type monthly_allocation_settingsUncheckedCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput, Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput[] | Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_allocation_settingsCreateOrConnectWithoutHead_officeInput | Prisma.monthly_allocation_settingsCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_allocation_settingsCreateManyHead_officeInputEnvelope
+  connect?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+}
+
+export type monthly_allocation_settingsUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput, Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput[] | Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_allocation_settingsCreateOrConnectWithoutHead_officeInput | Prisma.monthly_allocation_settingsCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.monthly_allocation_settingsUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_allocation_settingsUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_allocation_settingsCreateManyHead_officeInputEnvelope
+  set?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+  disconnect?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+  delete?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+  connect?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+  update?: Prisma.monthly_allocation_settingsUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_allocation_settingsUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.monthly_allocation_settingsUpdateManyWithWhereWithoutHead_officeInput | Prisma.monthly_allocation_settingsUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.monthly_allocation_settingsScalarWhereInput | Prisma.monthly_allocation_settingsScalarWhereInput[]
+}
+
+export type monthly_allocation_settingsUncheckedUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput, Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput[] | Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_allocation_settingsCreateOrConnectWithoutHead_officeInput | Prisma.monthly_allocation_settingsCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.monthly_allocation_settingsUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_allocation_settingsUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_allocation_settingsCreateManyHead_officeInputEnvelope
+  set?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+  disconnect?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+  delete?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+  connect?: Prisma.monthly_allocation_settingsWhereUniqueInput | Prisma.monthly_allocation_settingsWhereUniqueInput[]
+  update?: Prisma.monthly_allocation_settingsUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_allocation_settingsUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.monthly_allocation_settingsUpdateManyWithWhereWithoutHead_officeInput | Prisma.monthly_allocation_settingsUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.monthly_allocation_settingsScalarWhereInput | Prisma.monthly_allocation_settingsScalarWhereInput[]
+}
+
+export type monthly_allocation_settingsCreateWithoutHead_officeInput = {
+  enabled?: boolean
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+}
+
+export type monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput = {
+  id?: number
+  enabled?: boolean
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+}
+
+export type monthly_allocation_settingsCreateOrConnectWithoutHead_officeInput = {
+  where: Prisma.monthly_allocation_settingsWhereUniqueInput
+  create: Prisma.XOR<Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput, Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput>
+}
+
+export type monthly_allocation_settingsCreateManyHead_officeInputEnvelope = {
+  data: Prisma.monthly_allocation_settingsCreateManyHead_officeInput | Prisma.monthly_allocation_settingsCreateManyHead_officeInput[]
+  skipDuplicates?: boolean
+}
+
+export type monthly_allocation_settingsUpsertWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.monthly_allocation_settingsWhereUniqueInput
+  update: Prisma.XOR<Prisma.monthly_allocation_settingsUpdateWithoutHead_officeInput, Prisma.monthly_allocation_settingsUncheckedUpdateWithoutHead_officeInput>
+  create: Prisma.XOR<Prisma.monthly_allocation_settingsCreateWithoutHead_officeInput, Prisma.monthly_allocation_settingsUncheckedCreateWithoutHead_officeInput>
+}
+
+export type monthly_allocation_settingsUpdateWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.monthly_allocation_settingsWhereUniqueInput
+  data: Prisma.XOR<Prisma.monthly_allocation_settingsUpdateWithoutHead_officeInput, Prisma.monthly_allocation_settingsUncheckedUpdateWithoutHead_officeInput>
+}
+
+export type monthly_allocation_settingsUpdateManyWithWhereWithoutHead_officeInput = {
+  where: Prisma.monthly_allocation_settingsScalarWhereInput
+  data: Prisma.XOR<Prisma.monthly_allocation_settingsUpdateManyMutationInput, Prisma.monthly_allocation_settingsUncheckedUpdateManyWithoutHead_officeInput>
+}
+
+export type monthly_allocation_settingsScalarWhereInput = {
+  AND?: Prisma.monthly_allocation_settingsScalarWhereInput | Prisma.monthly_allocation_settingsScalarWhereInput[]
+  OR?: Prisma.monthly_allocation_settingsScalarWhereInput[]
+  NOT?: Prisma.monthly_allocation_settingsScalarWhereInput | Prisma.monthly_allocation_settingsScalarWhereInput[]
+  id?: Prisma.IntFilter<"monthly_allocation_settings"> | number
+  head_office_id?: Prisma.IntNullableFilter<"monthly_allocation_settings"> | number | null
+  enabled?: Prisma.BoolFilter<"monthly_allocation_settings"> | boolean
+  created_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_settings"> | Date | string | null
+  updated_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_settings"> | Date | string | null
+}
+
+export type monthly_allocation_settingsCreateManyHead_officeInput = {
+  id?: number
+  enabled?: boolean
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+}
+
+export type monthly_allocation_settingsUpdateWithoutHead_officeInput = {
+  enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type monthly_allocation_settingsUncheckedUpdateWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type monthly_allocation_settingsUncheckedUpdateManyWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
 
 export type monthly_allocation_settingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  head_office_id?: boolean
   enabled?: boolean
   created_at?: boolean
   updated_at?: boolean
+  head_office?: boolean | Prisma.monthly_allocation_settings$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["monthly_allocation_settings"]>
 
 export type monthly_allocation_settingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  head_office_id?: boolean
   enabled?: boolean
   created_at?: boolean
   updated_at?: boolean
+  head_office?: boolean | Prisma.monthly_allocation_settings$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["monthly_allocation_settings"]>
 
 export type monthly_allocation_settingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  head_office_id?: boolean
   enabled?: boolean
   created_at?: boolean
   updated_at?: boolean
+  head_office?: boolean | Prisma.monthly_allocation_settings$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["monthly_allocation_settings"]>
 
 export type monthly_allocation_settingsSelectScalar = {
   id?: boolean
+  head_office_id?: boolean
   enabled?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type monthly_allocation_settingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "enabled" | "created_at" | "updated_at", ExtArgs["result"]["monthly_allocation_settings"]>
+export type monthly_allocation_settingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "head_office_id" | "enabled" | "created_at" | "updated_at", ExtArgs["result"]["monthly_allocation_settings"]>
+export type monthly_allocation_settingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head_office?: boolean | Prisma.monthly_allocation_settings$head_officeArgs<ExtArgs>
+}
+export type monthly_allocation_settingsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head_office?: boolean | Prisma.monthly_allocation_settings$head_officeArgs<ExtArgs>
+}
+export type monthly_allocation_settingsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  head_office?: boolean | Prisma.monthly_allocation_settings$head_officeArgs<ExtArgs>
+}
 
 export type $monthly_allocation_settingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "monthly_allocation_settings"
-  objects: {}
+  objects: {
+    head_office: Prisma.$head_officesPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    head_office_id: number | null
     enabled: boolean
     created_at: Date | null
     updated_at: Date | null
@@ -761,6 +936,7 @@ readonly fields: monthly_allocation_settingsFieldRefs;
  */
 export interface Prisma__monthly_allocation_settingsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  head_office<T extends Prisma.monthly_allocation_settings$head_officeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.monthly_allocation_settings$head_officeArgs<ExtArgs>>): Prisma.Prisma__head_officesClient<runtime.Types.Result.GetResult<Prisma.$head_officesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -791,6 +967,7 @@ export interface Prisma__monthly_allocation_settingsClient<T, Null = never, ExtA
  */
 export interface monthly_allocation_settingsFieldRefs {
   readonly id: Prisma.FieldRef<"monthly_allocation_settings", 'Int'>
+  readonly head_office_id: Prisma.FieldRef<"monthly_allocation_settings", 'Int'>
   readonly enabled: Prisma.FieldRef<"monthly_allocation_settings", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"monthly_allocation_settings", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"monthly_allocation_settings", 'DateTime'>
@@ -811,6 +988,10 @@ export type monthly_allocation_settingsFindUniqueArgs<ExtArgs extends runtime.Ty
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
+  /**
    * Filter, which monthly_allocation_settings to fetch.
    */
   where: Prisma.monthly_allocation_settingsWhereUniqueInput
@@ -829,6 +1010,10 @@ export type monthly_allocation_settingsFindUniqueOrThrowArgs<ExtArgs extends run
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
+  /**
    * Filter, which monthly_allocation_settings to fetch.
    */
   where: Prisma.monthly_allocation_settingsWhereUniqueInput
@@ -846,6 +1031,10 @@ export type monthly_allocation_settingsFindFirstArgs<ExtArgs extends runtime.Typ
    * Omit specific fields from the monthly_allocation_settings
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
   /**
    * Filter, which monthly_allocation_settings to fetch.
    */
@@ -895,6 +1084,10 @@ export type monthly_allocation_settingsFindFirstOrThrowArgs<ExtArgs extends runt
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
+  /**
    * Filter, which monthly_allocation_settings to fetch.
    */
   where?: Prisma.monthly_allocation_settingsWhereInput
@@ -942,6 +1135,10 @@ export type monthly_allocation_settingsFindManyArgs<ExtArgs extends runtime.Type
    * Omit specific fields from the monthly_allocation_settings
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
   /**
    * Filter, which monthly_allocation_settings to fetch.
    */
@@ -991,6 +1188,10 @@ export type monthly_allocation_settingsCreateArgs<ExtArgs extends runtime.Types.
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
+  /**
    * The data needed to create a monthly_allocation_settings.
    */
   data?: Prisma.XOR<Prisma.monthly_allocation_settingsCreateInput, Prisma.monthly_allocation_settingsUncheckedCreateInput>
@@ -1024,6 +1225,10 @@ export type monthly_allocation_settingsCreateManyAndReturnArgs<ExtArgs extends r
    */
   data: Prisma.monthly_allocation_settingsCreateManyInput | Prisma.monthly_allocation_settingsCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1038,6 +1243,10 @@ export type monthly_allocation_settingsUpdateArgs<ExtArgs extends runtime.Types.
    * Omit specific fields from the monthly_allocation_settings
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
   /**
    * The data needed to update a monthly_allocation_settings.
    */
@@ -1090,6 +1299,10 @@ export type monthly_allocation_settingsUpdateManyAndReturnArgs<ExtArgs extends r
    * Limit how many monthly_allocation_settings to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1104,6 +1317,10 @@ export type monthly_allocation_settingsUpsertArgs<ExtArgs extends runtime.Types.
    * Omit specific fields from the monthly_allocation_settings
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
   /**
    * The filter to search for the monthly_allocation_settings to update in case it exists.
    */
@@ -1131,6 +1348,10 @@ export type monthly_allocation_settingsDeleteArgs<ExtArgs extends runtime.Types.
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
+  /**
    * Filter which monthly_allocation_settings to delete.
    */
   where: Prisma.monthly_allocation_settingsWhereUniqueInput
@@ -1151,6 +1372,25 @@ export type monthly_allocation_settingsDeleteManyArgs<ExtArgs extends runtime.Ty
 }
 
 /**
+ * monthly_allocation_settings.head_office
+ */
+export type monthly_allocation_settings$head_officeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the head_offices
+   */
+  select?: Prisma.head_officesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the head_offices
+   */
+  omit?: Prisma.head_officesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.head_officesInclude<ExtArgs> | null
+  where?: Prisma.head_officesWhereInput
+}
+
+/**
  * monthly_allocation_settings without action
  */
 export type monthly_allocation_settingsDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1162,4 +1402,8 @@ export type monthly_allocation_settingsDefaultArgs<ExtArgs extends runtime.Types
    * Omit specific fields from the monthly_allocation_settings
    */
   omit?: Prisma.monthly_allocation_settingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.monthly_allocation_settingsInclude<ExtArgs> | null
 }

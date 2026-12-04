@@ -57,6 +57,13 @@ export function Sidebar({ mobileOpen, onClose }: { mobileOpen?: boolean; onClose
   // Determine links based on role
   const getLinks = () => {
     switch (user.role) {
+      case 'superadmin':
+        return [
+          { label: 'Head Offices', path: '/super-admin/dashboard', icon: Building2 },
+          { label: 'Cafes', path: '/super-admin/cafes', icon: UtensilsCrossed },
+          { label: 'My Profile', path: '/super-admin/profile', icon: UserIcon },
+          { label: 'Audit Logs', path: '/super-admin/audit', icon: ClipboardList },
+        ];
       case 'manager':
         return [
           { label: t('nav.overview'), path: '/manager/dashboard', icon: LayoutDashboard },

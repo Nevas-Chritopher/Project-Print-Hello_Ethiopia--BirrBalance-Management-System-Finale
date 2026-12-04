@@ -1,106 +1,159 @@
- # Birr Balance Management System
+# ESROM BirrBalance Management System
 
-A full-stack application to manage Birr balances, orders, payments, staff roles and reporting for cafes/restaurants.
+A web application for managing employee meal balances, cafe operations, QR-assisted orders, and reports. The system has separate super-admin, company-manager, cafe-manager, waiter, and employee portals.
 
-## Key Features
+## Architecture
 
-- Role-based authentication (staff, managers) and authorization
-- Balance tracking with expiration and scheduled jobs
-- Order management and QR generation for payments
-- Audit logging and notifications
+- **Frontend:** React, TypeScript, and Vite, served by a small Express production server.
+- **Backend:** Node.js and Express REST API using Prisma.
+- **Database:** PostgreSQL. Offices share the PostgreSQL database; application data is isolated by office ownership and access checks.
+- **Background processing:** The backend runs scheduled balance-expiry and monthly-payment/allocation jobs.
 
-## Tech Stack
+The browser connects to the frontend service. The frontend server proxies `/api` requests to the backend, so the browser and API can be exposed under one public origin.
 
-- Backend: Node.js, Express, Prisma ORM
-- Database: PostgreSQL (via Prisma)
-- Frontend: React + TypeScript (Vite)
+## Production deployment
 
-## Quick Start
+Deploy the backend and frontend as separate Node.js services, and use a managed or otherwise production-ready PostgreSQL database. Terminate public HTTPS at the hosting platform or a reverse proxy.
 
-1. Clone the repository:
+### 1. Prepare PostgreSQL
 
-```bash
-git clone <repo-url>
-cd Project-Print-Hello_Ethiopia--BirrBalance-Management-System-Finale
+1. Create a production database and a dedicated application user with only the permissions the app requires.
+2. Enable automated backups and test database restoration before going live.
+3. Keep the database private; allow connections only from the backend and migration runner.
+4. Use a direct database connection for migrations. If the provider supplies a pooled runtime URL and a direct URL, configure both as described below.
+
+The application uses a shared database with office-scoped records; do not create a separate database per office.
+
+### 2. Configure and deploy the backend
+
+Set the backend service root to `backend/`. Add production environment variables through the hosting provider's secret manager; do not commit `.env` files.
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `DATABASE_URL` | Yes | PostgreSQL connection string used by the running API. |
+| `DIRECT_URL` | No | Direct PostgreSQL connection used by Prisma migrations when the runtime URL is pooled. Defaults to `DATABASE_URL`. |
+| `JWT_SECRET` | Yes | Random production secret, at least 32 characters. |
+| `AES_SECRET` | Yes | Separate random production secret, at least 32 characters. |
+| `NODE_ENV` | Yes | Set to `production`. |
+| `WAITER_PANEL_URL` | Yes | Public, device-accessible URL ending in `/waiter/panel`, such as `https://app.example.com/waiter/panel`. |
+| `CORS_ORIGIN` | Recommended | Comma-separated public frontend origin(s), for example `https://app.example.com`. |
+| `PORT` | No | Backend listen port; defaults to `5000`. Set this to the port assigned by the hosting platform. |
+| `JWT_EXPIRES_IN` | No | Access-token lifetime; defaults to `15m`. |
+| `REFRESH_TOKEN_EXPIRES_IN` | No | Refresh-token lifetime; defaults to `30d`. |
+
+Use different, cryptographically random values for `JWT_SECRET` and `AES_SECRET`. Do not reuse the development values in `backend/.env.example`.
+
+From `backend/`, install dependencies and prepare Prisma:
+
+```sh
+npm ci
+npm run prisma:generate
+npm run prisma:migrate
+npm test
 ```
 
-2. Start the backend (recommended):
+Configure the backend service start command as:
 
-```powershell
-# Windows (provided script)
-start-backend.bat
+```sh
+npm start
 ```
 
-Or manually:
+The API provides `GET /health` for liveness and `GET /health/ready` to check database connectivity. Configure the platform readiness check to use `/health/ready`.
 
-```bash
+**Run one backend replica** while the in-process cron jobs are enabled. Each backend process starts the expiry and monthly-payment jobs; multiple replicas can run the same schedules concurrently. If horizontal scaling is required, move scheduled work to a single dedicated worker or an external scheduler before increasing the replica count.
+
+### 3. Configure and deploy the frontend
+
+Set the frontend service root to `frontend/`. At runtime, set:
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NODE_ENV` | Yes | Set to `production` so the Express server serves the built frontend. |
+| `API_PROXY_TARGET` | Recommended | Backend base URL reachable from the frontend service, for example `https://api.internal.example.com` or `http://backend:5000`. Defaults to `http://localhost:5000`. |
+
+Build and run the service from `frontend/`:
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+The frontend server listens on port `3000` and binds to `0.0.0.0`. Route public web traffic to this port, or use a platform that supports the configured port. The server serves the built single-page application and proxies `/api` to `API_PROXY_TARGET`. The frontend service does not currently read a hosting-provided `PORT` variable.
+
+### 4. Bootstrap access and launch
+
+Before exposing the deployment, arrange a secure, one-time way to provision the initial super-admin account and confirm that it can sign in. The existing `backend/seed-employee.js` script is for development: it creates demo accounts and resets a super-admin account to a built-in password every time it runs. **Do not run this script against production.** Change any temporary bootstrap credentials immediately and verify the resulting account has the super-admin role.
+
+Then:
+
+1. Confirm both services are healthy and the frontend can reach the API.
+2. Sign in as the provisioned super administrator.
+3. Create and enable the required offices, managers, cafes, and cafe-manager accounts.
+4. Confirm the QR waiter-panel URL is reachable from the devices that will scan employee QR codes; generate or reprint QR codes after changing that URL.
+5. Test login and a non-financial workflow for each portal before inviting employees.
+6. Enable automatic monthly allocation only for offices that should receive it. Enabling it attempts the current Ethiopian month; subsequent runs use the Ethiopian monthly calendar.
+
+### Deployment safety
+
+- Back up PostgreSQL before deploying schema changes. `npm run prisma:migrate` applies committed migrations; it does not create a backup or automatically roll back.
+- Apply migrations before starting application code that depends on them.
+- Keep secrets, uploaded files, and database backups out of source control and public web roots.
+- Restrict database and backend access to trusted services; use HTTPS for public traffic.
+- Monitor service logs, `/health/ready`, scheduled-job errors, database capacity, and backup completion.
+- Roll back application releases through the hosting provider. If a migration cannot be rolled forward, restore a verified database backup using the provider's recovery procedure.
+
+## Local development
+
+### Prerequisites
+
+- Node.js and npm
+- PostgreSQL
+
+Create `backend/.env` from `backend/.env.example`, then replace the local database URL and development secrets. Never use those example credentials in a shared or production environment.
+
+Run the backend:
+
+```sh
 cd backend
-npm install
+npm ci
+npm run prisma:generate
+npm run prisma:migrate
 npm run dev
 ```
 
-3. Start the frontend (recommended):
+In another terminal, run the frontend:
 
-```powershell
-# Windows (provided script)
-start-frontend.bat
-```
-
-Or manually:
-
-```bash
+```sh
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-## Important Files
+The production frontend server proxies to `http://localhost:5000` by default. Local development scripts are also available at the repository root: `start-backend.bat` and `start-frontend.bat`.
 
-- Backend entry: [backend/server.js](backend/server.js)
-- Backend config: [backend/src/config/env.js](backend/src/config/env.js) and [backend/src/config/db.js](backend/src/config/db.js)
-- Prisma schema & migrations: [backend/prisma/schema.prisma](backend/prisma/schema.prisma) and `backend/prisma/migrations/`
-- Background jobs: `backend/src/jobs/` (e.g. `balanceExpiration.job.js`)
-- Frontend entry: [frontend/src/main.tsx](frontend/src/main.tsx) and [frontend/src/App.tsx](frontend/src/App.tsx)
-- Dev scripts: [start-backend.bat](start-backend.bat), [start-frontend.bat](start-frontend.bat)
+## Validation
 
-## Configuration
+Run the backend test suite and frontend type-check from their respective directories:
 
-The backend reads environment variables from `backend/src/config/env.js`. Typical variables to provide:
+```sh
+# backend/
+npm test
 
-- `DATABASE_URL` — PostgreSQL connection string
-- `PORT` — server port (default 3000)
-- `JWT_SECRET` — secret for signing JWTs
-- `NODE_ENV` — `development` / `production`
-
-Check `backend/src/config/env.js` for the exact variable names used by the project.
-
-## Database & Migrations
-
-Use Prisma to manage the database migrations. From the `backend/` folder:
-
-```bash
-# Local development
-npx prisma migrate dev
-
-# Production deploy
-npx prisma migrate deploy
+# frontend/
+npm run lint
+npm run build
 ```
 
-Seed data is available in `backend/seed-employee.js` and other seed scripts.
+Check that Prisma schema and database migrations agree from `backend/`:
 
-## Testing
+```sh
+npx prisma validate
+npx prisma migrate status
+```
 
-Backend tests live under `backend/tests/` (examples: `api.test.js`, `auth.service.test.js`). Run tests from the `backend/` folder with your test runner (e.g., `npm test`).
+## Further reading
 
-## Contributing
-
-- Fork the repository and create a feature branch.
-- Run linters and tests locally before opening a PR.
-- Keep code consistent with existing patterns in `backend/src/` and `frontend/src/`.
-
-## Notes for Maintainers
-
-- Ensure scheduled jobs are running for balance expiration and monthly payments (`backend/src/jobs/`).
-- Dev helpers: `backend/hashgen.js`, `backend/reset-password.js`, `backend/verify.js`.
-- Local HTTPS cert helper for frontend: `frontend/scripts/create-local-https-cert.ps1`.
-
+- [Backend API and schema notes](backend/README.md)
+- [Prisma schema](backend/prisma/schema.prisma)
+- [Committed database migrations](backend/prisma/migrations/)

@@ -6,7 +6,7 @@
 /*
  * This file should be your main import to use Prisma-related types and utilities in a browser. 
  * Use it to get access to models, enums, and input types.
- *
+ * 
  * This file does not contain a `PrismaClient` class, nor several other helpers that are intended as server-side only.
  * See `client.ts` for the standard, server-side entry point.
  *
@@ -33,10 +33,20 @@ export type balance_transactions = Prisma.balance_transactionsModel
  */
 export type cafe_staff = Prisma.cafe_staffModel
 /**
- * Model cafes
+ * Model head_offices
  * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
  */
+export type head_offices = Prisma.head_officesModel
+/**
+ * Model cafes
+ * 
+ */
 export type cafes = Prisma.cafesModel
+/**
+ * Model cafe_office_assignments
+ * 
+ */
+export type cafe_office_assignments = Prisma.cafe_office_assignmentsModel
 /**
  * Model departments
  * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
@@ -72,7 +82,7 @@ export type menu_items = Prisma.menu_itemsModel
 export type monthly_allocations = Prisma.monthly_allocationsModel
 /**
  * Model expired_balance_restorations
- *
+ * 
  */
 export type expired_balance_restorations = Prisma.expired_balance_restorationsModel
 /**

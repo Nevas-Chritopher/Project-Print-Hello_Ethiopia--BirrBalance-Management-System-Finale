@@ -71,8 +71,8 @@ export const addCafe = asyncHandler(async (req, res) => {
   return successResponse(res, cafe, "Cafe created successfully", 201);
 });
 
-export const getCafes = asyncHandler(async (_req, res) => {
-  const cafes = await listCafes();
+export const getCafes = asyncHandler(async (req, res) => {
+  const cafes = await listCafes(req.user);
   return successResponse(res, cafes, "Cafes fetched successfully");
 });
 
@@ -107,7 +107,7 @@ export const changeOwnPassword = asyncHandler(async (req, res) => {
 });
 
 export const getEmployees = asyncHandler(async (req, res) => {
-  const data = await listEmployees(req.user, validateEmployeeQuery(req.query), parsePagination(req.query, 500), req.ip);
+  const data = await listEmployees(req.user, validateEmployeeQuery(req.query), parsePagination(req.query, 5000), req.ip);
   return successResponse(res, data, "Employees fetched successfully");
 });
 
@@ -188,12 +188,12 @@ export const previewExpiredBalances = asyncHandler(async (req, res) => {
 
 export const monthlyAllowancePreview = asyncHandler(async (req, res) => {
   const month = req.query.month ? validateMonthlyAllocationApproval(req.query).month : undefined;
-  const preview = await getMonthlyAllowancePreview(month);
+  const preview = await getMonthlyAllowancePreview(month, req.user.headOfficeId);
   return successResponse(res, preview, "Monthly allowance calculated successfully");
 });
 
-export const automaticMonthlyAllocationStatus = asyncHandler(async (_req, res) => {
-  const status = await getAutomaticMonthlyAllocationStatus();
+export const automaticMonthlyAllocationStatus = asyncHandler(async (req, res) => {
+  const status = await getAutomaticMonthlyAllocationStatus(req.user);
   return successResponse(res, status, "Automatic monthly allocation status fetched successfully");
 });
 

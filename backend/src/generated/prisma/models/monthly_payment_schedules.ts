@@ -32,6 +32,7 @@ export type Monthly_payment_schedulesAvgAggregateOutputType = {
   payout_day: number | null
   department_id: number | null
   created_by: number | null
+  head_office_id: number | null
 }
 
 export type Monthly_payment_schedulesSumAggregateOutputType = {
@@ -40,6 +41,7 @@ export type Monthly_payment_schedulesSumAggregateOutputType = {
   payout_day: number | null
   department_id: number | null
   created_by: number | null
+  head_office_id: number | null
 }
 
 export type Monthly_payment_schedulesMinAggregateOutputType = {
@@ -53,6 +55,7 @@ export type Monthly_payment_schedulesMinAggregateOutputType = {
   activation_key_hash: string | null
   activated_at: Date | null
   created_by: number | null
+  head_office_id: number | null
   last_processed_month: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -69,6 +72,7 @@ export type Monthly_payment_schedulesMaxAggregateOutputType = {
   activation_key_hash: string | null
   activated_at: Date | null
   created_by: number | null
+  head_office_id: number | null
   last_processed_month: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -85,6 +89,7 @@ export type Monthly_payment_schedulesCountAggregateOutputType = {
   activation_key_hash: number
   activated_at: number
   created_by: number
+  head_office_id: number
   last_processed_month: number
   created_at: number
   updated_at: number
@@ -98,6 +103,7 @@ export type Monthly_payment_schedulesAvgAggregateInputType = {
   payout_day?: true
   department_id?: true
   created_by?: true
+  head_office_id?: true
 }
 
 export type Monthly_payment_schedulesSumAggregateInputType = {
@@ -106,6 +112,7 @@ export type Monthly_payment_schedulesSumAggregateInputType = {
   payout_day?: true
   department_id?: true
   created_by?: true
+  head_office_id?: true
 }
 
 export type Monthly_payment_schedulesMinAggregateInputType = {
@@ -119,6 +126,7 @@ export type Monthly_payment_schedulesMinAggregateInputType = {
   activation_key_hash?: true
   activated_at?: true
   created_by?: true
+  head_office_id?: true
   last_processed_month?: true
   created_at?: true
   updated_at?: true
@@ -135,6 +143,7 @@ export type Monthly_payment_schedulesMaxAggregateInputType = {
   activation_key_hash?: true
   activated_at?: true
   created_by?: true
+  head_office_id?: true
   last_processed_month?: true
   created_at?: true
   updated_at?: true
@@ -151,6 +160,7 @@ export type Monthly_payment_schedulesCountAggregateInputType = {
   activation_key_hash?: true
   activated_at?: true
   created_by?: true
+  head_office_id?: true
   last_processed_month?: true
   created_at?: true
   updated_at?: true
@@ -254,6 +264,7 @@ export type Monthly_payment_schedulesGroupByOutputType = {
   activation_key_hash: string | null
   activated_at: Date | null
   created_by: number | null
+  head_office_id: number | null
   last_processed_month: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -293,10 +304,12 @@ export type monthly_payment_schedulesWhereInput = {
   activation_key_hash?: Prisma.StringNullableFilter<"monthly_payment_schedules"> | string | null
   activated_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
   created_by?: Prisma.IntNullableFilter<"monthly_payment_schedules"> | number | null
+  head_office_id?: Prisma.IntNullableFilter<"monthly_payment_schedules"> | number | null
   last_processed_month?: Prisma.StringNullableFilter<"monthly_payment_schedules"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
   departments?: Prisma.XOR<Prisma.DepartmentsNullableScalarRelationFilter, Prisma.departmentsWhereInput> | null
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
 }
 
 export type monthly_payment_schedulesOrderByWithRelationInput = {
@@ -310,10 +323,12 @@ export type monthly_payment_schedulesOrderByWithRelationInput = {
   activation_key_hash?: Prisma.SortOrderInput | Prisma.SortOrder
   activated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_by?: Prisma.SortOrderInput | Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   last_processed_month?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   departments?: Prisma.departmentsOrderByWithRelationInput
+  head_office?: Prisma.head_officesOrderByWithRelationInput
 }
 
 export type monthly_payment_schedulesWhereUniqueInput = Prisma.AtLeast<{
@@ -330,10 +345,12 @@ export type monthly_payment_schedulesWhereUniqueInput = Prisma.AtLeast<{
   activation_key_hash?: Prisma.StringNullableFilter<"monthly_payment_schedules"> | string | null
   activated_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
   created_by?: Prisma.IntNullableFilter<"monthly_payment_schedules"> | number | null
+  head_office_id?: Prisma.IntNullableFilter<"monthly_payment_schedules"> | number | null
   last_processed_month?: Prisma.StringNullableFilter<"monthly_payment_schedules"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
   departments?: Prisma.XOR<Prisma.DepartmentsNullableScalarRelationFilter, Prisma.departmentsWhereInput> | null
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
 }, "id">
 
 export type monthly_payment_schedulesOrderByWithAggregationInput = {
@@ -347,6 +364,7 @@ export type monthly_payment_schedulesOrderByWithAggregationInput = {
   activation_key_hash?: Prisma.SortOrderInput | Prisma.SortOrder
   activated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_by?: Prisma.SortOrderInput | Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   last_processed_month?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -371,6 +389,7 @@ export type monthly_payment_schedulesScalarWhereWithAggregatesInput = {
   activation_key_hash?: Prisma.StringNullableWithAggregatesFilter<"monthly_payment_schedules"> | string | null
   activated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"monthly_payment_schedules"> | Date | string | null
   created_by?: Prisma.IntNullableWithAggregatesFilter<"monthly_payment_schedules"> | number | null
+  head_office_id?: Prisma.IntNullableWithAggregatesFilter<"monthly_payment_schedules"> | number | null
   last_processed_month?: Prisma.StringNullableWithAggregatesFilter<"monthly_payment_schedules"> | string | null
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"monthly_payment_schedules"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"monthly_payment_schedules"> | Date | string | null
@@ -389,6 +408,7 @@ export type monthly_payment_schedulesCreateInput = {
   created_at?: Date | string | null
   updated_at?: Date | string | null
   departments?: Prisma.departmentsCreateNestedOneWithoutMonthly_payment_schedulesInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutMonthly_payment_schedulesInput
 }
 
 export type monthly_payment_schedulesUncheckedCreateInput = {
@@ -402,6 +422,7 @@ export type monthly_payment_schedulesUncheckedCreateInput = {
   activation_key_hash?: string | null
   activated_at?: Date | string | null
   created_by?: number | null
+  head_office_id?: number | null
   last_processed_month?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -420,6 +441,7 @@ export type monthly_payment_schedulesUpdateInput = {
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   departments?: Prisma.departmentsUpdateOneWithoutMonthly_payment_schedulesNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutMonthly_payment_schedulesNestedInput
 }
 
 export type monthly_payment_schedulesUncheckedUpdateInput = {
@@ -433,6 +455,7 @@ export type monthly_payment_schedulesUncheckedUpdateInput = {
   activation_key_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   last_processed_month?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -449,6 +472,7 @@ export type monthly_payment_schedulesCreateManyInput = {
   activation_key_hash?: string | null
   activated_at?: Date | string | null
   created_by?: number | null
+  head_office_id?: number | null
   last_processed_month?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -479,6 +503,7 @@ export type monthly_payment_schedulesUncheckedUpdateManyInput = {
   activation_key_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   last_processed_month?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -505,6 +530,7 @@ export type monthly_payment_schedulesCountOrderByAggregateInput = {
   activation_key_hash?: Prisma.SortOrder
   activated_at?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   last_processed_month?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -516,6 +542,7 @@ export type monthly_payment_schedulesAvgOrderByAggregateInput = {
   payout_day?: Prisma.SortOrder
   department_id?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
 }
 
 export type monthly_payment_schedulesMaxOrderByAggregateInput = {
@@ -529,6 +556,7 @@ export type monthly_payment_schedulesMaxOrderByAggregateInput = {
   activation_key_hash?: Prisma.SortOrder
   activated_at?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   last_processed_month?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -545,6 +573,7 @@ export type monthly_payment_schedulesMinOrderByAggregateInput = {
   activation_key_hash?: Prisma.SortOrder
   activated_at?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   last_processed_month?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -556,6 +585,49 @@ export type monthly_payment_schedulesSumOrderByAggregateInput = {
   payout_day?: Prisma.SortOrder
   department_id?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
+}
+
+export type monthly_payment_schedulesCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput, Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput[] | Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_payment_schedulesCreateOrConnectWithoutHead_officeInput | Prisma.monthly_payment_schedulesCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_payment_schedulesCreateManyHead_officeInputEnvelope
+  connect?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+}
+
+export type monthly_payment_schedulesUncheckedCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput, Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput[] | Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_payment_schedulesCreateOrConnectWithoutHead_officeInput | Prisma.monthly_payment_schedulesCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_payment_schedulesCreateManyHead_officeInputEnvelope
+  connect?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+}
+
+export type monthly_payment_schedulesUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput, Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput[] | Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_payment_schedulesCreateOrConnectWithoutHead_officeInput | Prisma.monthly_payment_schedulesCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.monthly_payment_schedulesUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_payment_schedulesUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_payment_schedulesCreateManyHead_officeInputEnvelope
+  set?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+  disconnect?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+  delete?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+  connect?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+  update?: Prisma.monthly_payment_schedulesUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_payment_schedulesUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.monthly_payment_schedulesUpdateManyWithWhereWithoutHead_officeInput | Prisma.monthly_payment_schedulesUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.monthly_payment_schedulesScalarWhereInput | Prisma.monthly_payment_schedulesScalarWhereInput[]
+}
+
+export type monthly_payment_schedulesUncheckedUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput, Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput[] | Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_payment_schedulesCreateOrConnectWithoutHead_officeInput | Prisma.monthly_payment_schedulesCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.monthly_payment_schedulesUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_payment_schedulesUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_payment_schedulesCreateManyHead_officeInputEnvelope
+  set?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+  disconnect?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+  delete?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+  connect?: Prisma.monthly_payment_schedulesWhereUniqueInput | Prisma.monthly_payment_schedulesWhereUniqueInput[]
+  update?: Prisma.monthly_payment_schedulesUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_payment_schedulesUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.monthly_payment_schedulesUpdateManyWithWhereWithoutHead_officeInput | Prisma.monthly_payment_schedulesUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.monthly_payment_schedulesScalarWhereInput | Prisma.monthly_payment_schedulesScalarWhereInput[]
 }
 
 export type monthly_payment_schedulesCreateNestedManyWithoutDepartmentsInput = {
@@ -600,8 +672,81 @@ export type monthly_payment_schedulesUncheckedUpdateManyWithoutDepartmentsNested
   deleteMany?: Prisma.monthly_payment_schedulesScalarWhereInput | Prisma.monthly_payment_schedulesScalarWhereInput[]
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type monthly_payment_schedulesCreateWithoutHead_officeInput = {
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  payment_date?: Date | string | null
+  payout_day: number
+  applies_to_all?: boolean
+  is_active?: boolean
+  activation_key_hash?: string | null
+  activated_at?: Date | string | null
+  created_by?: number | null
+  last_processed_month?: string | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  departments?: Prisma.departmentsCreateNestedOneWithoutMonthly_payment_schedulesInput
+}
+
+export type monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput = {
+  id?: number
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  payment_date?: Date | string | null
+  payout_day: number
+  department_id?: number | null
+  applies_to_all?: boolean
+  is_active?: boolean
+  activation_key_hash?: string | null
+  activated_at?: Date | string | null
+  created_by?: number | null
+  last_processed_month?: string | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+}
+
+export type monthly_payment_schedulesCreateOrConnectWithoutHead_officeInput = {
+  where: Prisma.monthly_payment_schedulesWhereUniqueInput
+  create: Prisma.XOR<Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput, Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput>
+}
+
+export type monthly_payment_schedulesCreateManyHead_officeInputEnvelope = {
+  data: Prisma.monthly_payment_schedulesCreateManyHead_officeInput | Prisma.monthly_payment_schedulesCreateManyHead_officeInput[]
+  skipDuplicates?: boolean
+}
+
+export type monthly_payment_schedulesUpsertWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.monthly_payment_schedulesWhereUniqueInput
+  update: Prisma.XOR<Prisma.monthly_payment_schedulesUpdateWithoutHead_officeInput, Prisma.monthly_payment_schedulesUncheckedUpdateWithoutHead_officeInput>
+  create: Prisma.XOR<Prisma.monthly_payment_schedulesCreateWithoutHead_officeInput, Prisma.monthly_payment_schedulesUncheckedCreateWithoutHead_officeInput>
+}
+
+export type monthly_payment_schedulesUpdateWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.monthly_payment_schedulesWhereUniqueInput
+  data: Prisma.XOR<Prisma.monthly_payment_schedulesUpdateWithoutHead_officeInput, Prisma.monthly_payment_schedulesUncheckedUpdateWithoutHead_officeInput>
+}
+
+export type monthly_payment_schedulesUpdateManyWithWhereWithoutHead_officeInput = {
+  where: Prisma.monthly_payment_schedulesScalarWhereInput
+  data: Prisma.XOR<Prisma.monthly_payment_schedulesUpdateManyMutationInput, Prisma.monthly_payment_schedulesUncheckedUpdateManyWithoutHead_officeInput>
+}
+
+export type monthly_payment_schedulesScalarWhereInput = {
+  AND?: Prisma.monthly_payment_schedulesScalarWhereInput | Prisma.monthly_payment_schedulesScalarWhereInput[]
+  OR?: Prisma.monthly_payment_schedulesScalarWhereInput[]
+  NOT?: Prisma.monthly_payment_schedulesScalarWhereInput | Prisma.monthly_payment_schedulesScalarWhereInput[]
+  id?: Prisma.IntFilter<"monthly_payment_schedules"> | number
+  amount?: Prisma.DecimalFilter<"monthly_payment_schedules"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  payment_date?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
+  payout_day?: Prisma.IntFilter<"monthly_payment_schedules"> | number
+  department_id?: Prisma.IntNullableFilter<"monthly_payment_schedules"> | number | null
+  applies_to_all?: Prisma.BoolFilter<"monthly_payment_schedules"> | boolean
+  is_active?: Prisma.BoolFilter<"monthly_payment_schedules"> | boolean
+  activation_key_hash?: Prisma.StringNullableFilter<"monthly_payment_schedules"> | string | null
+  activated_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
+  created_by?: Prisma.IntNullableFilter<"monthly_payment_schedules"> | number | null
+  head_office_id?: Prisma.IntNullableFilter<"monthly_payment_schedules"> | number | null
+  last_processed_month?: Prisma.StringNullableFilter<"monthly_payment_schedules"> | string | null
+  created_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
+  updated_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
 }
 
 export type monthly_payment_schedulesCreateWithoutDepartmentsInput = {
@@ -616,6 +761,7 @@ export type monthly_payment_schedulesCreateWithoutDepartmentsInput = {
   last_processed_month?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  head_office?: Prisma.head_officesCreateNestedOneWithoutMonthly_payment_schedulesInput
 }
 
 export type monthly_payment_schedulesUncheckedCreateWithoutDepartmentsInput = {
@@ -628,6 +774,7 @@ export type monthly_payment_schedulesUncheckedCreateWithoutDepartmentsInput = {
   activation_key_hash?: string | null
   activated_at?: Date | string | null
   created_by?: number | null
+  head_office_id?: number | null
   last_processed_month?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -659,23 +806,67 @@ export type monthly_payment_schedulesUpdateManyWithWhereWithoutDepartmentsInput 
   data: Prisma.XOR<Prisma.monthly_payment_schedulesUpdateManyMutationInput, Prisma.monthly_payment_schedulesUncheckedUpdateManyWithoutDepartmentsInput>
 }
 
-export type monthly_payment_schedulesScalarWhereInput = {
-  AND?: Prisma.monthly_payment_schedulesScalarWhereInput | Prisma.monthly_payment_schedulesScalarWhereInput[]
-  OR?: Prisma.monthly_payment_schedulesScalarWhereInput[]
-  NOT?: Prisma.monthly_payment_schedulesScalarWhereInput | Prisma.monthly_payment_schedulesScalarWhereInput[]
-  id?: Prisma.IntFilter<"monthly_payment_schedules"> | number
-  amount?: Prisma.DecimalFilter<"monthly_payment_schedules"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  payment_date?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
-  payout_day?: Prisma.IntFilter<"monthly_payment_schedules"> | number
-  department_id?: Prisma.IntNullableFilter<"monthly_payment_schedules"> | number | null
-  applies_to_all?: Prisma.BoolFilter<"monthly_payment_schedules"> | boolean
-  is_active?: Prisma.BoolFilter<"monthly_payment_schedules"> | boolean
-  activation_key_hash?: Prisma.StringNullableFilter<"monthly_payment_schedules"> | string | null
-  activated_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
-  created_by?: Prisma.IntNullableFilter<"monthly_payment_schedules"> | number | null
-  last_processed_month?: Prisma.StringNullableFilter<"monthly_payment_schedules"> | string | null
-  created_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
-  updated_at?: Prisma.DateTimeNullableFilter<"monthly_payment_schedules"> | Date | string | null
+export type monthly_payment_schedulesCreateManyHead_officeInput = {
+  id?: number
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  payment_date?: Date | string | null
+  payout_day: number
+  department_id?: number | null
+  applies_to_all?: boolean
+  is_active?: boolean
+  activation_key_hash?: string | null
+  activated_at?: Date | string | null
+  created_by?: number | null
+  last_processed_month?: string | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+}
+
+export type monthly_payment_schedulesUpdateWithoutHead_officeInput = {
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  payment_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payout_day?: Prisma.IntFieldUpdateOperationsInput | number
+  applies_to_all?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activation_key_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  last_processed_month?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departments?: Prisma.departmentsUpdateOneWithoutMonthly_payment_schedulesNestedInput
+}
+
+export type monthly_payment_schedulesUncheckedUpdateWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  payment_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payout_day?: Prisma.IntFieldUpdateOperationsInput | number
+  department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  applies_to_all?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activation_key_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  last_processed_month?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type monthly_payment_schedulesUncheckedUpdateManyWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  payment_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payout_day?: Prisma.IntFieldUpdateOperationsInput | number
+  department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  applies_to_all?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activation_key_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  last_processed_month?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type monthly_payment_schedulesCreateManyDepartmentsInput = {
@@ -688,6 +879,7 @@ export type monthly_payment_schedulesCreateManyDepartmentsInput = {
   activation_key_hash?: string | null
   activated_at?: Date | string | null
   created_by?: number | null
+  head_office_id?: number | null
   last_processed_month?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -705,6 +897,7 @@ export type monthly_payment_schedulesUpdateWithoutDepartmentsInput = {
   last_processed_month?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  head_office?: Prisma.head_officesUpdateOneWithoutMonthly_payment_schedulesNestedInput
 }
 
 export type monthly_payment_schedulesUncheckedUpdateWithoutDepartmentsInput = {
@@ -717,6 +910,7 @@ export type monthly_payment_schedulesUncheckedUpdateWithoutDepartmentsInput = {
   activation_key_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   last_processed_month?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -732,6 +926,7 @@ export type monthly_payment_schedulesUncheckedUpdateManyWithoutDepartmentsInput 
   activation_key_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   last_processed_month?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -750,10 +945,12 @@ export type monthly_payment_schedulesSelect<ExtArgs extends runtime.Types.Extens
   activation_key_hash?: boolean
   activated_at?: boolean
   created_by?: boolean
+  head_office_id?: boolean
   last_processed_month?: boolean
   created_at?: boolean
   updated_at?: boolean
   departments?: boolean | Prisma.monthly_payment_schedules$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_payment_schedules$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["monthly_payment_schedules"]>
 
 export type monthly_payment_schedulesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -767,10 +964,12 @@ export type monthly_payment_schedulesSelectCreateManyAndReturn<ExtArgs extends r
   activation_key_hash?: boolean
   activated_at?: boolean
   created_by?: boolean
+  head_office_id?: boolean
   last_processed_month?: boolean
   created_at?: boolean
   updated_at?: boolean
   departments?: boolean | Prisma.monthly_payment_schedules$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_payment_schedules$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["monthly_payment_schedules"]>
 
 export type monthly_payment_schedulesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -784,10 +983,12 @@ export type monthly_payment_schedulesSelectUpdateManyAndReturn<ExtArgs extends r
   activation_key_hash?: boolean
   activated_at?: boolean
   created_by?: boolean
+  head_office_id?: boolean
   last_processed_month?: boolean
   created_at?: boolean
   updated_at?: boolean
   departments?: boolean | Prisma.monthly_payment_schedules$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_payment_schedules$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["monthly_payment_schedules"]>
 
 export type monthly_payment_schedulesSelectScalar = {
@@ -801,26 +1002,31 @@ export type monthly_payment_schedulesSelectScalar = {
   activation_key_hash?: boolean
   activated_at?: boolean
   created_by?: boolean
+  head_office_id?: boolean
   last_processed_month?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type monthly_payment_schedulesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "payment_date" | "payout_day" | "department_id" | "applies_to_all" | "is_active" | "activation_key_hash" | "activated_at" | "created_by" | "last_processed_month" | "created_at" | "updated_at", ExtArgs["result"]["monthly_payment_schedules"]>
+export type monthly_payment_schedulesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "payment_date" | "payout_day" | "department_id" | "applies_to_all" | "is_active" | "activation_key_hash" | "activated_at" | "created_by" | "head_office_id" | "last_processed_month" | "created_at" | "updated_at", ExtArgs["result"]["monthly_payment_schedules"]>
 export type monthly_payment_schedulesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   departments?: boolean | Prisma.monthly_payment_schedules$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_payment_schedules$head_officeArgs<ExtArgs>
 }
 export type monthly_payment_schedulesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   departments?: boolean | Prisma.monthly_payment_schedules$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_payment_schedules$head_officeArgs<ExtArgs>
 }
 export type monthly_payment_schedulesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   departments?: boolean | Prisma.monthly_payment_schedules$departmentsArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_payment_schedules$head_officeArgs<ExtArgs>
 }
 
 export type $monthly_payment_schedulesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "monthly_payment_schedules"
   objects: {
     departments: Prisma.$departmentsPayload<ExtArgs> | null
+    head_office: Prisma.$head_officesPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -833,6 +1039,7 @@ export type $monthly_payment_schedulesPayload<ExtArgs extends runtime.Types.Exte
     activation_key_hash: string | null
     activated_at: Date | null
     created_by: number | null
+    head_office_id: number | null
     last_processed_month: string | null
     created_at: Date | null
     updated_at: Date | null
@@ -1231,6 +1438,7 @@ readonly fields: monthly_payment_schedulesFieldRefs;
 export interface Prisma__monthly_payment_schedulesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   departments<T extends Prisma.monthly_payment_schedules$departmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.monthly_payment_schedules$departmentsArgs<ExtArgs>>): Prisma.Prisma__departmentsClient<runtime.Types.Result.GetResult<Prisma.$departmentsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  head_office<T extends Prisma.monthly_payment_schedules$head_officeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.monthly_payment_schedules$head_officeArgs<ExtArgs>>): Prisma.Prisma__head_officesClient<runtime.Types.Result.GetResult<Prisma.$head_officesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1270,6 +1478,7 @@ export interface monthly_payment_schedulesFieldRefs {
   readonly activation_key_hash: Prisma.FieldRef<"monthly_payment_schedules", 'String'>
   readonly activated_at: Prisma.FieldRef<"monthly_payment_schedules", 'DateTime'>
   readonly created_by: Prisma.FieldRef<"monthly_payment_schedules", 'Int'>
+  readonly head_office_id: Prisma.FieldRef<"monthly_payment_schedules", 'Int'>
   readonly last_processed_month: Prisma.FieldRef<"monthly_payment_schedules", 'String'>
   readonly created_at: Prisma.FieldRef<"monthly_payment_schedules", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"monthly_payment_schedules", 'DateTime'>
@@ -1690,6 +1899,25 @@ export type monthly_payment_schedules$departmentsArgs<ExtArgs extends runtime.Ty
    */
   include?: Prisma.departmentsInclude<ExtArgs> | null
   where?: Prisma.departmentsWhereInput
+}
+
+/**
+ * monthly_payment_schedules.head_office
+ */
+export type monthly_payment_schedules$head_officeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the head_offices
+   */
+  select?: Prisma.head_officesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the head_offices
+   */
+  omit?: Prisma.head_officesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.head_officesInclude<ExtArgs> | null
+  where?: Prisma.head_officesWhereInput
 }
 
 /**

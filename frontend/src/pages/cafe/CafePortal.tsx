@@ -70,6 +70,7 @@ export default function CafePortal() {
         status: o.status,
         amount: o.total_amount,
         employeeName: o.employee_name,
+        employeeOfficeId: o.employee_head_office_id,
         waiterName: o.waiter_name,
         date: o.created_at,
         items: (o.items || []).map((i: any) => ({
@@ -1229,32 +1230,51 @@ function CafeEmployeeUsageAnalytics() {
 function CafeOperationalReports({ orders }: { orders: any[] }) {
   const { apiDownload, apiGet, setGlobalLoading } = useApp();
   const [reportMonth, setReportMonth] = useState(() => getCurrentEthiopianMonth());
+  const [offices, setOffices] = useState<any[]>([]);
+  const [selectedOffice, setSelectedOffice] = useState('');
   const [usageReport, setUsageReport] = useState<any>({ departments: [] });
+  const [operationalReport, setOperationalReport] = useState<any>(null);
   const [selectedDepartment, setSelectedDepartment] = useState('');
+  const [reportError, setReportError] = useState('');
+
+  useEffect(() => {
+    apiGet('/api/cafe/offices')
+      .then((response) => setOffices(response?.data ?? response ?? []))
+      .catch((error) => setReportError(error.message || 'Failed to load assigned offices.'));
+  }, [apiGet]);
 
   useEffect(() => {
     const query = new URLSearchParams({ month: reportMonth, format: 'json' });
+    if (selectedOffice) query.set('office_id', selectedOffice);
     if (selectedDepartment) query.set('department_id', selectedDepartment);
     apiGet(`/api/cafe/reports/department-usage?${query.toString()}`)
-      .then((response) => setUsageReport(response?.data ?? response ?? { departments: [] }))
-      .catch(() => setUsageReport({ departments: [], employees: [] }));
-  }, [apiGet, reportMonth, selectedDepartment]);
+      .then((response) => { setUsageReport(response?.data ?? response ?? { departments: [] }); setReportError(''); })
+      .catch((error) => setReportError(error.message || 'Failed to load the department report.'));
+    apiGet(`/api/cafe/reports/operational?${new URLSearchParams({ month: reportMonth, format: 'json', ...(selectedOffice ? { office_id: selectedOffice } : {}) }).toString()}`)
+      .then((response) => setOperationalReport(response?.data ?? response ?? null))
+      .catch((error) => setReportError(error.message || 'Failed to load the operational report.'));
+  }, [apiGet, reportMonth, selectedDepartment, selectedOffice]);
 
   const reportOrders = orders
     .filter(o => o.status === 'confirmed')
+    .filter((order) => !selectedOffice || String(order.employeeOfficeId) === selectedOffice)
     .filter(o => {
       if (!reportMonth) return true;
       const orderMonth = getEthiopianMonth(new Date(o.date));
       return orderMonth === reportMonth;
     });
-  const totalRevenue = reportOrders.reduce((sum, o) => sum + o.amount, 0);
+  const summaryMetric = operationalReport?.metrics?.find((metric: any) => metric.metric === 'summary');
+  const totalOrders = Number(summaryMetric?.totalOrders ?? reportOrders.length);
+  const totalRevenue = Number(summaryMetric?.totalSales ?? reportOrders.reduce((sum, o) => sum + o.amount, 0));
 
   const exportOperationalReport = async (format: 'xlsx' | 'pdf' | 'csv') => {
     const month = reportMonth || getCurrentEthiopianMonth();
     try {
       setGlobalLoading(true);
+      const query = new URLSearchParams({ month, format });
+      if (selectedOffice) query.set('office_id', selectedOffice);
       const { blob, contentDisposition } = await apiDownload(
-        `/api/cafe/reports/operational?month=${encodeURIComponent(month)}&format=${format}`
+        `/api/cafe/reports/operational?${query.toString()}`
       );
       const fileName = getFileNameFromContentDisposition(
         contentDisposition,
@@ -1273,6 +1293,7 @@ function CafeOperationalReports({ orders }: { orders: any[] }) {
   const handleExportPDF = () => exportOperationalReport('pdf');
   const exportUsageReport = async (format: 'xlsx' | 'pdf' | 'csv') => {
     const query = new URLSearchParams({ month: reportMonth, format });
+    if (selectedOffice) query.set('office_id', selectedOffice);
     if (selectedDepartment) query.set('department_id', selectedDepartment);
     const { blob, contentDisposition } = await apiDownload(`/api/cafe/reports/department-usage?${query.toString()}`);
     downloadBlobFile(blob, getFileNameFromContentDisposition(contentDisposition, `cafe-department-usage-${reportMonth}.${format}`));
@@ -1292,8 +1313,16 @@ function CafeOperationalReports({ orders }: { orders: any[] }) {
           <label className="font-bold text-slate-700">Ethiopian Report Month</label>
           <EthiopianMonthPicker id="ops-report-month" value={reportMonth} onChange={setReportMonth} />
         </div>
+        <div className="space-y-1.5 w-full md:w-auto">
+          <label htmlFor="cafe-report-office" className="font-bold text-slate-700">Office</label>
+          <select id="cafe-report-office" value={selectedOffice} onChange={(event) => { setSelectedOffice(event.target.value); setSelectedDepartment(''); }} className="min-w-52 rounded-xl border border-slate-200 bg-slate-50 p-2.5 font-semibold">
+            <option value="">All assigned offices</option>
+            {offices.map((office: any) => <option key={office.id} value={office.id}>{office.name}</option>)}
+          </select>
+        </div>
       </div>
 
+      {reportError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{reportError}</p>}
       <div className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
         <div className="p-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100"><div><h2 className="text-sm font-black text-primary">Department Usage</h2><p className="text-xs text-subtle-text">Click a department for employee meal-by-meal usage.</p></div><div className="flex gap-2">{(['csv', 'xlsx', 'pdf'] as const).map((format) => <button key={format} onClick={() => exportUsageReport(format)} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold uppercase hover:bg-slate-50">{format}</button>)}</div></div>
         {!selectedDepartment ? <table className="w-full text-left text-xs"><thead><tr className="bg-slate-50 text-slate-500"><th className="p-4">Department</th><th className="p-4">Employees</th><th className="p-4 text-right">Used</th><th className="p-4 text-right">Expired</th></tr></thead><tbody>{usageReport.departments?.map((row: any) => <tr key={row.department_id ?? row.department} onClick={() => row.department_id && setSelectedDepartment(String(row.department_id))} className="border-t cursor-pointer hover:bg-slate-50"><td className="p-4 font-bold">{row.department}</td><td className="p-4">{row.employee_count}</td><td className="p-4 text-right">ETB {row.total_used}</td><td className="p-4 text-right">ETB {row.expired_money}</td></tr>)}</tbody></table> : <table className="w-full text-left text-xs"><thead><tr className="bg-slate-50 text-slate-500"><th className="p-4">Employee</th><th className="p-4 text-right">Total Used</th><th className="p-4">Daily / Meal Usage</th></tr></thead><tbody>{usageReport.employees?.map((row: any) => <tr key={row.employee_id} className="border-t align-top"><td className="p-4 font-bold">{row.employee_name}<div className="text-slate-400">{row.employee_id}</div></td><td className="p-4 text-right">ETB {row.total_used}</td><td className="p-4 text-slate-600">{row.daily_meal_usage}</td></tr>)}</tbody></table>}
@@ -1303,7 +1332,7 @@ function CafeOperationalReports({ orders }: { orders: any[] }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
           <p className="text-[10px] font-bold text-subtle-text uppercase tracking-wider">Total Sales count</p>
-          <p className="text-2xl font-black text-primary mt-1">{reportOrders.length} orders</p>
+          <p className="text-2xl font-black text-primary mt-1">{totalOrders} orders</p>
         </div>
         <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
           <p className="text-[10px] font-bold text-subtle-text uppercase tracking-wider">Accumulated Sales Value</p>

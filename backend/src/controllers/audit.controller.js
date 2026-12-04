@@ -8,6 +8,7 @@ export const getAuditLogs = asyncHandler(async (req, res) => {
   const data = await listAuditLogs(
     validateAuditLogQuery(req.query),
     parsePagination(req.query),
+    req.user,
   );
 
   return successResponse(res, data, "Audit logs fetched successfully");

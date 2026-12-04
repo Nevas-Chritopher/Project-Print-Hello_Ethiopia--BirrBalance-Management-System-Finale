@@ -89,9 +89,63 @@ async function seedCompanyManager() {
   console.log('- Full Name:', manager.fullname);
 }
 
+async function seedSuperAdmin() {
+  console.log('Seeding Super Admin...');
+
+  let defaultOffice = await prisma.head_offices.findUnique({
+    where: { name: 'Default Head Office' },
+  });
+  if (!defaultOffice) {
+    defaultOffice = await prisma.head_offices.create({
+      data: { name: 'Default Head Office', location: 'Main Office' },
+    });
+  }
+
+  await prisma.users.updateMany({
+    where: { head_office_id: null },
+    data: { head_office_id: defaultOffice.id },
+  });
+  await prisma.cafes.updateMany({
+    where: { head_office_id: null },
+    data: { head_office_id: defaultOffice.id },
+  });
+  await prisma.departments.updateMany({
+    where: { head_office_id: null },
+    data: { head_office_id: defaultOffice.id },
+  });
+
+  const role = await ensureRole('super_admin');
+  const passwordHash = await bcrypt.hash('@ABcd1234', 12);
+
+  await prisma.users.upsert({
+    where: { employee_external_id: 'Super1823' },
+    update: {
+      fullname: 'Super Administrator',
+      password_hash: passwordHash,
+      is_active: true,
+      head_office_id: null,
+      user_roles: {
+        deleteMany: {},
+        create: [{ role_id: role.id }],
+      },
+    },
+    create: {
+      employee_external_id: 'Super1823',
+      fullname: 'Super Administrator',
+      password_hash: passwordHash,
+      is_active: true,
+      head_office_id: null,
+      user_roles: { create: [{ role_id: role.id }] },
+    },
+  });
+
+  console.log('Successfully seeded Super Admin: Super1823');
+}
+
 async function main() {
   await seedTestEmployee();
   await seedCompanyManager();
+  await seedSuperAdmin();
 }
 
 main()

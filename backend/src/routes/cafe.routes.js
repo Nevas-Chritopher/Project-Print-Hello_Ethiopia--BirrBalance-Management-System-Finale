@@ -11,6 +11,7 @@ import {
   listCafeFeedback,
   listCafeOrders,
   listCafeWaiters,
+  listCafeReportOffices,
   listMenuItems,
   markMenuItemAvailability,
   removeMenuItem,
@@ -36,6 +37,7 @@ router.patch("/menu/:id/availability", markMenuItemAvailability);
 
 router.get("/orders", listCafeOrders);
 router.get("/waiters", listCafeWaiters);
+router.get("/offices", listCafeReportOffices);
 router.post("/employee-qr-codes", generateAllEmployeeQrs);
 router.post("/waiters", addCafeWaiter);
 router.patch("/waiters/:id", editCafeWaiter);

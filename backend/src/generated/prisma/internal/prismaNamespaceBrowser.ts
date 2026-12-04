@@ -54,7 +54,9 @@ export const ModelName = {
   audit_logs: 'audit_logs',
   balance_transactions: 'balance_transactions',
   cafe_staff: 'cafe_staff',
+  head_offices: 'head_offices',
   cafes: 'cafes',
+  cafe_office_assignments: 'cafe_office_assignments',
   departments: 'departments',
   employee_qr_codes: 'employee_qr_codes',
   feedback: 'feedback',
@@ -130,20 +132,42 @@ export const Cafe_staffScalarFieldEnum = {
 export type Cafe_staffScalarFieldEnum = (typeof Cafe_staffScalarFieldEnum)[keyof typeof Cafe_staffScalarFieldEnum]
 
 
+export const Head_officesScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  location: 'location',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Head_officesScalarFieldEnum = (typeof Head_officesScalarFieldEnum)[keyof typeof Head_officesScalarFieldEnum]
+
+
 export const CafesScalarFieldEnum = {
   id: 'id',
   name: 'name',
   location: 'location',
   is_active: 'is_active',
+  head_office_id: 'head_office_id',
   created_at: 'created_at'
 } as const
 
 export type CafesScalarFieldEnum = (typeof CafesScalarFieldEnum)[keyof typeof CafesScalarFieldEnum]
 
 
+export const Cafe_office_assignmentsScalarFieldEnum = {
+  cafe_id: 'cafe_id',
+  head_office_id: 'head_office_id'
+} as const
+
+export type Cafe_office_assignmentsScalarFieldEnum = (typeof Cafe_office_assignmentsScalarFieldEnum)[keyof typeof Cafe_office_assignmentsScalarFieldEnum]
+
+
 export const DepartmentsScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  head_office_id: 'head_office_id',
   created_at: 'created_at'
 } as const
 
@@ -246,6 +270,7 @@ export const Monthly_payment_schedulesScalarFieldEnum = {
   activation_key_hash: 'activation_key_hash',
   activated_at: 'activated_at',
   created_by: 'created_by',
+  head_office_id: 'head_office_id',
   last_processed_month: 'last_processed_month',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -256,6 +281,7 @@ export type Monthly_payment_schedulesScalarFieldEnum = (typeof Monthly_payment_s
 
 export const Monthly_allocation_settingsScalarFieldEnum = {
   id: 'id',
+  head_office_id: 'head_office_id',
   enabled: 'enabled',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -267,6 +293,7 @@ export type Monthly_allocation_settingsScalarFieldEnum = (typeof Monthly_allocat
 export const Monthly_allocation_approvalsScalarFieldEnum = {
   id: 'id',
   month: 'month',
+  head_office_id: 'head_office_id',
   amount: 'amount',
   employee_count: 'employee_count',
   status: 'status',
@@ -384,6 +411,7 @@ export const UsersScalarFieldEnum = {
   phone_number: 'phone_number',
   password_hash: 'password_hash',
   department_id: 'department_id',
+  head_office_id: 'head_office_id',
   is_active: 'is_active',
   created_at: 'created_at',
   updated_at: 'updated_at'

@@ -15,12 +15,12 @@ import {
 } from "../validators/notification.validators.js";
 
 export const listNotifications = asyncHandler(async (req, res) => {
-  const data = await getNotifications(req.user, parsePagination(req.query), req.ip);
+  const data = await getNotifications(req.user, parsePagination(req.query));
   return successResponse(res, data, "Notifications fetched successfully");
 });
 
 export const unreadCount = asyncHandler(async (req, res) => {
-  const count = await getUnreadCount(req.user, req.ip);
+  const count = await getUnreadCount(req.user);
   return successResponse(res, { count }, "Unread notification count fetched successfully");
 });
 

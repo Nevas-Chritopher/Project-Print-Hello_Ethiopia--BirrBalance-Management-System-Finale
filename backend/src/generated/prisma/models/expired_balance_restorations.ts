@@ -264,7 +264,7 @@ export type Expired_balance_restorationsGroupByOutputType = {
   allocation_id: number
   employee_id: number
   department_id: number | null
-  manager_id: number
+  manager_id: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id: number | null
   original_expired_amount: runtime.Decimal
@@ -303,7 +303,7 @@ export type expired_balance_restorationsWhereInput = {
   allocation_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
   employee_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
   department_id?: Prisma.IntNullableFilter<"expired_balance_restorations"> | number | null
-  manager_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
+  manager_id?: Prisma.IntNullableFilter<"expired_balance_restorations"> | number | null
   original_expiration_transaction_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
   reexpiration_transaction_id?: Prisma.IntNullableFilter<"expired_balance_restorations"> | number | null
   original_expired_amount?: Prisma.DecimalFilter<"expired_balance_restorations"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -314,7 +314,7 @@ export type expired_balance_restorationsWhereInput = {
   created_at?: Prisma.DateTimeFilter<"expired_balance_restorations"> | Date | string
   monthly_allocations?: Prisma.XOR<Prisma.Monthly_allocationsScalarRelationFilter, Prisma.monthly_allocationsWhereInput>
   employees?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
-  managers?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  managers?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   departments?: Prisma.XOR<Prisma.DepartmentsNullableScalarRelationFilter, Prisma.departmentsWhereInput> | null
   original_expiration?: Prisma.XOR<Prisma.Balance_transactionsScalarRelationFilter, Prisma.balance_transactionsWhereInput>
   reexpiration?: Prisma.XOR<Prisma.Balance_transactionsNullableScalarRelationFilter, Prisma.balance_transactionsWhereInput> | null
@@ -326,7 +326,7 @@ export type expired_balance_restorationsOrderByWithRelationInput = {
   allocation_id?: Prisma.SortOrder
   employee_id?: Prisma.SortOrder
   department_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  manager_id?: Prisma.SortOrder
+  manager_id?: Prisma.SortOrderInput | Prisma.SortOrder
   original_expiration_transaction_id?: Prisma.SortOrder
   reexpiration_transaction_id?: Prisma.SortOrderInput | Prisma.SortOrder
   original_expired_amount?: Prisma.SortOrder
@@ -354,7 +354,7 @@ export type expired_balance_restorationsWhereUniqueInput = Prisma.AtLeast<{
   allocation_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
   employee_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
   department_id?: Prisma.IntNullableFilter<"expired_balance_restorations"> | number | null
-  manager_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
+  manager_id?: Prisma.IntNullableFilter<"expired_balance_restorations"> | number | null
   original_expired_amount?: Prisma.DecimalFilter<"expired_balance_restorations"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   restored_amount?: Prisma.DecimalFilter<"expired_balance_restorations"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   restored_at?: Prisma.DateTimeFilter<"expired_balance_restorations"> | Date | string
@@ -363,7 +363,7 @@ export type expired_balance_restorationsWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"expired_balance_restorations"> | Date | string
   monthly_allocations?: Prisma.XOR<Prisma.Monthly_allocationsScalarRelationFilter, Prisma.monthly_allocationsWhereInput>
   employees?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
-  managers?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  managers?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   departments?: Prisma.XOR<Prisma.DepartmentsNullableScalarRelationFilter, Prisma.departmentsWhereInput> | null
   original_expiration?: Prisma.XOR<Prisma.Balance_transactionsScalarRelationFilter, Prisma.balance_transactionsWhereInput>
   reexpiration?: Prisma.XOR<Prisma.Balance_transactionsNullableScalarRelationFilter, Prisma.balance_transactionsWhereInput> | null
@@ -375,7 +375,7 @@ export type expired_balance_restorationsOrderByWithAggregationInput = {
   allocation_id?: Prisma.SortOrder
   employee_id?: Prisma.SortOrder
   department_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  manager_id?: Prisma.SortOrder
+  manager_id?: Prisma.SortOrderInput | Prisma.SortOrder
   original_expiration_transaction_id?: Prisma.SortOrder
   reexpiration_transaction_id?: Prisma.SortOrderInput | Prisma.SortOrder
   original_expired_amount?: Prisma.SortOrder
@@ -399,7 +399,7 @@ export type expired_balance_restorationsScalarWhereWithAggregatesInput = {
   allocation_id?: Prisma.IntWithAggregatesFilter<"expired_balance_restorations"> | number
   employee_id?: Prisma.IntWithAggregatesFilter<"expired_balance_restorations"> | number
   department_id?: Prisma.IntNullableWithAggregatesFilter<"expired_balance_restorations"> | number | null
-  manager_id?: Prisma.IntWithAggregatesFilter<"expired_balance_restorations"> | number
+  manager_id?: Prisma.IntNullableWithAggregatesFilter<"expired_balance_restorations"> | number | null
   original_expiration_transaction_id?: Prisma.IntWithAggregatesFilter<"expired_balance_restorations"> | number
   reexpiration_transaction_id?: Prisma.IntNullableWithAggregatesFilter<"expired_balance_restorations"> | number | null
   original_expired_amount?: Prisma.DecimalWithAggregatesFilter<"expired_balance_restorations"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -419,7 +419,7 @@ export type expired_balance_restorationsCreateInput = {
   created_at?: Date | string
   monthly_allocations: Prisma.monthly_allocationsCreateNestedOneWithoutExpired_balance_restorationsInput
   employees: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_employeeInput
-  managers: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
+  managers?: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
   departments?: Prisma.departmentsCreateNestedOneWithoutExpired_balance_restorationsInput
   original_expiration: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_original_expirationInput
   reexpiration?: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_reexpirationInput
@@ -431,7 +431,7 @@ export type expired_balance_restorationsUncheckedCreateInput = {
   allocation_id: number
   employee_id: number
   department_id?: number | null
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -452,7 +452,7 @@ export type expired_balance_restorationsUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly_allocations?: Prisma.monthly_allocationsUpdateOneRequiredWithoutExpired_balance_restorationsNestedInput
   employees?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_employeeNestedInput
-  managers?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_managerNestedInput
+  managers?: Prisma.usersUpdateOneWithoutExpired_balance_restorations_managerNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutExpired_balance_restorationsNestedInput
   original_expiration?: Prisma.balance_transactionsUpdateOneRequiredWithoutExpired_balance_restorations_original_expirationNestedInput
   reexpiration?: Prisma.balance_transactionsUpdateOneWithoutExpired_balance_restorations_reexpirationNestedInput
@@ -464,7 +464,7 @@ export type expired_balance_restorationsUncheckedUpdateInput = {
   allocation_id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_id?: Prisma.IntFieldUpdateOperationsInput | number
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -481,7 +481,7 @@ export type expired_balance_restorationsCreateManyInput = {
   allocation_id: number
   employee_id: number
   department_id?: number | null
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -506,7 +506,7 @@ export type expired_balance_restorationsUncheckedUpdateManyInput = {
   allocation_id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_id?: Prisma.IntFieldUpdateOperationsInput | number
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -861,7 +861,7 @@ export type expired_balance_restorationsCreateWithoutOriginal_expirationInput = 
   created_at?: Date | string
   monthly_allocations: Prisma.monthly_allocationsCreateNestedOneWithoutExpired_balance_restorationsInput
   employees: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_employeeInput
-  managers: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
+  managers?: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
   departments?: Prisma.departmentsCreateNestedOneWithoutExpired_balance_restorationsInput
   reexpiration?: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_reexpirationInput
   transactions?: Prisma.balance_transactionsCreateNestedManyWithoutExpired_balance_restorationsInput
@@ -872,7 +872,7 @@ export type expired_balance_restorationsUncheckedCreateWithoutOriginal_expiratio
   allocation_id: number
   employee_id: number
   department_id?: number | null
-  manager_id: number
+  manager_id?: number | null
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   restored_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -897,7 +897,7 @@ export type expired_balance_restorationsCreateWithoutReexpirationInput = {
   created_at?: Date | string
   monthly_allocations: Prisma.monthly_allocationsCreateNestedOneWithoutExpired_balance_restorationsInput
   employees: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_employeeInput
-  managers: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
+  managers?: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
   departments?: Prisma.departmentsCreateNestedOneWithoutExpired_balance_restorationsInput
   original_expiration: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_original_expirationInput
   transactions?: Prisma.balance_transactionsCreateNestedManyWithoutExpired_balance_restorationsInput
@@ -908,7 +908,7 @@ export type expired_balance_restorationsUncheckedCreateWithoutReexpirationInput 
   allocation_id: number
   employee_id: number
   department_id?: number | null
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   restored_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -933,7 +933,7 @@ export type expired_balance_restorationsCreateWithoutTransactionsInput = {
   created_at?: Date | string
   monthly_allocations: Prisma.monthly_allocationsCreateNestedOneWithoutExpired_balance_restorationsInput
   employees: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_employeeInput
-  managers: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
+  managers?: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
   departments?: Prisma.departmentsCreateNestedOneWithoutExpired_balance_restorationsInput
   original_expiration: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_original_expirationInput
   reexpiration?: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_reexpirationInput
@@ -944,7 +944,7 @@ export type expired_balance_restorationsUncheckedCreateWithoutTransactionsInput 
   allocation_id: number
   employee_id: number
   department_id?: number | null
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -980,7 +980,7 @@ export type expired_balance_restorationsUpdateWithoutOriginal_expirationInput = 
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly_allocations?: Prisma.monthly_allocationsUpdateOneRequiredWithoutExpired_balance_restorationsNestedInput
   employees?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_employeeNestedInput
-  managers?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_managerNestedInput
+  managers?: Prisma.usersUpdateOneWithoutExpired_balance_restorations_managerNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutExpired_balance_restorationsNestedInput
   reexpiration?: Prisma.balance_transactionsUpdateOneWithoutExpired_balance_restorations_reexpirationNestedInput
   transactions?: Prisma.balance_transactionsUpdateManyWithoutExpired_balance_restorationsNestedInput
@@ -991,7 +991,7 @@ export type expired_balance_restorationsUncheckedUpdateWithoutOriginal_expiratio
   allocation_id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_id?: Prisma.IntFieldUpdateOperationsInput | number
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   restored_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1022,7 +1022,7 @@ export type expired_balance_restorationsUpdateWithoutReexpirationInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly_allocations?: Prisma.monthly_allocationsUpdateOneRequiredWithoutExpired_balance_restorationsNestedInput
   employees?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_employeeNestedInput
-  managers?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_managerNestedInput
+  managers?: Prisma.usersUpdateOneWithoutExpired_balance_restorations_managerNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutExpired_balance_restorationsNestedInput
   original_expiration?: Prisma.balance_transactionsUpdateOneRequiredWithoutExpired_balance_restorations_original_expirationNestedInput
   transactions?: Prisma.balance_transactionsUpdateManyWithoutExpired_balance_restorationsNestedInput
@@ -1033,7 +1033,7 @@ export type expired_balance_restorationsUncheckedUpdateWithoutReexpirationInput 
   allocation_id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_id?: Prisma.IntFieldUpdateOperationsInput | number
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   restored_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1064,7 +1064,7 @@ export type expired_balance_restorationsUpdateWithoutTransactionsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly_allocations?: Prisma.monthly_allocationsUpdateOneRequiredWithoutExpired_balance_restorationsNestedInput
   employees?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_employeeNestedInput
-  managers?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_managerNestedInput
+  managers?: Prisma.usersUpdateOneWithoutExpired_balance_restorations_managerNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutExpired_balance_restorationsNestedInput
   original_expiration?: Prisma.balance_transactionsUpdateOneRequiredWithoutExpired_balance_restorations_original_expirationNestedInput
   reexpiration?: Prisma.balance_transactionsUpdateOneWithoutExpired_balance_restorations_reexpirationNestedInput
@@ -1075,7 +1075,7 @@ export type expired_balance_restorationsUncheckedUpdateWithoutTransactionsInput 
   allocation_id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_id?: Prisma.IntFieldUpdateOperationsInput | number
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1095,7 +1095,7 @@ export type expired_balance_restorationsCreateWithoutDepartmentsInput = {
   created_at?: Date | string
   monthly_allocations: Prisma.monthly_allocationsCreateNestedOneWithoutExpired_balance_restorationsInput
   employees: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_employeeInput
-  managers: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
+  managers?: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
   original_expiration: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_original_expirationInput
   reexpiration?: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_reexpirationInput
   transactions?: Prisma.balance_transactionsCreateNestedManyWithoutExpired_balance_restorationsInput
@@ -1105,7 +1105,7 @@ export type expired_balance_restorationsUncheckedCreateWithoutDepartmentsInput =
   id?: number
   allocation_id: number
   employee_id: number
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1151,7 +1151,7 @@ export type expired_balance_restorationsScalarWhereInput = {
   allocation_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
   employee_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
   department_id?: Prisma.IntNullableFilter<"expired_balance_restorations"> | number | null
-  manager_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
+  manager_id?: Prisma.IntNullableFilter<"expired_balance_restorations"> | number | null
   original_expiration_transaction_id?: Prisma.IntFilter<"expired_balance_restorations"> | number
   reexpiration_transaction_id?: Prisma.IntNullableFilter<"expired_balance_restorations"> | number | null
   original_expired_amount?: Prisma.DecimalFilter<"expired_balance_restorations"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1170,7 +1170,7 @@ export type expired_balance_restorationsCreateWithoutMonthly_allocationsInput = 
   status?: string
   created_at?: Date | string
   employees: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_employeeInput
-  managers: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
+  managers?: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
   departments?: Prisma.departmentsCreateNestedOneWithoutExpired_balance_restorationsInput
   original_expiration: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_original_expirationInput
   reexpiration?: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_reexpirationInput
@@ -1181,7 +1181,7 @@ export type expired_balance_restorationsUncheckedCreateWithoutMonthly_allocation
   id?: number
   employee_id: number
   department_id?: number | null
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1227,7 +1227,7 @@ export type expired_balance_restorationsCreateWithoutEmployeesInput = {
   status?: string
   created_at?: Date | string
   monthly_allocations: Prisma.monthly_allocationsCreateNestedOneWithoutExpired_balance_restorationsInput
-  managers: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
+  managers?: Prisma.usersCreateNestedOneWithoutExpired_balance_restorations_managerInput
   departments?: Prisma.departmentsCreateNestedOneWithoutExpired_balance_restorationsInput
   original_expiration: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_original_expirationInput
   reexpiration?: Prisma.balance_transactionsCreateNestedOneWithoutExpired_balance_restorations_reexpirationInput
@@ -1238,7 +1238,7 @@ export type expired_balance_restorationsUncheckedCreateWithoutEmployeesInput = {
   id?: number
   allocation_id: number
   department_id?: number | null
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1337,7 +1337,7 @@ export type expired_balance_restorationsCreateManyDepartmentsInput = {
   id?: number
   allocation_id: number
   employee_id: number
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1357,7 +1357,7 @@ export type expired_balance_restorationsUpdateWithoutDepartmentsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly_allocations?: Prisma.monthly_allocationsUpdateOneRequiredWithoutExpired_balance_restorationsNestedInput
   employees?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_employeeNestedInput
-  managers?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_managerNestedInput
+  managers?: Prisma.usersUpdateOneWithoutExpired_balance_restorations_managerNestedInput
   original_expiration?: Prisma.balance_transactionsUpdateOneRequiredWithoutExpired_balance_restorations_original_expirationNestedInput
   reexpiration?: Prisma.balance_transactionsUpdateOneWithoutExpired_balance_restorations_reexpirationNestedInput
   transactions?: Prisma.balance_transactionsUpdateManyWithoutExpired_balance_restorationsNestedInput
@@ -1367,7 +1367,7 @@ export type expired_balance_restorationsUncheckedUpdateWithoutDepartmentsInput =
   id?: Prisma.IntFieldUpdateOperationsInput | number
   allocation_id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_id?: Prisma.IntFieldUpdateOperationsInput | number
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1383,7 +1383,7 @@ export type expired_balance_restorationsUncheckedUpdateManyWithoutDepartmentsInp
   id?: Prisma.IntFieldUpdateOperationsInput | number
   allocation_id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_id?: Prisma.IntFieldUpdateOperationsInput | number
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1398,7 +1398,7 @@ export type expired_balance_restorationsCreateManyMonthly_allocationsInput = {
   id?: number
   employee_id: number
   department_id?: number | null
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1417,7 +1417,7 @@ export type expired_balance_restorationsUpdateWithoutMonthly_allocationsInput = 
   status?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_employeeNestedInput
-  managers?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_managerNestedInput
+  managers?: Prisma.usersUpdateOneWithoutExpired_balance_restorations_managerNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutExpired_balance_restorationsNestedInput
   original_expiration?: Prisma.balance_transactionsUpdateOneRequiredWithoutExpired_balance_restorations_original_expirationNestedInput
   reexpiration?: Prisma.balance_transactionsUpdateOneWithoutExpired_balance_restorations_reexpirationNestedInput
@@ -1428,7 +1428,7 @@ export type expired_balance_restorationsUncheckedUpdateWithoutMonthly_allocation
   id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_id?: Prisma.IntFieldUpdateOperationsInput | number
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1444,7 +1444,7 @@ export type expired_balance_restorationsUncheckedUpdateManyWithoutMonthly_alloca
   id?: Prisma.IntFieldUpdateOperationsInput | number
   employee_id?: Prisma.IntFieldUpdateOperationsInput | number
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1459,7 +1459,7 @@ export type expired_balance_restorationsCreateManyEmployeesInput = {
   id?: number
   allocation_id: number
   department_id?: number | null
-  manager_id: number
+  manager_id?: number | null
   original_expiration_transaction_id: number
   reexpiration_transaction_id?: number | null
   original_expired_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1493,7 +1493,7 @@ export type expired_balance_restorationsUpdateWithoutEmployeesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   monthly_allocations?: Prisma.monthly_allocationsUpdateOneRequiredWithoutExpired_balance_restorationsNestedInput
-  managers?: Prisma.usersUpdateOneRequiredWithoutExpired_balance_restorations_managerNestedInput
+  managers?: Prisma.usersUpdateOneWithoutExpired_balance_restorations_managerNestedInput
   departments?: Prisma.departmentsUpdateOneWithoutExpired_balance_restorationsNestedInput
   original_expiration?: Prisma.balance_transactionsUpdateOneRequiredWithoutExpired_balance_restorations_original_expirationNestedInput
   reexpiration?: Prisma.balance_transactionsUpdateOneWithoutExpired_balance_restorations_reexpirationNestedInput
@@ -1504,7 +1504,7 @@ export type expired_balance_restorationsUncheckedUpdateWithoutEmployeesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   allocation_id?: Prisma.IntFieldUpdateOperationsInput | number
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1520,7 +1520,7 @@ export type expired_balance_restorationsUncheckedUpdateManyWithoutEmployeesInput
   id?: Prisma.IntFieldUpdateOperationsInput | number
   allocation_id?: Prisma.IntFieldUpdateOperationsInput | number
   department_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  manager_id?: Prisma.IntFieldUpdateOperationsInput | number
+  manager_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expiration_transaction_id?: Prisma.IntFieldUpdateOperationsInput | number
   reexpiration_transaction_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   original_expired_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1624,7 +1624,7 @@ export type expired_balance_restorationsSelect<ExtArgs extends runtime.Types.Ext
   created_at?: boolean
   monthly_allocations?: boolean | Prisma.monthly_allocationsDefaultArgs<ExtArgs>
   employees?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  managers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  managers?: boolean | Prisma.expired_balance_restorations$managersArgs<ExtArgs>
   departments?: boolean | Prisma.expired_balance_restorations$departmentsArgs<ExtArgs>
   original_expiration?: boolean | Prisma.balance_transactionsDefaultArgs<ExtArgs>
   reexpiration?: boolean | Prisma.expired_balance_restorations$reexpirationArgs<ExtArgs>
@@ -1648,7 +1648,7 @@ export type expired_balance_restorationsSelectCreateManyAndReturn<ExtArgs extend
   created_at?: boolean
   monthly_allocations?: boolean | Prisma.monthly_allocationsDefaultArgs<ExtArgs>
   employees?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  managers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  managers?: boolean | Prisma.expired_balance_restorations$managersArgs<ExtArgs>
   departments?: boolean | Prisma.expired_balance_restorations$departmentsArgs<ExtArgs>
   original_expiration?: boolean | Prisma.balance_transactionsDefaultArgs<ExtArgs>
   reexpiration?: boolean | Prisma.expired_balance_restorations$reexpirationArgs<ExtArgs>
@@ -1670,7 +1670,7 @@ export type expired_balance_restorationsSelectUpdateManyAndReturn<ExtArgs extend
   created_at?: boolean
   monthly_allocations?: boolean | Prisma.monthly_allocationsDefaultArgs<ExtArgs>
   employees?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  managers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  managers?: boolean | Prisma.expired_balance_restorations$managersArgs<ExtArgs>
   departments?: boolean | Prisma.expired_balance_restorations$departmentsArgs<ExtArgs>
   original_expiration?: boolean | Prisma.balance_transactionsDefaultArgs<ExtArgs>
   reexpiration?: boolean | Prisma.expired_balance_restorations$reexpirationArgs<ExtArgs>
@@ -1696,7 +1696,7 @@ export type expired_balance_restorationsOmit<ExtArgs extends runtime.Types.Exten
 export type expired_balance_restorationsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   monthly_allocations?: boolean | Prisma.monthly_allocationsDefaultArgs<ExtArgs>
   employees?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  managers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  managers?: boolean | Prisma.expired_balance_restorations$managersArgs<ExtArgs>
   departments?: boolean | Prisma.expired_balance_restorations$departmentsArgs<ExtArgs>
   original_expiration?: boolean | Prisma.balance_transactionsDefaultArgs<ExtArgs>
   reexpiration?: boolean | Prisma.expired_balance_restorations$reexpirationArgs<ExtArgs>
@@ -1706,7 +1706,7 @@ export type expired_balance_restorationsInclude<ExtArgs extends runtime.Types.Ex
 export type expired_balance_restorationsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   monthly_allocations?: boolean | Prisma.monthly_allocationsDefaultArgs<ExtArgs>
   employees?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  managers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  managers?: boolean | Prisma.expired_balance_restorations$managersArgs<ExtArgs>
   departments?: boolean | Prisma.expired_balance_restorations$departmentsArgs<ExtArgs>
   original_expiration?: boolean | Prisma.balance_transactionsDefaultArgs<ExtArgs>
   reexpiration?: boolean | Prisma.expired_balance_restorations$reexpirationArgs<ExtArgs>
@@ -1714,7 +1714,7 @@ export type expired_balance_restorationsIncludeCreateManyAndReturn<ExtArgs exten
 export type expired_balance_restorationsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   monthly_allocations?: boolean | Prisma.monthly_allocationsDefaultArgs<ExtArgs>
   employees?: boolean | Prisma.usersDefaultArgs<ExtArgs>
-  managers?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  managers?: boolean | Prisma.expired_balance_restorations$managersArgs<ExtArgs>
   departments?: boolean | Prisma.expired_balance_restorations$departmentsArgs<ExtArgs>
   original_expiration?: boolean | Prisma.balance_transactionsDefaultArgs<ExtArgs>
   reexpiration?: boolean | Prisma.expired_balance_restorations$reexpirationArgs<ExtArgs>
@@ -1725,7 +1725,7 @@ export type $expired_balance_restorationsPayload<ExtArgs extends runtime.Types.E
   objects: {
     monthly_allocations: Prisma.$monthly_allocationsPayload<ExtArgs>
     employees: Prisma.$usersPayload<ExtArgs>
-    managers: Prisma.$usersPayload<ExtArgs>
+    managers: Prisma.$usersPayload<ExtArgs> | null
     departments: Prisma.$departmentsPayload<ExtArgs> | null
     original_expiration: Prisma.$balance_transactionsPayload<ExtArgs>
     reexpiration: Prisma.$balance_transactionsPayload<ExtArgs> | null
@@ -1736,7 +1736,7 @@ export type $expired_balance_restorationsPayload<ExtArgs extends runtime.Types.E
     allocation_id: number
     employee_id: number
     department_id: number | null
-    manager_id: number
+    manager_id: number | null
     original_expiration_transaction_id: number
     reexpiration_transaction_id: number | null
     original_expired_amount: runtime.Decimal
@@ -2141,7 +2141,7 @@ export interface Prisma__expired_balance_restorationsClient<T, Null = never, Ext
   readonly [Symbol.toStringTag]: "PrismaPromise"
   monthly_allocations<T extends Prisma.monthly_allocationsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.monthly_allocationsDefaultArgs<ExtArgs>>): Prisma.Prisma__monthly_allocationsClient<runtime.Types.Result.GetResult<Prisma.$monthly_allocationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   employees<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  managers<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  managers<T extends Prisma.expired_balance_restorations$managersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.expired_balance_restorations$managersArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   departments<T extends Prisma.expired_balance_restorations$departmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.expired_balance_restorations$departmentsArgs<ExtArgs>>): Prisma.Prisma__departmentsClient<runtime.Types.Result.GetResult<Prisma.$departmentsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   original_expiration<T extends Prisma.balance_transactionsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.balance_transactionsDefaultArgs<ExtArgs>>): Prisma.Prisma__balance_transactionsClient<runtime.Types.Result.GetResult<Prisma.$balance_transactionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   reexpiration<T extends Prisma.expired_balance_restorations$reexpirationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.expired_balance_restorations$reexpirationArgs<ExtArgs>>): Prisma.Prisma__balance_transactionsClient<runtime.Types.Result.GetResult<Prisma.$balance_transactionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2586,6 +2586,25 @@ export type expired_balance_restorationsDeleteManyArgs<ExtArgs extends runtime.T
    * Limit how many expired_balance_restorations to delete.
    */
   limit?: number
+}
+
+/**
+ * expired_balance_restorations.managers
+ */
+export type expired_balance_restorations$managersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
 }
 
 /**

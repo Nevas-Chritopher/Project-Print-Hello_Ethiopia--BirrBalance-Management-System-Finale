@@ -27,6 +27,17 @@ export const login = asyncHandler(async (req, res) => {
   const user = await prisma.users.findFirst({
     where: { employee_external_id: { equals: normalizedEmployeeId, mode: 'insensitive' } },
     include: {
+      head_office: true,
+      cafe_staff: {
+        include: {
+          cafes: {
+            include: {
+              head_office: true,
+              office_assignments: { include: { head_offices: true } },
+            },
+          },
+        },
+      },
       user_roles: {
         include: { roles: true },
       },
@@ -60,6 +71,19 @@ export const login = asyncHandler(async (req, res) => {
   }
 
   const roles = user.user_roles.map((ur) => ur.roles.name);
+  if (user.head_office_id && !user.head_office?.is_active) {
+    throw new AppError("Your office is disabled. Contact the super administrator", 403);
+  }
+  if (roles.includes("cafe_manager")) {
+    const cafe = user.cafe_staff?.cafes;
+    const assignedOffices = [
+      ...(cafe?.head_office ? [cafe.head_office] : []),
+      ...(cafe?.office_assignments ?? []).map((assignment) => assignment.head_offices),
+    ];
+    if (!cafe?.is_active || !assignedOffices.some((office) => office.is_active)) {
+      throw new AppError("Your cafe has no active office assignment", 403);
+    }
+  }
 
   const token = generateToken({
     id: user.id,
@@ -91,7 +115,9 @@ export const login = asyncHandler(async (req, res) => {
     );
   });
 
-  const role = roles.includes("company_manager")
+  const role = roles.includes("super_admin")
+    ? "super_admin"
+    : roles.includes("company_manager")
     ? "company_manager"
     : roles.includes("cafe_manager")
       ? "cafe_manager"
@@ -107,10 +133,13 @@ export const login = asyncHandler(async (req, res) => {
       user: {
         id: user.id,
         fullname: user.fullname,
+        email: user.email,
+        phone_number: user.phone_number,
         employee_external_id: user.employee_external_id,
         roles,
         role,
         cafe_id: user.cafe_staff?.cafe_id ?? null,
+        head_office_id: user.head_office_id ?? null,
       },
     },
     "Login successful",

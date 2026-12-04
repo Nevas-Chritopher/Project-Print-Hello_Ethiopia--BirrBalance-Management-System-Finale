@@ -28,6 +28,7 @@ export type AggregateMonthly_allocation_approvals = {
 
 export type Monthly_allocation_approvalsAvgAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
   amount: runtime.Decimal | null
   employee_count: number | null
   allocated_count: number | null
@@ -38,6 +39,7 @@ export type Monthly_allocation_approvalsAvgAggregateOutputType = {
 
 export type Monthly_allocation_approvalsSumAggregateOutputType = {
   id: number | null
+  head_office_id: number | null
   amount: runtime.Decimal | null
   employee_count: number | null
   allocated_count: number | null
@@ -49,6 +51,7 @@ export type Monthly_allocation_approvalsSumAggregateOutputType = {
 export type Monthly_allocation_approvalsMinAggregateOutputType = {
   id: number | null
   month: string | null
+  head_office_id: number | null
   amount: runtime.Decimal | null
   employee_count: number | null
   status: string | null
@@ -63,6 +66,7 @@ export type Monthly_allocation_approvalsMinAggregateOutputType = {
 export type Monthly_allocation_approvalsMaxAggregateOutputType = {
   id: number | null
   month: string | null
+  head_office_id: number | null
   amount: runtime.Decimal | null
   employee_count: number | null
   status: string | null
@@ -77,6 +81,7 @@ export type Monthly_allocation_approvalsMaxAggregateOutputType = {
 export type Monthly_allocation_approvalsCountAggregateOutputType = {
   id: number
   month: number
+  head_office_id: number
   amount: number
   employee_count: number
   status: number
@@ -92,6 +97,7 @@ export type Monthly_allocation_approvalsCountAggregateOutputType = {
 
 export type Monthly_allocation_approvalsAvgAggregateInputType = {
   id?: true
+  head_office_id?: true
   amount?: true
   employee_count?: true
   allocated_count?: true
@@ -102,6 +108,7 @@ export type Monthly_allocation_approvalsAvgAggregateInputType = {
 
 export type Monthly_allocation_approvalsSumAggregateInputType = {
   id?: true
+  head_office_id?: true
   amount?: true
   employee_count?: true
   allocated_count?: true
@@ -113,6 +120,7 @@ export type Monthly_allocation_approvalsSumAggregateInputType = {
 export type Monthly_allocation_approvalsMinAggregateInputType = {
   id?: true
   month?: true
+  head_office_id?: true
   amount?: true
   employee_count?: true
   status?: true
@@ -127,6 +135,7 @@ export type Monthly_allocation_approvalsMinAggregateInputType = {
 export type Monthly_allocation_approvalsMaxAggregateInputType = {
   id?: true
   month?: true
+  head_office_id?: true
   amount?: true
   employee_count?: true
   status?: true
@@ -141,6 +150,7 @@ export type Monthly_allocation_approvalsMaxAggregateInputType = {
 export type Monthly_allocation_approvalsCountAggregateInputType = {
   id?: true
   month?: true
+  head_office_id?: true
   amount?: true
   employee_count?: true
   status?: true
@@ -242,6 +252,7 @@ export type monthly_allocation_approvalsGroupByArgs<ExtArgs extends runtime.Type
 export type Monthly_allocation_approvalsGroupByOutputType = {
   id: number
   month: string
+  head_office_id: number | null
   amount: runtime.Decimal
   employee_count: number
   status: string
@@ -279,6 +290,7 @@ export type monthly_allocation_approvalsWhereInput = {
   NOT?: Prisma.monthly_allocation_approvalsWhereInput | Prisma.monthly_allocation_approvalsWhereInput[]
   id?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
   month?: Prisma.StringFilter<"monthly_allocation_approvals"> | string
+  head_office_id?: Prisma.IntNullableFilter<"monthly_allocation_approvals"> | number | null
   amount?: Prisma.DecimalFilter<"monthly_allocation_approvals"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
   status?: Prisma.StringFilter<"monthly_allocation_approvals"> | string
@@ -290,11 +302,13 @@ export type monthly_allocation_approvalsWhereInput = {
   approved_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_approvals"> | Date | string | null
   users_monthly_allocation_approvals_submitted_byTousers?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   users_monthly_allocation_approvals_approved_byTousers?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
 }
 
 export type monthly_allocation_approvalsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   month?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   employee_count?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -306,14 +320,17 @@ export type monthly_allocation_approvalsOrderByWithRelationInput = {
   approved_at?: Prisma.SortOrderInput | Prisma.SortOrder
   users_monthly_allocation_approvals_submitted_byTousers?: Prisma.usersOrderByWithRelationInput
   users_monthly_allocation_approvals_approved_byTousers?: Prisma.usersOrderByWithRelationInput
+  head_office?: Prisma.head_officesOrderByWithRelationInput
 }
 
 export type monthly_allocation_approvalsWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  month?: string
+  head_office_id_month?: Prisma.monthly_allocation_approvalsHead_office_idMonthCompoundUniqueInput
   AND?: Prisma.monthly_allocation_approvalsWhereInput | Prisma.monthly_allocation_approvalsWhereInput[]
   OR?: Prisma.monthly_allocation_approvalsWhereInput[]
   NOT?: Prisma.monthly_allocation_approvalsWhereInput | Prisma.monthly_allocation_approvalsWhereInput[]
+  month?: Prisma.StringFilter<"monthly_allocation_approvals"> | string
+  head_office_id?: Prisma.IntNullableFilter<"monthly_allocation_approvals"> | number | null
   amount?: Prisma.DecimalFilter<"monthly_allocation_approvals"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
   status?: Prisma.StringFilter<"monthly_allocation_approvals"> | string
@@ -325,11 +342,13 @@ export type monthly_allocation_approvalsWhereUniqueInput = Prisma.AtLeast<{
   approved_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_approvals"> | Date | string | null
   users_monthly_allocation_approvals_submitted_byTousers?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   users_monthly_allocation_approvals_approved_byTousers?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
-}, "id" | "month">
+  head_office?: Prisma.XOR<Prisma.Head_officesNullableScalarRelationFilter, Prisma.head_officesWhereInput> | null
+}, "id" | "head_office_id_month">
 
 export type monthly_allocation_approvalsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   month?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   employee_count?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -352,6 +371,7 @@ export type monthly_allocation_approvalsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.monthly_allocation_approvalsScalarWhereWithAggregatesInput | Prisma.monthly_allocation_approvalsScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"monthly_allocation_approvals"> | number
   month?: Prisma.StringWithAggregatesFilter<"monthly_allocation_approvals"> | string
+  head_office_id?: Prisma.IntNullableWithAggregatesFilter<"monthly_allocation_approvals"> | number | null
   amount?: Prisma.DecimalWithAggregatesFilter<"monthly_allocation_approvals"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count?: Prisma.IntWithAggregatesFilter<"monthly_allocation_approvals"> | number
   status?: Prisma.StringWithAggregatesFilter<"monthly_allocation_approvals"> | string
@@ -374,11 +394,13 @@ export type monthly_allocation_approvalsCreateInput = {
   approved_at?: Date | string | null
   users_monthly_allocation_approvals_submitted_byTousers?: Prisma.usersCreateNestedOneWithoutMonthly_allocation_approvals_submittedInput
   users_monthly_allocation_approvals_approved_byTousers?: Prisma.usersCreateNestedOneWithoutMonthly_allocation_approvals_approvedInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutMonthly_allocation_approvalsInput
 }
 
 export type monthly_allocation_approvalsUncheckedCreateInput = {
   id?: number
   month: string
+  head_office_id?: number | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count: number
   status?: string
@@ -401,11 +423,13 @@ export type monthly_allocation_approvalsUpdateInput = {
   approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users_monthly_allocation_approvals_submitted_byTousers?: Prisma.usersUpdateOneWithoutMonthly_allocation_approvals_submittedNestedInput
   users_monthly_allocation_approvals_approved_byTousers?: Prisma.usersUpdateOneWithoutMonthly_allocation_approvals_approvedNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutMonthly_allocation_approvalsNestedInput
 }
 
 export type monthly_allocation_approvalsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   month?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -420,6 +444,7 @@ export type monthly_allocation_approvalsUncheckedUpdateInput = {
 export type monthly_allocation_approvalsCreateManyInput = {
   id?: number
   month: string
+  head_office_id?: number | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count: number
   status?: string
@@ -445,6 +470,7 @@ export type monthly_allocation_approvalsUpdateManyMutationInput = {
 export type monthly_allocation_approvalsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   month?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -456,9 +482,25 @@ export type monthly_allocation_approvalsUncheckedUpdateManyInput = {
   approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
+export type Monthly_allocation_approvalsListRelationFilter = {
+  every?: Prisma.monthly_allocation_approvalsWhereInput
+  some?: Prisma.monthly_allocation_approvalsWhereInput
+  none?: Prisma.monthly_allocation_approvalsWhereInput
+}
+
+export type monthly_allocation_approvalsOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type monthly_allocation_approvalsHead_office_idMonthCompoundUniqueInput = {
+  head_office_id: number
+  month: string
+}
+
 export type monthly_allocation_approvalsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   month?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   employee_count?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -472,6 +514,7 @@ export type monthly_allocation_approvalsCountOrderByAggregateInput = {
 
 export type monthly_allocation_approvalsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   employee_count?: Prisma.SortOrder
   allocated_count?: Prisma.SortOrder
@@ -483,6 +526,7 @@ export type monthly_allocation_approvalsAvgOrderByAggregateInput = {
 export type monthly_allocation_approvalsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   month?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   employee_count?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -497,6 +541,7 @@ export type monthly_allocation_approvalsMaxOrderByAggregateInput = {
 export type monthly_allocation_approvalsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   month?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   employee_count?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -510,6 +555,7 @@ export type monthly_allocation_approvalsMinOrderByAggregateInput = {
 
 export type monthly_allocation_approvalsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  head_office_id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   employee_count?: Prisma.SortOrder
   allocated_count?: Prisma.SortOrder
@@ -518,14 +564,46 @@ export type monthly_allocation_approvalsSumOrderByAggregateInput = {
   approved_by?: Prisma.SortOrder
 }
 
-export type Monthly_allocation_approvalsListRelationFilter = {
-  every?: Prisma.monthly_allocation_approvalsWhereInput
-  some?: Prisma.monthly_allocation_approvalsWhereInput
-  none?: Prisma.monthly_allocation_approvalsWhereInput
+export type monthly_allocation_approvalsCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput, Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput[] | Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_allocation_approvalsCreateOrConnectWithoutHead_officeInput | Prisma.monthly_allocation_approvalsCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_allocation_approvalsCreateManyHead_officeInputEnvelope
+  connect?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
 }
 
-export type monthly_allocation_approvalsOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type monthly_allocation_approvalsUncheckedCreateNestedManyWithoutHead_officeInput = {
+  create?: Prisma.XOR<Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput, Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput[] | Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_allocation_approvalsCreateOrConnectWithoutHead_officeInput | Prisma.monthly_allocation_approvalsCreateOrConnectWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_allocation_approvalsCreateManyHead_officeInputEnvelope
+  connect?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
+}
+
+export type monthly_allocation_approvalsUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput, Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput[] | Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_allocation_approvalsCreateOrConnectWithoutHead_officeInput | Prisma.monthly_allocation_approvalsCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.monthly_allocation_approvalsUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_allocation_approvalsUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_allocation_approvalsCreateManyHead_officeInputEnvelope
+  set?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
+  disconnect?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
+  delete?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
+  connect?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
+  update?: Prisma.monthly_allocation_approvalsUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_allocation_approvalsUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.monthly_allocation_approvalsUpdateManyWithWhereWithoutHead_officeInput | Prisma.monthly_allocation_approvalsUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.monthly_allocation_approvalsScalarWhereInput | Prisma.monthly_allocation_approvalsScalarWhereInput[]
+}
+
+export type monthly_allocation_approvalsUncheckedUpdateManyWithoutHead_officeNestedInput = {
+  create?: Prisma.XOR<Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput, Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput> | Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput[] | Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput[]
+  connectOrCreate?: Prisma.monthly_allocation_approvalsCreateOrConnectWithoutHead_officeInput | Prisma.monthly_allocation_approvalsCreateOrConnectWithoutHead_officeInput[]
+  upsert?: Prisma.monthly_allocation_approvalsUpsertWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_allocation_approvalsUpsertWithWhereUniqueWithoutHead_officeInput[]
+  createMany?: Prisma.monthly_allocation_approvalsCreateManyHead_officeInputEnvelope
+  set?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
+  disconnect?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
+  delete?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
+  connect?: Prisma.monthly_allocation_approvalsWhereUniqueInput | Prisma.monthly_allocation_approvalsWhereUniqueInput[]
+  update?: Prisma.monthly_allocation_approvalsUpdateWithWhereUniqueWithoutHead_officeInput | Prisma.monthly_allocation_approvalsUpdateWithWhereUniqueWithoutHead_officeInput[]
+  updateMany?: Prisma.monthly_allocation_approvalsUpdateManyWithWhereWithoutHead_officeInput | Prisma.monthly_allocation_approvalsUpdateManyWithWhereWithoutHead_officeInput[]
+  deleteMany?: Prisma.monthly_allocation_approvalsScalarWhereInput | Prisma.monthly_allocation_approvalsScalarWhereInput[]
 }
 
 export type monthly_allocation_approvalsCreateNestedManyWithoutUsers_monthly_allocation_approvals_submitted_byTousersInput = {
@@ -612,6 +690,77 @@ export type monthly_allocation_approvalsUncheckedUpdateManyWithoutUsers_monthly_
   deleteMany?: Prisma.monthly_allocation_approvalsScalarWhereInput | Prisma.monthly_allocation_approvalsScalarWhereInput[]
 }
 
+export type monthly_allocation_approvalsCreateWithoutHead_officeInput = {
+  month: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  employee_count: number
+  status?: string
+  allocated_count?: number
+  skipped_count?: number
+  created_at?: Date | string | null
+  approved_at?: Date | string | null
+  users_monthly_allocation_approvals_submitted_byTousers?: Prisma.usersCreateNestedOneWithoutMonthly_allocation_approvals_submittedInput
+  users_monthly_allocation_approvals_approved_byTousers?: Prisma.usersCreateNestedOneWithoutMonthly_allocation_approvals_approvedInput
+}
+
+export type monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput = {
+  id?: number
+  month: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  employee_count: number
+  status?: string
+  allocated_count?: number
+  skipped_count?: number
+  submitted_by?: number | null
+  approved_by?: number | null
+  created_at?: Date | string | null
+  approved_at?: Date | string | null
+}
+
+export type monthly_allocation_approvalsCreateOrConnectWithoutHead_officeInput = {
+  where: Prisma.monthly_allocation_approvalsWhereUniqueInput
+  create: Prisma.XOR<Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput, Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput>
+}
+
+export type monthly_allocation_approvalsCreateManyHead_officeInputEnvelope = {
+  data: Prisma.monthly_allocation_approvalsCreateManyHead_officeInput | Prisma.monthly_allocation_approvalsCreateManyHead_officeInput[]
+  skipDuplicates?: boolean
+}
+
+export type monthly_allocation_approvalsUpsertWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.monthly_allocation_approvalsWhereUniqueInput
+  update: Prisma.XOR<Prisma.monthly_allocation_approvalsUpdateWithoutHead_officeInput, Prisma.monthly_allocation_approvalsUncheckedUpdateWithoutHead_officeInput>
+  create: Prisma.XOR<Prisma.monthly_allocation_approvalsCreateWithoutHead_officeInput, Prisma.monthly_allocation_approvalsUncheckedCreateWithoutHead_officeInput>
+}
+
+export type monthly_allocation_approvalsUpdateWithWhereUniqueWithoutHead_officeInput = {
+  where: Prisma.monthly_allocation_approvalsWhereUniqueInput
+  data: Prisma.XOR<Prisma.monthly_allocation_approvalsUpdateWithoutHead_officeInput, Prisma.monthly_allocation_approvalsUncheckedUpdateWithoutHead_officeInput>
+}
+
+export type monthly_allocation_approvalsUpdateManyWithWhereWithoutHead_officeInput = {
+  where: Prisma.monthly_allocation_approvalsScalarWhereInput
+  data: Prisma.XOR<Prisma.monthly_allocation_approvalsUpdateManyMutationInput, Prisma.monthly_allocation_approvalsUncheckedUpdateManyWithoutHead_officeInput>
+}
+
+export type monthly_allocation_approvalsScalarWhereInput = {
+  AND?: Prisma.monthly_allocation_approvalsScalarWhereInput | Prisma.monthly_allocation_approvalsScalarWhereInput[]
+  OR?: Prisma.monthly_allocation_approvalsScalarWhereInput[]
+  NOT?: Prisma.monthly_allocation_approvalsScalarWhereInput | Prisma.monthly_allocation_approvalsScalarWhereInput[]
+  id?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
+  month?: Prisma.StringFilter<"monthly_allocation_approvals"> | string
+  head_office_id?: Prisma.IntNullableFilter<"monthly_allocation_approvals"> | number | null
+  amount?: Prisma.DecimalFilter<"monthly_allocation_approvals"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  employee_count?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
+  status?: Prisma.StringFilter<"monthly_allocation_approvals"> | string
+  allocated_count?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
+  skipped_count?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
+  submitted_by?: Prisma.IntNullableFilter<"monthly_allocation_approvals"> | number | null
+  approved_by?: Prisma.IntNullableFilter<"monthly_allocation_approvals"> | number | null
+  created_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_approvals"> | Date | string | null
+  approved_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_approvals"> | Date | string | null
+}
+
 export type monthly_allocation_approvalsCreateWithoutUsers_monthly_allocation_approvals_submitted_byTousersInput = {
   month: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -622,11 +771,13 @@ export type monthly_allocation_approvalsCreateWithoutUsers_monthly_allocation_ap
   created_at?: Date | string | null
   approved_at?: Date | string | null
   users_monthly_allocation_approvals_approved_byTousers?: Prisma.usersCreateNestedOneWithoutMonthly_allocation_approvals_approvedInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutMonthly_allocation_approvalsInput
 }
 
 export type monthly_allocation_approvalsUncheckedCreateWithoutUsers_monthly_allocation_approvals_submitted_byTousersInput = {
   id?: number
   month: string
+  head_office_id?: number | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count: number
   status?: string
@@ -657,11 +808,13 @@ export type monthly_allocation_approvalsCreateWithoutUsers_monthly_allocation_ap
   created_at?: Date | string | null
   approved_at?: Date | string | null
   users_monthly_allocation_approvals_submitted_byTousers?: Prisma.usersCreateNestedOneWithoutMonthly_allocation_approvals_submittedInput
+  head_office?: Prisma.head_officesCreateNestedOneWithoutMonthly_allocation_approvalsInput
 }
 
 export type monthly_allocation_approvalsUncheckedCreateWithoutUsers_monthly_allocation_approvals_approved_byTousersInput = {
   id?: number
   month: string
+  head_office_id?: number | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count: number
   status?: string
@@ -698,23 +851,6 @@ export type monthly_allocation_approvalsUpdateManyWithWhereWithoutUsers_monthly_
   data: Prisma.XOR<Prisma.monthly_allocation_approvalsUpdateManyMutationInput, Prisma.monthly_allocation_approvalsUncheckedUpdateManyWithoutUsers_monthly_allocation_approvals_submitted_byTousersInput>
 }
 
-export type monthly_allocation_approvalsScalarWhereInput = {
-  AND?: Prisma.monthly_allocation_approvalsScalarWhereInput | Prisma.monthly_allocation_approvalsScalarWhereInput[]
-  OR?: Prisma.monthly_allocation_approvalsScalarWhereInput[]
-  NOT?: Prisma.monthly_allocation_approvalsScalarWhereInput | Prisma.monthly_allocation_approvalsScalarWhereInput[]
-  id?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
-  month?: Prisma.StringFilter<"monthly_allocation_approvals"> | string
-  amount?: Prisma.DecimalFilter<"monthly_allocation_approvals"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  employee_count?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
-  status?: Prisma.StringFilter<"monthly_allocation_approvals"> | string
-  allocated_count?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
-  skipped_count?: Prisma.IntFilter<"monthly_allocation_approvals"> | number
-  submitted_by?: Prisma.IntNullableFilter<"monthly_allocation_approvals"> | number | null
-  approved_by?: Prisma.IntNullableFilter<"monthly_allocation_approvals"> | number | null
-  created_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_approvals"> | Date | string | null
-  approved_at?: Prisma.DateTimeNullableFilter<"monthly_allocation_approvals"> | Date | string | null
-}
-
 export type monthly_allocation_approvalsUpsertWithWhereUniqueWithoutUsers_monthly_allocation_approvals_approved_byTousersInput = {
   where: Prisma.monthly_allocation_approvalsWhereUniqueInput
   update: Prisma.XOR<Prisma.monthly_allocation_approvalsUpdateWithoutUsers_monthly_allocation_approvals_approved_byTousersInput, Prisma.monthly_allocation_approvalsUncheckedUpdateWithoutUsers_monthly_allocation_approvals_approved_byTousersInput>
@@ -731,9 +867,65 @@ export type monthly_allocation_approvalsUpdateManyWithWhereWithoutUsers_monthly_
   data: Prisma.XOR<Prisma.monthly_allocation_approvalsUpdateManyMutationInput, Prisma.monthly_allocation_approvalsUncheckedUpdateManyWithoutUsers_monthly_allocation_approvals_approved_byTousersInput>
 }
 
+export type monthly_allocation_approvalsCreateManyHead_officeInput = {
+  id?: number
+  month: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  employee_count: number
+  status?: string
+  allocated_count?: number
+  skipped_count?: number
+  submitted_by?: number | null
+  approved_by?: number | null
+  created_at?: Date | string | null
+  approved_at?: Date | string | null
+}
+
+export type monthly_allocation_approvalsUpdateWithoutHead_officeInput = {
+  month?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  employee_count?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  allocated_count?: Prisma.IntFieldUpdateOperationsInput | number
+  skipped_count?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  users_monthly_allocation_approvals_submitted_byTousers?: Prisma.usersUpdateOneWithoutMonthly_allocation_approvals_submittedNestedInput
+  users_monthly_allocation_approvals_approved_byTousers?: Prisma.usersUpdateOneWithoutMonthly_allocation_approvals_approvedNestedInput
+}
+
+export type monthly_allocation_approvalsUncheckedUpdateWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  month?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  employee_count?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  allocated_count?: Prisma.IntFieldUpdateOperationsInput | number
+  skipped_count?: Prisma.IntFieldUpdateOperationsInput | number
+  submitted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  approved_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type monthly_allocation_approvalsUncheckedUpdateManyWithoutHead_officeInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  month?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  employee_count?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  allocated_count?: Prisma.IntFieldUpdateOperationsInput | number
+  skipped_count?: Prisma.IntFieldUpdateOperationsInput | number
+  submitted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  approved_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 export type monthly_allocation_approvalsCreateManyUsers_monthly_allocation_approvals_submitted_byTousersInput = {
   id?: number
   month: string
+  head_office_id?: number | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count: number
   status?: string
@@ -747,6 +939,7 @@ export type monthly_allocation_approvalsCreateManyUsers_monthly_allocation_appro
 export type monthly_allocation_approvalsCreateManyUsers_monthly_allocation_approvals_approved_byTousersInput = {
   id?: number
   month: string
+  head_office_id?: number | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count: number
   status?: string
@@ -767,11 +960,13 @@ export type monthly_allocation_approvalsUpdateWithoutUsers_monthly_allocation_ap
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users_monthly_allocation_approvals_approved_byTousers?: Prisma.usersUpdateOneWithoutMonthly_allocation_approvals_approvedNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutMonthly_allocation_approvalsNestedInput
 }
 
 export type monthly_allocation_approvalsUncheckedUpdateWithoutUsers_monthly_allocation_approvals_submitted_byTousersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   month?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -785,6 +980,7 @@ export type monthly_allocation_approvalsUncheckedUpdateWithoutUsers_monthly_allo
 export type monthly_allocation_approvalsUncheckedUpdateManyWithoutUsers_monthly_allocation_approvals_submitted_byTousersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   month?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -805,11 +1001,13 @@ export type monthly_allocation_approvalsUpdateWithoutUsers_monthly_allocation_ap
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approved_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users_monthly_allocation_approvals_submitted_byTousers?: Prisma.usersUpdateOneWithoutMonthly_allocation_approvals_submittedNestedInput
+  head_office?: Prisma.head_officesUpdateOneWithoutMonthly_allocation_approvalsNestedInput
 }
 
 export type monthly_allocation_approvalsUncheckedUpdateWithoutUsers_monthly_allocation_approvals_approved_byTousersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   month?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -823,6 +1021,7 @@ export type monthly_allocation_approvalsUncheckedUpdateWithoutUsers_monthly_allo
 export type monthly_allocation_approvalsUncheckedUpdateManyWithoutUsers_monthly_allocation_approvals_approved_byTousersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   month?: Prisma.StringFieldUpdateOperationsInput | string
+  head_office_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   employee_count?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -838,6 +1037,7 @@ export type monthly_allocation_approvalsUncheckedUpdateManyWithoutUsers_monthly_
 export type monthly_allocation_approvalsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   month?: boolean
+  head_office_id?: boolean
   amount?: boolean
   employee_count?: boolean
   status?: boolean
@@ -849,11 +1049,13 @@ export type monthly_allocation_approvalsSelect<ExtArgs extends runtime.Types.Ext
   approved_at?: boolean
   users_monthly_allocation_approvals_submitted_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_submitted_byTousersArgs<ExtArgs>
   users_monthly_allocation_approvals_approved_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_approved_byTousersArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_allocation_approvals$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["monthly_allocation_approvals"]>
 
 export type monthly_allocation_approvalsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   month?: boolean
+  head_office_id?: boolean
   amount?: boolean
   employee_count?: boolean
   status?: boolean
@@ -865,11 +1067,13 @@ export type monthly_allocation_approvalsSelectCreateManyAndReturn<ExtArgs extend
   approved_at?: boolean
   users_monthly_allocation_approvals_submitted_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_submitted_byTousersArgs<ExtArgs>
   users_monthly_allocation_approvals_approved_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_approved_byTousersArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_allocation_approvals$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["monthly_allocation_approvals"]>
 
 export type monthly_allocation_approvalsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   month?: boolean
+  head_office_id?: boolean
   amount?: boolean
   employee_count?: boolean
   status?: boolean
@@ -881,11 +1085,13 @@ export type monthly_allocation_approvalsSelectUpdateManyAndReturn<ExtArgs extend
   approved_at?: boolean
   users_monthly_allocation_approvals_submitted_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_submitted_byTousersArgs<ExtArgs>
   users_monthly_allocation_approvals_approved_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_approved_byTousersArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_allocation_approvals$head_officeArgs<ExtArgs>
 }, ExtArgs["result"]["monthly_allocation_approvals"]>
 
 export type monthly_allocation_approvalsSelectScalar = {
   id?: boolean
   month?: boolean
+  head_office_id?: boolean
   amount?: boolean
   employee_count?: boolean
   status?: boolean
@@ -897,18 +1103,21 @@ export type monthly_allocation_approvalsSelectScalar = {
   approved_at?: boolean
 }
 
-export type monthly_allocation_approvalsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "month" | "amount" | "employee_count" | "status" | "allocated_count" | "skipped_count" | "submitted_by" | "approved_by" | "created_at" | "approved_at", ExtArgs["result"]["monthly_allocation_approvals"]>
+export type monthly_allocation_approvalsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "month" | "head_office_id" | "amount" | "employee_count" | "status" | "allocated_count" | "skipped_count" | "submitted_by" | "approved_by" | "created_at" | "approved_at", ExtArgs["result"]["monthly_allocation_approvals"]>
 export type monthly_allocation_approvalsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users_monthly_allocation_approvals_submitted_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_submitted_byTousersArgs<ExtArgs>
   users_monthly_allocation_approvals_approved_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_approved_byTousersArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_allocation_approvals$head_officeArgs<ExtArgs>
 }
 export type monthly_allocation_approvalsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users_monthly_allocation_approvals_submitted_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_submitted_byTousersArgs<ExtArgs>
   users_monthly_allocation_approvals_approved_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_approved_byTousersArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_allocation_approvals$head_officeArgs<ExtArgs>
 }
 export type monthly_allocation_approvalsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users_monthly_allocation_approvals_submitted_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_submitted_byTousersArgs<ExtArgs>
   users_monthly_allocation_approvals_approved_byTousers?: boolean | Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_approved_byTousersArgs<ExtArgs>
+  head_office?: boolean | Prisma.monthly_allocation_approvals$head_officeArgs<ExtArgs>
 }
 
 export type $monthly_allocation_approvalsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -916,10 +1125,12 @@ export type $monthly_allocation_approvalsPayload<ExtArgs extends runtime.Types.E
   objects: {
     users_monthly_allocation_approvals_submitted_byTousers: Prisma.$usersPayload<ExtArgs> | null
     users_monthly_allocation_approvals_approved_byTousers: Prisma.$usersPayload<ExtArgs> | null
+    head_office: Prisma.$head_officesPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     month: string
+    head_office_id: number | null
     amount: runtime.Decimal
     employee_count: number
     status: string
@@ -1325,6 +1536,7 @@ export interface Prisma__monthly_allocation_approvalsClient<T, Null = never, Ext
   readonly [Symbol.toStringTag]: "PrismaPromise"
   users_monthly_allocation_approvals_submitted_byTousers<T extends Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_submitted_byTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_submitted_byTousersArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   users_monthly_allocation_approvals_approved_byTousers<T extends Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_approved_byTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.monthly_allocation_approvals$users_monthly_allocation_approvals_approved_byTousersArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  head_office<T extends Prisma.monthly_allocation_approvals$head_officeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.monthly_allocation_approvals$head_officeArgs<ExtArgs>>): Prisma.Prisma__head_officesClient<runtime.Types.Result.GetResult<Prisma.$head_officesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1356,6 +1568,7 @@ export interface Prisma__monthly_allocation_approvalsClient<T, Null = never, Ext
 export interface monthly_allocation_approvalsFieldRefs {
   readonly id: Prisma.FieldRef<"monthly_allocation_approvals", 'Int'>
   readonly month: Prisma.FieldRef<"monthly_allocation_approvals", 'String'>
+  readonly head_office_id: Prisma.FieldRef<"monthly_allocation_approvals", 'Int'>
   readonly amount: Prisma.FieldRef<"monthly_allocation_approvals", 'Decimal'>
   readonly employee_count: Prisma.FieldRef<"monthly_allocation_approvals", 'Int'>
   readonly status: Prisma.FieldRef<"monthly_allocation_approvals", 'String'>
@@ -1801,6 +2014,25 @@ export type monthly_allocation_approvals$users_monthly_allocation_approvals_appr
    */
   include?: Prisma.usersInclude<ExtArgs> | null
   where?: Prisma.usersWhereInput
+}
+
+/**
+ * monthly_allocation_approvals.head_office
+ */
+export type monthly_allocation_approvals$head_officeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the head_offices
+   */
+  select?: Prisma.head_officesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the head_offices
+   */
+  omit?: Prisma.head_officesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.head_officesInclude<ExtArgs> | null
+  where?: Prisma.head_officesWhereInput
 }
 
 /**

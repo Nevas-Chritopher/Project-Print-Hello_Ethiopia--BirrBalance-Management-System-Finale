@@ -60,27 +60,60 @@ model cafe_staff {
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model head_offices {
+  id         Int          @id @default(autoincrement())
+  name       String       @unique @db.VarChar(150)
+  location   String?      @db.VarChar(255)
+  is_active  Boolean      @default(true)
+  created_at DateTime     @default(now()) @db.Timestamp(6)
+  updated_at DateTime     @default(now()) @db.Timestamp(6)
+  cafes      cafes[]
+  cafe_office_assignments cafe_office_assignments[]
+  monthly_allocation_settings monthly_allocation_settings[]
+  monthly_allocation_approvals monthly_allocation_approvals[]
+  monthly_payment_schedules monthly_payment_schedules[]
+  departments departments[]
+  users      users[]
+}
+
 model cafes {
   id         Int          @id @default(autoincrement())
   name       String       @db.VarChar(150)
   location   String?      @db.VarChar(255)
   is_active  Boolean?     @default(true)
+  head_office_id Int?
   created_at DateTime?    @default(now()) @db.Timestamp(6)
   cafe_staff cafe_staff[]
   feedback   feedback[]
   menu_items menu_items[]
   orders     orders[]
   qr_sessions qr_sessions[]
+  office_assignments cafe_office_assignments[]
+  head_office head_offices? @relation(fields: [head_office_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+}
+
+model cafe_office_assignments {
+  cafe_id       Int
+  head_office_id Int
+  cafes         cafes       @relation(fields: [cafe_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  head_offices  head_offices @relation(fields: [head_office_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([cafe_id, head_office_id])
+  @@index([head_office_id], map: "idx_cafe_office_assignments_office")
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model departments {
   id         Int       @id @default(autoincrement())
-  name       String    @unique @db.VarChar(100)
+  name       String    @db.VarChar(100)
+  head_office_id Int?
   created_at DateTime? @default(now()) @db.Timestamp(6)
   users      users[]
   monthly_payment_schedules monthly_payment_schedules[]
   expired_balance_restorations expired_balance_restorations[]
+  head_office head_offices? @relation(fields: [head_office_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@unique([head_office_id, name])
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
@@ -169,7 +202,7 @@ model expired_balance_restorations {
   allocation_id                      Int
   employee_id                        Int
   department_id                      Int?
-  manager_id                         Int
+  manager_id                         Int?
   original_expiration_transaction_id Int                   @unique
   reexpiration_transaction_id        Int?                  @unique
   original_expired_amount            Decimal               @db.Decimal(10, 2)
@@ -180,7 +213,7 @@ model expired_balance_restorations {
   created_at                         DateTime              @default(now()) @db.Timestamp(6)
   monthly_allocations                monthly_allocations   @relation(fields: [allocation_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
   employees                          users                 @relation("restoration_employee", fields: [employee_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
-  managers                           users                 @relation("restoration_manager", fields: [manager_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  managers                           users?                @relation("restoration_manager", fields: [manager_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
   departments                        departments?          @relation(fields: [department_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
   original_expiration                balance_transactions  @relation("restoration_original_expiration", fields: [original_expiration_transaction_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
   reexpiration                       balance_transactions? @relation("restoration_reexpiration", fields: [reexpiration_transaction_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
@@ -202,26 +235,34 @@ model monthly_payment_schedules {
   activation_key_hash  String?   @db.VarChar(64)
   activated_at         DateTime? @db.Timestamp(6)
   created_by           Int?
+  head_office_id       Int?
   last_processed_month String?   @db.VarChar(7)
   created_at           DateTime? @default(now()) @db.Timestamp(6)
   updated_at           DateTime? @default(now()) @db.Timestamp(6)
   departments          departments? @relation(fields: [department_id], references: [id], onDelete: Cascade)
+  head_office          head_offices? @relation(fields: [head_office_id], references: [id], onDelete: Cascade)
 
   @@index([is_active, payout_day])
   @@index([department_id])
+  @@index([head_office_id, is_active, payout_day])
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model monthly_allocation_settings {
-  id         Int       @id @default(1)
+  id         Int       @id @default(autoincrement())
+  head_office_id Int?
   enabled    Boolean   @default(false)
   created_at DateTime? @default(now()) @db.Timestamp(6)
   updated_at DateTime? @default(now()) @db.Timestamp(6)
+  head_office head_offices? @relation(fields: [head_office_id], references: [id], onDelete: Cascade)
+
+  @@unique([head_office_id])
 }
 
 model monthly_allocation_approvals {
   id              Int       @id @default(autoincrement())
-  month           String    @unique @db.VarChar(7)
+  month           String    @db.VarChar(7)
+  head_office_id  Int?
   amount          Decimal   @db.Decimal(10, 2)
   employee_count  Int
   status          String    @default("pending") @db.VarChar(20)
@@ -233,7 +274,9 @@ model monthly_allocation_approvals {
   approved_at     DateTime? @db.Timestamp(6)
   users_monthly_allocation_approvals_submitted_byTousers users? @relation("monthly_allocation_approvals_submitted_byTousers", fields: [submitted_by], references: [id], onDelete: SetNull, onUpdate: NoAction, map: "monthly_allocation_approvals_submitted_by_fkey")
   users_monthly_allocation_approvals_approved_byTousers  users? @relation("monthly_allocation_approvals_approved_byTousers", fields: [approved_by], references: [id], onDelete: SetNull, onUpdate: NoAction, map: "monthly_allocation_approvals_approved_by_fkey")
+  head_office      head_offices? @relation(fields: [head_office_id], references: [id], onDelete: Cascade)
 
+  @@unique([head_office_id, month])
   @@index([status, month])
   @@index([submitted_by])
   @@index([approved_by])
@@ -370,6 +413,7 @@ model users {
   phone_number                                                String?                 @unique @db.VarChar(20)
   password_hash                                               String
   department_id                                               Int?
+  head_office_id                                              Int?
   is_active                                                   Boolean?                @default(true)
   created_at                                                  DateTime?               @default(now()) @db.Timestamp(6)
   updated_at                                                  DateTime?               @default(now()) @db.Timestamp(6)
@@ -392,6 +436,7 @@ model users {
   qr_sessions_qr_sessions_waiter_idTousers                    qr_sessions[]          @relation("qr_sessions_waiter_idTousers")
   user_roles                                                  user_roles[]
   departments                                                 departments?            @relation(fields: [department_id], references: [id], onUpdate: NoAction)
+  head_office                                                 head_offices?           @relation(fields: [head_office_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
   expired_balance_restorations_employee                        expired_balance_restorations[] @relation("restoration_employee")
   expired_balance_restorations_manager                         expired_balance_restorations[] @relation("restoration_manager")
 
@@ -443,4 +488,5 @@ enum role_name {
   waiter
   cafe_manager
   company_manager
+  super_admin
 }

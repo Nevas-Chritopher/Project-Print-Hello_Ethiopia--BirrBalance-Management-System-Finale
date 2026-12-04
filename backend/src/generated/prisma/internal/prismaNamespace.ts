@@ -387,7 +387,9 @@ export const ModelName = {
   audit_logs: 'audit_logs',
   balance_transactions: 'balance_transactions',
   cafe_staff: 'cafe_staff',
+  head_offices: 'head_offices',
   cafes: 'cafes',
+  cafe_office_assignments: 'cafe_office_assignments',
   departments: 'departments',
   employee_qr_codes: 'employee_qr_codes',
   feedback: 'feedback',
@@ -422,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "audit_logs" | "balance_transactions" | "cafe_staff" | "cafes" | "departments" | "employee_qr_codes" | "feedback" | "login_history" | "menu_items" | "monthly_allocations" | "expired_balance_restorations" | "monthly_payment_schedules" | "monthly_allocation_settings" | "monthly_allocation_approvals" | "notifications" | "qr_sessions" | "order_items" | "orders" | "password_reset_tokens" | "refresh_tokens" | "roles" | "user_roles" | "users"
+    modelProps: "audit_logs" | "balance_transactions" | "cafe_staff" | "head_offices" | "cafes" | "cafe_office_assignments" | "departments" | "employee_qr_codes" | "feedback" | "login_history" | "menu_items" | "monthly_allocations" | "expired_balance_restorations" | "monthly_payment_schedules" | "monthly_allocation_settings" | "monthly_allocation_approvals" | "notifications" | "qr_sessions" | "order_items" | "orders" | "password_reset_tokens" | "refresh_tokens" | "roles" | "user_roles" | "users"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -648,6 +650,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    head_offices: {
+      payload: Prisma.$head_officesPayload<ExtArgs>
+      fields: Prisma.head_officesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.head_officesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.head_officesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload>
+        }
+        findFirst: {
+          args: Prisma.head_officesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.head_officesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload>
+        }
+        findMany: {
+          args: Prisma.head_officesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload>[]
+        }
+        create: {
+          args: Prisma.head_officesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload>
+        }
+        createMany: {
+          args: Prisma.head_officesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.head_officesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload>[]
+        }
+        delete: {
+          args: Prisma.head_officesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload>
+        }
+        update: {
+          args: Prisma.head_officesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload>
+        }
+        deleteMany: {
+          args: Prisma.head_officesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.head_officesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.head_officesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload>[]
+        }
+        upsert: {
+          args: Prisma.head_officesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$head_officesPayload>
+        }
+        aggregate: {
+          args: Prisma.Head_officesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHead_offices>
+        }
+        groupBy: {
+          args: Prisma.head_officesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Head_officesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.head_officesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Head_officesCountAggregateOutputType> | number
+        }
+      }
+    }
     cafes: {
       payload: Prisma.$cafesPayload<ExtArgs>
       fields: Prisma.cafesFieldRefs
@@ -719,6 +795,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.cafesCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CafesCountAggregateOutputType> | number
+        }
+      }
+    }
+    cafe_office_assignments: {
+      payload: Prisma.$cafe_office_assignmentsPayload<ExtArgs>
+      fields: Prisma.cafe_office_assignmentsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.cafe_office_assignmentsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.cafe_office_assignmentsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload>
+        }
+        findFirst: {
+          args: Prisma.cafe_office_assignmentsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.cafe_office_assignmentsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload>
+        }
+        findMany: {
+          args: Prisma.cafe_office_assignmentsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload>[]
+        }
+        create: {
+          args: Prisma.cafe_office_assignmentsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload>
+        }
+        createMany: {
+          args: Prisma.cafe_office_assignmentsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.cafe_office_assignmentsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload>[]
+        }
+        delete: {
+          args: Prisma.cafe_office_assignmentsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload>
+        }
+        update: {
+          args: Prisma.cafe_office_assignmentsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload>
+        }
+        deleteMany: {
+          args: Prisma.cafe_office_assignmentsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.cafe_office_assignmentsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.cafe_office_assignmentsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload>[]
+        }
+        upsert: {
+          args: Prisma.cafe_office_assignmentsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$cafe_office_assignmentsPayload>
+        }
+        aggregate: {
+          args: Prisma.Cafe_office_assignmentsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCafe_office_assignments>
+        }
+        groupBy: {
+          args: Prisma.cafe_office_assignmentsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Cafe_office_assignmentsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.cafe_office_assignmentsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Cafe_office_assignmentsCountAggregateOutputType> | number
         }
       }
     }
@@ -2205,20 +2355,42 @@ export const Cafe_staffScalarFieldEnum = {
 export type Cafe_staffScalarFieldEnum = (typeof Cafe_staffScalarFieldEnum)[keyof typeof Cafe_staffScalarFieldEnum]
 
 
+export const Head_officesScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  location: 'location',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Head_officesScalarFieldEnum = (typeof Head_officesScalarFieldEnum)[keyof typeof Head_officesScalarFieldEnum]
+
+
 export const CafesScalarFieldEnum = {
   id: 'id',
   name: 'name',
   location: 'location',
   is_active: 'is_active',
+  head_office_id: 'head_office_id',
   created_at: 'created_at'
 } as const
 
 export type CafesScalarFieldEnum = (typeof CafesScalarFieldEnum)[keyof typeof CafesScalarFieldEnum]
 
 
+export const Cafe_office_assignmentsScalarFieldEnum = {
+  cafe_id: 'cafe_id',
+  head_office_id: 'head_office_id'
+} as const
+
+export type Cafe_office_assignmentsScalarFieldEnum = (typeof Cafe_office_assignmentsScalarFieldEnum)[keyof typeof Cafe_office_assignmentsScalarFieldEnum]
+
+
 export const DepartmentsScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  head_office_id: 'head_office_id',
   created_at: 'created_at'
 } as const
 
@@ -2321,6 +2493,7 @@ export const Monthly_payment_schedulesScalarFieldEnum = {
   activation_key_hash: 'activation_key_hash',
   activated_at: 'activated_at',
   created_by: 'created_by',
+  head_office_id: 'head_office_id',
   last_processed_month: 'last_processed_month',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -2331,6 +2504,7 @@ export type Monthly_payment_schedulesScalarFieldEnum = (typeof Monthly_payment_s
 
 export const Monthly_allocation_settingsScalarFieldEnum = {
   id: 'id',
+  head_office_id: 'head_office_id',
   enabled: 'enabled',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -2342,6 +2516,7 @@ export type Monthly_allocation_settingsScalarFieldEnum = (typeof Monthly_allocat
 export const Monthly_allocation_approvalsScalarFieldEnum = {
   id: 'id',
   month: 'month',
+  head_office_id: 'head_office_id',
   amount: 'amount',
   employee_count: 'employee_count',
   status: 'status',
@@ -2459,6 +2634,7 @@ export const UsersScalarFieldEnum = {
   phone_number: 'phone_number',
   password_hash: 'password_hash',
   department_id: 'department_id',
+  head_office_id: 'head_office_id',
   is_active: 'is_active',
   created_at: 'created_at',
   updated_at: 'updated_at'
@@ -2770,7 +2946,9 @@ export type GlobalOmitConfig = {
   audit_logs?: Prisma.audit_logsOmit
   balance_transactions?: Prisma.balance_transactionsOmit
   cafe_staff?: Prisma.cafe_staffOmit
+  head_offices?: Prisma.head_officesOmit
   cafes?: Prisma.cafesOmit
+  cafe_office_assignments?: Prisma.cafe_office_assignmentsOmit
   departments?: Prisma.departmentsOmit
   employee_qr_codes?: Prisma.employee_qr_codesOmit
   feedback?: Prisma.feedbackOmit

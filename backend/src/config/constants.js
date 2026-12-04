@@ -3,6 +3,7 @@ export const ROLES = {
   WAITER: "waiter",
   CAFE_MANAGER: "cafe_manager",
   COMPANY_MANAGER: "company_manager",
+  SUPER_ADMIN: "super_admin",
 };
 
 export const ORDER_METHODS = {
